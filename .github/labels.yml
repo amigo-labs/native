@@ -1,4 +1,4 @@
-# Declarative label set for amigo-labs/amigo-native.
+# Declarative label set for amigo-labs/native.
 #
 # Sync with: gh label create / gh label edit, or via an action like
 # crazy-max/ghaction-github-labeler. This file is the source of truth —

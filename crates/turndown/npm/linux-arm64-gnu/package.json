@@ -18,7 +18,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/amigo-labs/amigo-native",
+    "url": "https://github.com/amigo-labs/native",
     "directory": "crates/turndown"
   }
 }
