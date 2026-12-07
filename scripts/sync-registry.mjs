@@ -88,8 +88,8 @@ function buildPackagesJson(crates, existing) {
       speedup,
       targets,
       npmUrl: `https://www.npmjs.com/package/@amigo-labs/${dir}`,
-      sourceUrl: `https://github.com/amigo-labs/amigo-native/tree/main/crates/${dir}`,
-      readmeUrl: `https://github.com/amigo-labs/amigo-native/blob/main/crates/${dir}/README.md`,
+      sourceUrl: `https://github.com/amigo-labs/native/tree/main/crates/${dir}`,
+      readmeUrl: `https://github.com/amigo-labs/native/blob/main/crates/${dir}/README.md`,
     }
     if (reviewSet.has(dir)) {
       entry.perfReviewUrl = `/perf-review/${dir}.md`

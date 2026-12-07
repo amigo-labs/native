@@ -34,8 +34,8 @@ license: MIT
 highlights:
   - value: "6"
     label: { en: platforms with prebuilt binaries, de: Plattformen mit vorgefertigten Binaries }
-  - value: "0"
-    label: { en: transitive dependencies, de: transitive Abhängigkeiten }
+  - value: "109 ns"
+    label: { en: "measured cost of one native call, the floor every package has to beat", de: "gemessene Kosten eines nativen Aufrufs, die Untergrenze, die jedes Paket schlagen muss" }
   - value: "≥ 22"
     label: { en: Node.js, de: Node.js }
   - value: NAPI-RS v3
@@ -44,8 +44,8 @@ highlights:
 features:
   - title: { en: Drop-in API, de: Drop-in-API }
     text:
-      en: Each package is a drop-in replacement for a popular Node.js package. Where it is not a 100% drop-in, a MIGRATION.md says what differs.
-      de: Jedes Paket ist ein Drop-in-Ersatz für ein beliebtes Node.js-Paket. Wo es kein hundertprozentiger Ersatz ist, beschreibt eine MIGRATION.md, was abweicht.
+      en: Each package is a drop-in replacement for a popular Node.js package. Where it is not a 100% drop-in, a MIGRATION.md or DIFFERENCES.md says what differs.
+      de: Jedes Paket ist ein Drop-in-Ersatz für ein beliebtes Node.js-Paket. Wo es kein hundertprozentiger Ersatz ist, beschreibt eine MIGRATION.md oder DIFFERENCES.md, was abweicht.
   - title: { en: Prebuilt native binaries, de: Vorgefertigte native Binaries }
     text:
       en: "Compiled with NAPI-RS for six targets: Linux x64 (glibc and musl), Linux ARM64, macOS x64 and ARM64, Windows x64. No build step on install, no compiler required."
@@ -58,10 +58,10 @@ features:
     text:
       en: argon2, jose and jwt stay Node-only on purpose — browser password hashing is an anti-pattern, and private signing keys must not ship to the browser.
       de: argon2, jose und jwt bleiben bewusst Node-only – Passwort-Hashing im Browser ist ein Anti-Pattern, und private Signaturschlüssel gehören nicht in den Browser.
-  - title: { en: Zero dependencies, de: Keine Abhängigkeiten }
+  - title: { en: No dependency tree, de: Kein Abhängigkeitsbaum }
     text:
-      en: No transitive dependencies — installing a package pulls in the package and its platform binary, nothing else.
-      de: Keine transitiven Abhängigkeiten – eine Installation holt das Paket und sein Plattform-Binary, sonst nichts.
+      en: Installing a package pulls in the package and its platform binary, nothing else. The one exception is sanitize-html, whose compatibility layer uses htmlparser2.
+      de: Eine Installation holt das Paket und sein Plattform-Binary, sonst nichts. Einzige Ausnahme ist sanitize-html, dessen Kompatibilitätsschicht htmlparser2 nutzt.
   - title: { en: "Measured, not claimed", de: "Gemessen, nicht behauptet" }
     text:
       en: Every package is benchmarked against the best JavaScript alternative and checked against the upstream package's behavior with conformance tests. A perf review classifies each one Green, Yellow, Red or Black.
