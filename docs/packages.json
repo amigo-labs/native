@@ -3,8 +3,8 @@
     "name": "amigo-native",
     "tagline": "Rust-powered drop-in replacements for popular Node.js packages.",
     "subline": "Compiled to native addons via NAPI-RS. Prebuilt for every major platform.",
-    "repo": "amigo-labs/amigo-native",
-    "repoUrl": "https://github.com/amigo-labs/amigo-native",
+    "repo": "amigo-labs/native",
+    "repoUrl": "https://github.com/amigo-labs/native",
     "license": "MIT"
   },
   "heroTaglines": [
@@ -67,8 +67,8 @@
         "node"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/argon2",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/argon2",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/argon2/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/argon2",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/argon2/README.md",
       "perfReviewUrl": "/perf-review/argon2.md"
     },
     {
@@ -82,8 +82,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/bm25",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/bm25",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/bm25/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/bm25",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/bm25/README.md",
       "perfReviewUrl": "/perf-review/bm25.md",
       "speedupDetails": {
         "napi": {
@@ -104,8 +104,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/commonmark",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/commonmark",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/commonmark/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/commonmark",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/commonmark/README.md",
       "perfReviewUrl": "/perf-review/commonmark.md",
       "speedupDetails": {
         "napi": {
@@ -126,8 +126,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/csv",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/csv",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/csv/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/csv",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/csv/README.md",
       "perfReviewUrl": "/perf-review/csv.md",
       "speedupDetails": {
         "napi": {
@@ -148,8 +148,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/deepmerge",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/deepmerge",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/deepmerge/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/deepmerge",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/deepmerge/README.md",
       "perfReviewUrl": "/perf-review/deepmerge.md"
     },
     {
@@ -163,8 +163,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/diff",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/diff",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/diff/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/diff",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/diff/README.md",
       "perfReviewUrl": "/perf-review/diff.md",
       "speedupDetails": {
         "napi": {
@@ -185,8 +185,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/encoding",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/encoding",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/encoding/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/encoding",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/encoding/README.md",
       "perfReviewUrl": "/perf-review/encoding.md"
     },
     {
@@ -200,8 +200,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/file-type",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/file-type",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/file-type/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/file-type",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/file-type/README.md",
       "perfReviewUrl": "/perf-review/file-type.md",
       "speedupDetails": {
         "napi": {
@@ -222,8 +222,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/force-layout",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/force-layout",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/force-layout/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/force-layout",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/force-layout/README.md",
       "perfReviewUrl": "/perf-review/force-layout.md",
       "speedupDetails": {
         "napi": {
@@ -244,8 +244,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/fuse",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/fuse",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/fuse/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/fuse",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/fuse/README.md",
       "perfReviewUrl": "/perf-review/fuse.md"
     },
     {
@@ -259,8 +259,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/graph-layout",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/graph-layout",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/graph-layout/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/graph-layout",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/graph-layout/README.md",
       "perfReviewUrl": "/perf-review/graph-layout.md",
       "speedupDetails": {
         "napi": {
@@ -281,8 +281,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/inflate",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/inflate",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/inflate/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/inflate",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/inflate/README.md",
       "perfReviewUrl": "/perf-review/inflate.md"
     },
     {
@@ -296,8 +296,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/jimp",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/jimp",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/jimp/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/jimp",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/jimp/README.md",
       "perfReviewUrl": "/perf-review/jimp.md"
     },
     {
@@ -310,8 +310,8 @@
         "node"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/jose",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/jose",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/jose/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/jose",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/jose/README.md",
       "perfReviewUrl": "/perf-review/jose.md"
     },
     {
@@ -325,8 +325,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/jpeg-js",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/jpeg-js",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/jpeg-js/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/jpeg-js",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/jpeg-js/README.md",
       "perfReviewUrl": "/perf-review/jpeg-js.md"
     },
     {
@@ -339,8 +339,8 @@
         "node"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/jwt",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/jwt",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/jwt/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/jwt",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/jwt/README.md",
       "perfReviewUrl": "/perf-review/jwt.md"
     },
     {
@@ -354,8 +354,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/language-detect",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/language-detect",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/language-detect/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/language-detect",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/language-detect/README.md",
       "perfReviewUrl": "/perf-review/language-detect.md"
     },
     {
@@ -369,8 +369,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/linkify-it",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/linkify-it",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/linkify-it/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/linkify-it",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/linkify-it/README.md",
       "perfReviewUrl": "/perf-review/linkify-it.md"
     },
     {
@@ -384,8 +384,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/minisearch",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/minisearch",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/minisearch/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/minisearch",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/minisearch/README.md",
       "perfReviewUrl": "/perf-review/minisearch.md",
       "speedupDetails": {
         "napi": {
@@ -406,8 +406,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/pdf",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/pdf",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/pdf/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/pdf",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/pdf/README.md",
       "perfReviewUrl": "/perf-review/pdf.md"
     },
     {
@@ -421,8 +421,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/pdf-parse",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/pdf-parse",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/pdf-parse/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/pdf-parse",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/pdf-parse/README.md",
       "perfReviewUrl": "/perf-review/pdf-parse.md",
       "speedupDetails": {
         "napi": {
@@ -443,8 +443,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/pixelmatch",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/pixelmatch",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/pixelmatch/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/pixelmatch",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/pixelmatch/README.md",
       "perfReviewUrl": "/perf-review/pixelmatch.md"
     },
     {
@@ -458,8 +458,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/pngjs",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/pngjs",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/pngjs/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/pngjs",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/pngjs/README.md",
       "perfReviewUrl": "/perf-review/pngjs.md"
     },
     {
@@ -473,8 +473,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/sanitize-html",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/sanitize-html",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/sanitize-html/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/sanitize-html",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/sanitize-html/README.md",
       "perfReviewUrl": "/perf-review/sanitize-html.md",
       "speedupDetails": {
         "napi": {
@@ -495,8 +495,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/sentences",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/sentences",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/sentences/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/sentences",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/sentences/README.md",
       "perfReviewUrl": "/perf-review/sentences.md",
       "speedupDetails": {
         "napi": {
@@ -517,8 +517,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/slugify",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/slugify",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/slugify/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/slugify",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/slugify/README.md",
       "perfReviewUrl": "/perf-review/slugify.md",
       "speedupDetails": {
         "napi": {
@@ -539,8 +539,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/stemmer",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/stemmer",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/stemmer/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/stemmer",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/stemmer/README.md",
       "perfReviewUrl": "/perf-review/stemmer.md",
       "speedupDetails": {
         "napi": {
@@ -561,8 +561,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/svgo",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/svgo",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/svgo/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/svgo",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/svgo/README.md",
       "perfReviewUrl": "/perf-review/svgo.md"
     },
     {
@@ -576,8 +576,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/text-splitters",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/text-splitters",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/text-splitters/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/text-splitters",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/text-splitters/README.md",
       "perfReviewUrl": "/perf-review/text-splitters.md",
       "speedupDetails": {
         "napi": {
@@ -598,8 +598,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/tldts",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/tldts",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/tldts/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/tldts",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/tldts/README.md",
       "perfReviewUrl": "/perf-review/tldts.md"
     },
     {
@@ -613,8 +613,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/turndown",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/turndown",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/turndown/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/turndown",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/turndown/README.md",
       "perfReviewUrl": "/perf-review/turndown.md"
     },
     {
@@ -628,8 +628,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/typst",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/typst",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/typst/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/typst",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/typst/README.md",
       "perfReviewUrl": "/perf-review/typst.md"
     },
     {
@@ -643,8 +643,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/xlsx",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/xlsx",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/xlsx/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/xlsx",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/xlsx/README.md",
       "perfReviewUrl": "/perf-review/xlsx.md",
       "speedupDetails": {
         "napi": {
@@ -665,8 +665,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/xxhash",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/xxhash",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/xxhash/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/xxhash",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/xxhash/README.md",
       "perfReviewUrl": "/perf-review/xxhash.md",
       "speedupDetails": {
         "napi": {
@@ -687,8 +687,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/zip",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/zip",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/zip/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/zip",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/zip/README.md",
       "perfReviewUrl": "/perf-review/zip.md",
       "speedupDetails": {
         "napi": {
@@ -709,8 +709,8 @@
         "browser"
       ],
       "npmUrl": "https://www.npmjs.com/package/@amigo-labs/zstd",
-      "sourceUrl": "https://github.com/amigo-labs/amigo-native/tree/main/crates/zstd",
-      "readmeUrl": "https://github.com/amigo-labs/amigo-native/blob/main/crates/zstd/README.md",
+      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/zstd",
+      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/zstd/README.md",
       "perfReviewUrl": "/perf-review/zstd.md"
     }
   ]

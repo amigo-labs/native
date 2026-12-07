@@ -7,9 +7,9 @@
 
 <p align="center">
   <a href="https://amigo-labs.dev/native/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Famigo-labs.dev%2Fbadges%2Fnative%2Fstatus.json&style=flat-square" alt="Status"></a>
-  <a href="https://github.com/amigo-labs/amigo-native/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Famigo-labs.dev%2Fbadges%2Fnative%2Fversion.json&style=flat-square" alt="Release"></a>
-  <a href="https://github.com/amigo-labs/amigo-native/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/amigo-labs/amigo-native/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
-  <a href="https://github.com/amigo-labs/amigo-native/blob/main/LICENSE"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Famigo-labs.dev%2Fbadges%2Fnative%2Flicense.json&style=flat-square" alt="License"></a>
+  <a href="https://github.com/amigo-labs/native/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Famigo-labs.dev%2Fbadges%2Fnative%2Fversion.json&style=flat-square" alt="Release"></a>
+  <a href="https://github.com/amigo-labs/native/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/amigo-labs/native/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/amigo-labs/native/blob/main/LICENSE"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Famigo-labs.dev%2Fbadges%2Fnative%2Flicense.json&style=flat-square" alt="License"></a>
   <a href="https://amigo-labs.dev/native/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Famigo-labs.dev%2Fbadges%2Fnative%2Fsite.json&style=flat-square" alt="amigo-labs.dev"></a>
 </p>
 <!-- /amigo-labs header -->
