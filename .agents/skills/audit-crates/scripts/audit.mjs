@@ -378,8 +378,8 @@ if (asPlan) {
         description: `TODO: one-line description of @amigo-labs/${name}`,
         speedup: 'TODO: e.g. "1.5–3× faster"',
         npmUrl: `https://www.npmjs.com/package/@amigo-labs/${name}`,
-        sourceUrl: `https://github.com/amigo-labs/amigo-native/tree/main/crates/${name}`,
-        readmeUrl: `https://github.com/amigo-labs/amigo-native/blob/main/crates/${name}/README.md`,
+        sourceUrl: `https://github.com/amigo-labs/native/tree/main/crates/${name}`,
+        readmeUrl: `https://github.com/amigo-labs/native/blob/main/crates/${name}/README.md`,
       }, null, 2) + ',')
     }
     plan.push('```')

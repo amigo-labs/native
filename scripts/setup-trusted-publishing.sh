@@ -26,7 +26,7 @@ set -euo pipefail
 #      - Add step: npm install -g npm@latest  (before publish steps)
 #      - The --provenance flag and id-token: write permission stay as-is
 
-REPO="amigo-labs/amigo-native"
+REPO="amigo-labs/native"
 WORKFLOW="release.yml"
 DRY_RUN=""
 SINGLE_CRATE=""

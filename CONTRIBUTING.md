@@ -22,7 +22,7 @@ alternative on realistic inputs"*.
 ## Getting started
 
 ```bash
-git clone https://github.com/amigo-labs/amigo-native
+git clone https://github.com/amigo-labs/native
 cd amigo-native
 pnpm install
 pnpm build          # compile every crate (release)

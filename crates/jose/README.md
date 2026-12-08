@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@amigo-labs/jose)](https://www.npmjs.com/package/@amigo-labs/jose)
 [![npm downloads](https://img.shields.io/npm/dm/@amigo-labs/jose)](https://www.npmjs.com/package/@amigo-labs/jose)
-[![license](https://img.shields.io/npm/l/@amigo-labs/jose)](https://github.com/amigo-labs/amigo-native/blob/main/LICENSE)
+[![license](https://img.shields.io/npm/l/@amigo-labs/jose)](https://github.com/amigo-labs/native/blob/main/LICENSE)
 
 JOSE key-format primitives powered by Rust via [NAPI-RS](https://napi.rs). Native Ed25519 JWK generation and RFC 7638 thumbprints — a fast companion to the [`jose`](https://www.npmjs.com/package/jose) npm package's key-handling subset.
 
