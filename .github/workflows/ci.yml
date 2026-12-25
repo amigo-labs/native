@@ -75,11 +75,12 @@ jobs:
           fi
 
           # Per-crate changes (excludes `_template` and any other underscore-
-          # prefixed crate dirs).
+          # prefixed crate dirs, and crates that the change removed).
           crates=$(echo "$files" \
             | { grep -E '^crates/[^_][^/]*/' || true; } \
             | sed -E 's|^crates/([^/]+)/.*|\1|' \
             | sort -u \
+            | while read -r c; do if [ -f "crates/$c/package.json" ]; then echo "$c"; fi; done \
             | paste -sd, -)
 
           if echo "$commit_msg" | grep -qF '[full-bench]'; then
