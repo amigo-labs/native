@@ -34,7 +34,7 @@ import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from '
 import { join } from 'node:path'
 
 const root = process.cwd()
-const NODE_ONLY_CRATES = new Set(['argon2', 'jose', 'jwt'])
+const NODE_ONLY_CRATES = new Set(['jose'])
 
 function parseArgs(argv) {
   const args = { crates: null, dryRun: false }

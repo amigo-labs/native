@@ -41,17 +41,16 @@ pnpm --filter @amigo-labs/<name> test           # also: test:conformance, test:w
 cargo test --workspace
 pnpm lint                                       # oxlint, cargo fmt --check, clippy, clippy for wasm32
 node scripts/sync-registry.mjs --check          # docs/packages.json; without --check it writes
-node scripts/render-readmes.mjs --check         # generated README parts; also render-perf-reviews.mjs
+node scripts/render-site.mjs --check            # benchmark data for amigo-labs.dev; without --check it writes
 node .agents/sync.mjs --check
 ./scripts/new-package.sh <name>                 # scaffold from crates/_template
-pnpm web:dev                                    # docs site in web/ (Astro, Cloudflare Worker)
 ```
 
 - `Cargo.lock` is gitignored, so every CI run resolves fresh versions; a
   break without a code change is usually a new dependency release. CI runs
   `cargo audit --deny warnings`.
 - Lints are silenced with `#[expect(…, reason = "…")]`, not `#[allow(…)]`.
-- `BROKEN_CRATES` in `.github/workflows/ci.yml` (now `typst`) mirrors
+- `BROKEN_CRATES` in `.github/workflows/ci.yml` (now empty) mirrors
   `[workspace] exclude` in the root `Cargo.toml`. Remove a crate from both in
   the same commit.
 - `[full-build]` / `[full-bench]` in the commit message make CI build /
@@ -63,6 +62,10 @@ pnpm web:dev                                    # docs site in web/ (Astro, Clou
   `[full-build]` and touch the public crate in the same commit.
 - The release profile sets `panic = "abort"`: a panic ends the Node process
   and `catch_unwind` does nothing. Return errors for bad input.
+- The website is [amigo-labs.dev/native](https://amigo-labs.dev/native/), built in
+  `amigo-labs/website` from `docs/site/` and `docs/packages.json`. Every text
+  there is in English and German. `docs/site/benchmarks/` and
+  `docs/site/pages/benchmarks*.md` are generated.
 - Releases: release-please opens the PR and tags `<crate>@<version>`;
   `release.yml` builds and publishes to npm. A new crate needs an entry in
   `release-please-config.json` and `.release-please-manifest.json`.
@@ -72,7 +75,7 @@ pnpm web:dev                                    # docs site in web/ (Astro, Clou
 Every public crate ships both an napi binding (Node) and a wasm-bindgen
 binding (Angular / React / Vite / esbuild / webpack ≥ 5) inside a single
 `@amigo-labs/<name>` npm package, with the right artifact picked via
-conditional `exports`. Three crates intentionally stay Node-only — see
+conditional `exports`. One crate intentionally stays Node-only — see
 "Node.js server-only tier" below.
 
 ### Crate layout
@@ -95,8 +98,8 @@ The napi crate translates `Buffer` / `BigInt` / option structs to/from
 the core types; the wasm crate does the same with `Uint8Array` /
 JS BigInt / serde-wasm-bindgen.
 
-Exceptions: `bm25` and `minisearch` share `_search-core`; `argon2`, `jose`
-and `jwt` have no core crate; `csv` and `encoding` have a hand-written
+Exceptions: `bm25` and `minisearch` share `_search-core`; `jose`
+has no core crate; `csv` has a hand-written
 `index.js` on top of the generated `native.cjs` / `native.d.ts`.
 `crates/_template` (scaffold) and `crates/_ffi-bench` are not packages.
 
@@ -163,7 +166,7 @@ wasm-opt = false
 
 **wasm-pack filename gotcha**: `amigo-<crate>-wasm` becomes
 `amigo_<crate>_wasm.js` (dashes → underscores). For crates with dashes
-(`pdf-parse`, `linkify-it`, `file-type`, `sanitize-html`, etc.) the
+(`pdf-parse`, `file-type`, `sanitize-html`, etc.) the
 `files` field and `exports` paths must use the underscored form, e.g.
 `wasm/pkg/amigo_pdf_parse_wasm.js`.
 
@@ -178,23 +181,21 @@ without the WASM artifacts.
 
 ### Node.js server-only tier
 
-Three crates intentionally stay napi-only and do **not** have a `wasm/`
+One crate intentionally stays napi-only and does **not** have a `wasm/`
 sub-directory:
 
 | Crate | Reason |
 |---|---|
-| `argon2` | Performance — memory-hard hash, ~2× slower in WASM; browser password hashing is an anti-pattern |
 | `jose`   | Server-only crypto — private signing keys must not ship to the browser |
-| `jwt`    | Server-only crypto — same as `jose` |
 
-These crates declare `amigo.targets: ["node"]` in `package.json` and
-have a "WASM-target exclusion" section in their
+The crate declares `amigo.targets: ["node"]` in `package.json` and
+has a "WASM-target exclusion" section in its
 `docs/perf-review/<name>.md`. The full policy lives in
 [`docs/specs/expansion-2026.md`](docs/specs/expansion-2026.md)
 § Node.js server-only tier.
 
 The **single source of truth** for the group is the constant
-`NODE_ONLY_CRATES = {argon2, jose, jwt}`, duplicated in six places:
+`NODE_ONLY_CRATES = {jose}`, duplicated in six places:
 
 - `.agents/skills/audit-crates/scripts/audit.mjs`
 - `scripts/sync-registry.mjs`
@@ -219,7 +220,7 @@ getrandom = { version = "0.3", features = ["wasm_js"] }   # 0.2 uses "js"
 ```
 
 `.cargo/config.toml` sets the matching `--cfg getrandom_backend="wasm_js"`
-for wasm32. `_text-splitters-core`, `_pdf-core`, `_pdf-parse-core`,
-`_xlsx-core` and `_typst-core` carry the entry for transitive dependencies
+for wasm32. `_pdf-core`, `_pdf-parse-core`
+and `_xlsx-core` carry the entry for transitive dependencies
 only (`_pdf-parse-core` for getrandom 0.4 as well). `jose` uses getrandom
 directly, but it is Node-only.

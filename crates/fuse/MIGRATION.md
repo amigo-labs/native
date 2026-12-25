@@ -1,15 +1,14 @@
-# Migration — `<upstream>` → `@amigo-labs/fuse`
-
-> Delete this file if `@amigo-labs/fuse` is a 100% drop-in replacement.
+# Migration — `fuse.js` → `@amigo-labs/fuse`
 
 ## Summary
 
-One-line summary of compatibility claim.
+Same hits, order and scores as `fuse.js` 7 with its default options, but a
+smaller API. The differences are listed in
+[`__conformance__/divergences.md`](./__conformance__/divergences.md).
 
-## Known differences
+## From an earlier version of this package
 
-- **<area>**: <what differs and how>
-
-## Unsupported
-
-- `<api or option>` — reason; suggested workaround.
+- **Scores** follow fuse.js: 0 is a perfect match, and typos no longer hide a
+  record. Check a custom `threshold`; the default stays 0.6.
+- **Keys** may be nested (`author.name`) and may point at arrays.
+- **`weight`** must be positive, otherwise the constructor throws.

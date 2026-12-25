@@ -1,9 +1,9 @@
 {
   "crate": "xlsx",
-  "generatedAt": "2026-06-10T15:20:03.705Z",
-  "commit": "8c743bf",
+  "generatedAt": "2026-12-25T22:58:07.204Z",
+  "commit": "9495462",
   "runner": "linux-x64",
-  "nodeVersion": "v24.16.0",
+  "nodeVersion": "v26.15.1",
   "suites": [
     {
       "file": "crates/xlsx/__bench__/index.bench.ts",
@@ -11,15 +11,21 @@
       "entries": [
         {
           "name": "@amigo-labs/xlsx (napi) readWorkbook",
-          "hz": 1954.85,
-          "rme": 0.68,
-          "samples": 978
+          "hz": 2362.4,
+          "rme": 0.67,
+          "samples": 2363
+        },
+        {
+          "name": "@amigo-labs/xlsx (wasm) readWorkbook",
+          "hz": 2207.45,
+          "rme": 0.81,
+          "samples": 2208
         },
         {
           "name": "xlsx (SheetJS)",
-          "hz": 590.4,
-          "rme": 0.94,
-          "samples": 296
+          "hz": 533.44,
+          "rme": 3.43,
+          "samples": 534
         }
       ]
     },
@@ -29,15 +35,21 @@
       "entries": [
         {
           "name": "@amigo-labs/xlsx (napi) readWorkbook",
-          "hz": 43.5093,
-          "rme": 0.74,
-          "samples": 22
+          "hz": 59.33,
+          "rme": 1.04,
+          "samples": 64
+        },
+        {
+          "name": "@amigo-labs/xlsx (wasm) readWorkbook",
+          "hz": 58.87,
+          "rme": 0.88,
+          "samples": 64
         },
         {
           "name": "xlsx (SheetJS)",
-          "hz": 17.0418,
-          "rme": 8.02,
-          "samples": 10
+          "hz": 19.32,
+          "rme": 2.09,
+          "samples": 64
         }
       ]
     },
@@ -47,9 +59,21 @@
       "entries": [
         {
           "name": "@amigo-labs/xlsx (napi) writeWorkbook",
-          "hz": 967.62,
-          "rme": 2.11,
-          "samples": 484
+          "hz": 887.88,
+          "rme": 2.39,
+          "samples": 888
+        },
+        {
+          "name": "@amigo-labs/xlsx (wasm) writeWorkbook",
+          "hz": 1009.84,
+          "rme": 1.47,
+          "samples": 1010
+        },
+        {
+          "name": "xlsx (SheetJS)",
+          "hz": 663.85,
+          "rme": 3.14,
+          "samples": 664
         }
       ]
     },
@@ -59,9 +83,21 @@
       "entries": [
         {
           "name": "@amigo-labs/xlsx (napi) writeWorkbook",
-          "hz": 28.6308,
-          "rme": 0.87,
-          "samples": 15
+          "hz": 33.68,
+          "rme": 0.53,
+          "samples": 64
+        },
+        {
+          "name": "@amigo-labs/xlsx (wasm) writeWorkbook",
+          "hz": 30.89,
+          "rme": 0.6,
+          "samples": 64
+        },
+        {
+          "name": "xlsx (SheetJS)",
+          "hz": 26.15,
+          "rme": 3.43,
+          "samples": 64
         }
       ]
     }

@@ -13,42 +13,31 @@ on:
         # List synced from crates/ by scripts/sync-registry.mjs (CI enforces via --check).
         options:
           # PACKAGES:START
-          - argon2
           - bm25
           - commonmark
           - csv
           - deepmerge
           - diff
-          - encoding
           - file-type
           - force-layout
           - fuse
           - graph-layout
-          - inflate
           - jimp
           - jose
           - jpeg-js
-          - jwt
           - language-detect
-          - linkify-it
           - minisearch
           - pdf
           - pdf-parse
-          - pixelmatch
           - pngjs
           - sanitize-html
           - sentences
           - slugify
           - stemmer
           - svgo
-          - text-splitters
-          - tldts
           - turndown
-          - typst
           - xlsx
-          - xxhash
           - zip
-          - zstd
           # PACKAGES:END
       version:
         description: Version to publish (e.g. 0.1.0)
@@ -63,7 +52,7 @@ env:
   NODE_VERSION: '24'
   # Crates that intentionally stay Node.js-only and never get a WASM build.
   # Mirrors NODE_ONLY_CRATES in ci.yml and in audit-crates.
-  NODE_ONLY_CRATES: 'argon2 jose jwt'
+  NODE_ONLY_CRATES: 'jose'
 
 jobs:
   resolve:
@@ -186,24 +175,24 @@ jobs:
       # package.json `files` field ships wasm/pkg/* alongside the napi
       # platform stubs, so the single `npm publish` below carries both.
       - name: Set up Rust for WASM
-        if: ${{ !contains(fromJSON('["argon2","jose","jwt"]'), needs.resolve.outputs.crate) }}
+        if: ${{ !contains(fromJSON('["jose"]'), needs.resolve.outputs.crate) }}
         uses: dtolnay/rust-toolchain@1.99.0
         with:
           targets: wasm32-unknown-unknown
 
       - name: Install wasm-pack and binaryen
-        if: ${{ !contains(fromJSON('["argon2","jose","jwt"]'), needs.resolve.outputs.crate) }}
+        if: ${{ !contains(fromJSON('["jose"]'), needs.resolve.outputs.crate) }}
         run: |
           curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
           # apt binaryen is too old: it rejects bulk-memory ops that rustc
-          # emits, which blocked every WASM crate publish (jimp@0.2.0, inflate@0.3.0, ...).
+          # emits, which blocked every WASM crate publish (jimp@0.2.0, ...).
           BINARYEN_VERSION=123
           curl -sSL "https://github.com/WebAssembly/binaryen/releases/download/version_${BINARYEN_VERSION}/binaryen-version_${BINARYEN_VERSION}-x86_64-linux.tar.gz" \
             | sudo tar -xz -C /usr/local --strip-components=1
           wasm-opt --version
 
       - name: Build WASM artifact
-        if: ${{ !contains(fromJSON('["argon2","jose","jwt"]'), needs.resolve.outputs.crate) }}
+        if: ${{ !contains(fromJSON('["jose"]'), needs.resolve.outputs.crate) }}
         shell: bash
         run: |
           set -euo pipefail
@@ -244,8 +233,8 @@ jobs:
               fi
               # Only treat a real already-published version as success.
               # E404 (missing org permission / new package) used to be
-              # swallowed as "Already published", which hid the argon2@0.3.0
-              # publish failure.
+              # swallowed as "Already published", which hid
+              # publish failures.
               if npm view "$name@$ver" version >/dev/null 2>&1; then
                 echo "Already published, skipping $name@$ver"
               else

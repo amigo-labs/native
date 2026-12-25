@@ -14,7 +14,7 @@
 </p>
 <!-- /amigo-labs header -->
 
-Monorepo of Rust-powered npm packages under `@amigo-labs`, built with [napi-rs](https://napi.rs). See the [dashboard](https://amigo-native.amigo-labs.workers.dev/) for the package catalog, benchmarks, and install instructions.
+Monorepo of Rust-powered npm packages under `@amigo-labs`, built with [napi-rs](https://napi.rs). See [amigo-labs.dev/native](https://amigo-labs.dev/native/) for the package catalog, benchmarks, and install instructions.
 
 ## Quick start
 
@@ -52,7 +52,7 @@ pnpm test                # Node.js tests (vitest)
 ```bash
 pnpm bench                                          # run all benchmarks (vitest bench)
 pnpm bench:report                                   # run all benchmarks + size + parity, regenerate shards
-node scripts/run-benchmarks.mjs --crates xxhash     # only this crate; writes bench-results-xxhash.json at repo root
+node scripts/run-benchmarks.mjs --crates slugify    # only this crate; writes bench-results-slugify.json at repo root
 node scripts/run-benchmarks.mjs --only-changed      # crates whose source changed vs origin/main
 node scripts/generate-report.mjs                    # rebuild docs/data.json, generate docs/benchmarks/*.json, append history from fresh shards
 ```
@@ -87,13 +87,14 @@ amigo-native/
 │   ├── run-benchmarks.mjs
 │   ├── measure-size.mjs
 │   ├── generate-report.mjs    # rebuild docs/data.json
+│   ├── render-site.mjs        # benchmark data for amigo-labs.dev
 │   ├── sync-registry.mjs      # single-source-of-truth registry sync
 │   └── conformance-summary.mjs
 ├── .github/workflows/
 │   ├── ci.yml            # lint + test + benchmark (on main)
 │   └── release.yml       # cross-compile + npm publish
-├── web/                  # Astro source for the marketing + docs site
-├── wrangler.toml         # web/dist → Cloudflare Worker (Git integration)
+├── docs/site/            # content of amigo-labs.dev/native
+├── wrangler.toml         # redirects native.amigo-labs.dev there
 ├── Cargo.toml            # workspace root
 └── vitest.config.ts
 ```

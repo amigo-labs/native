@@ -16,18 +16,13 @@ body:
       label: Package
       description: Which `@amigo-labs/*` package is affected?
       options:
-        - argon2
         - commonmark
         - csv
         - deepmerge
-        - encoding
         - file-type
-        - inflate
         - jose
-        - jwt
         - sanitize-html
         - slugify
-        - xxhash
         - zip
         - other / multiple
     validations:

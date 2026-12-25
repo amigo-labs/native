@@ -1,6 +1,6 @@
 # @amigo-labs/jimp
 
-> Scoped v0.1 of [`jimp`](https://www.npmjs.com/package/jimp) — PNG/JPEG decode + encode, resize, crop, flip, rotate (90° multiples), greyscale, brightness, contrast, composite. Backed by [`image-rs`](https://crates.io/crates/image).
+> Scoped version of [`jimp`](https://www.npmjs.com/package/jimp) — PNG/JPEG decode + encode, resize, crop, flip, rotate (90° multiples), greyscale, brightness, contrast, composite. Backed by [`image-rs`](https://crates.io/crates/image).
 
 ## Install
 
@@ -35,7 +35,7 @@ const { Jimp } = await import('@amigo-labs/jimp')
 
 ## Parity
 
-Scoped v0.1 covers the most-used jimp API surface; arbitrary-angle rotate, blur/gaussian, GIF/BMP/TIFF, and `print` are not implemented. See [`__conformance__/divergences.md`](./__conformance__/divergences.md) for details.
+It covers the most-used jimp API surface; arbitrary-angle rotate, blur/gaussian, GIF/BMP/TIFF, and `print` are not implemented. See [`__conformance__/divergences.md`](./__conformance__/divergences.md) for details.
 
 ## License
 

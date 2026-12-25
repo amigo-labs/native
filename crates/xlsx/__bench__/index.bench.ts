@@ -46,6 +46,13 @@ test('read 5000-row workbook', async ({ bench }) => {
   }).run()
 })
 
+function sheetJsWrite(rows: ReturnType<typeof buildRows>) {
+  const cells = rows.map((row) => row.map((c) => (c.kind === 'number' ? c.number : c.text)))
+  const book = XLSX.utils.book_new()
+  XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet(cells), 'S')
+  return XLSX.write(book, { type: 'buffer', bookType: 'xlsx', compression: true })
+}
+
 const rows100 = buildRows(100)
 const rows5000 = buildRows(5000)
 
@@ -54,6 +61,9 @@ test('write 100-row workbook', async ({ bench }) => {
     writeWorkbook([{ name: 'S', rows: rows100 }])
   }).run()
   if (wasmWriteWorkbook) await bench('@amigo-labs/xlsx (wasm) writeWorkbook', () => { wasmWriteWorkbook!([{ name: 'S', rows: rows100 }]) }).run()
+  await bench('xlsx (SheetJS)', () => {
+    sheetJsWrite(rows100)
+  }).run()
 })
 
 test('write 5000-row workbook', async ({ bench }) => {
@@ -61,4 +71,7 @@ test('write 5000-row workbook', async ({ bench }) => {
     writeWorkbook([{ name: 'S', rows: rows5000 }])
   }).run()
   if (wasmWriteWorkbook) await bench('@amigo-labs/xlsx (wasm) writeWorkbook', () => { wasmWriteWorkbook!([{ name: 'S', rows: rows5000 }]) }).run()
+  await bench('xlsx (SheetJS)', () => {
+    sheetJsWrite(rows5000)
+  }).run()
 })

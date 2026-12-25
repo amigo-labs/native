@@ -1,11 +1,11 @@
 ---
 name: audit-crates
-description: Audit and fix crate/package consistency in the amigo-native monorepo. Use whenever new crates are added, branches are merged that introduced new crates, or you need to verify every crate follows the reference conventions established by argon2/csv/sanitize-html/slugify/xxhash. Checks __conformance__ test infrastructure (parity.spec.ts/upstream.spec.ts + fuzz.spec.ts), package.json scripts (test:conformance, test:all) and dev-deps (fast-check), README presence, npm/ platform-stub directories (6 NAPI targets), docs/packages.json registration with all metadata fields, and marquee PACKAGES count. Flags the legacy __parity__/test:parity convention as outdated. After reporting gaps, this skill offers to apply the fix plan interactively — mechanical fixes (renames, script patches, npm stubs) get applied automatically, content fixes (README, docs entries, fuzz tests) get generated as templates the user reviews. Run this before publishing, before opening PRs that add crates, after merging feature branches, or when CI fails on test:conformance or missing platform binaries.
+description: Audit and fix crate/package consistency in the amigo-native monorepo. Use whenever new crates are added, branches are merged that introduced new crates, or you need to verify every crate follows the reference conventions established by csv/sanitize-html/slugify. Checks __conformance__ test infrastructure (parity.spec.ts/upstream.spec.ts + fuzz.spec.ts), package.json scripts (test:conformance, test:all) and dev-deps (fast-check), README presence, npm/ platform-stub directories (6 NAPI targets), docs/packages.json registration with all metadata fields, and marquee PACKAGES count. Flags the legacy __parity__/test:parity convention as outdated. After reporting gaps, this skill offers to apply the fix plan interactively — mechanical fixes (renames, script patches, npm stubs) get applied automatically, content fixes (README, docs entries, fuzz tests) get generated as templates the user reviews. Run this before publishing, before opening PRs that add crates, after merging feature branches, or when CI fails on test:conformance or missing platform binaries.
 ---
 
 # audit-crates
 
-Verify every `crates/*` entry in the amigo-native monorepo conforms to the reference conventions established by **argon2**, **csv**, **sanitize-html**, **slugify**, and **xxhash** — then offer to fix the gaps.
+Verify every `crates/*` entry in the amigo-native monorepo conforms to the reference conventions established by **csv**, **sanitize-html**, and **slugify** — then offer to fix the gaps.
 
 ## When to use
 
@@ -13,7 +13,7 @@ Verify every `crates/*` entry in the amigo-native monorepo conforms to the refer
 - After merging a branch that introduced new crates (conventions diverge easily in parallel work)
 - Before publishing or opening a PR that touches package layout
 - When CI complains about `test:conformance` or missing platform stubs
-- When the GitHub Pages dashboard shows wrong package count or missing entries
+- When the website (amigo-labs.dev/native) shows wrong package count or missing entries
 
 ## Workflow — how Claude should run this skill
 
@@ -73,19 +73,17 @@ For each crate (excluding `_template`):
 | `README.md` | Every published package needs one |
 | `npm/` with 6 platform subdirs (`darwin-arm64`, `darwin-x64`, `linux-arm64-gnu`, `linux-x64-gnu`, `linux-x64-musl`, `win32-x64-msvc`) | NAPI-RS platform-stub packages — without them, `npm install` fails on that platform |
 | `__bench__/index.bench.ts` | Vitest benchmark suite consumed by `bench:report` |
-| Registered in `docs/packages.json` with all metadata fields | Appears on the GitHub Pages dashboard |
+| Registered in `docs/packages.json` with all metadata fields | Appears on the website (amigo-labs.dev/native) |
 | **WASM dual-target scaffolding** (`wasm/Cargo.toml`, `wasm/src/lib.rs`, `wasm/tests/web.rs`, `build:wasm` script, `browser` export, the five underscored `wasm/pkg/*` entries in `files`, an "Install for the browser" README section, a declared `amigo.targets`) | Browser bundlers (Vite, webpack, Angular CLI) resolve the `browser` conditional export; the `files` entries make sure the tarball actually ships the WASM artifact. Required for every crate **not** in `NODE_ONLY_CRATES`. |
 
 ### Node.js server-only group
 
-A small, explicit allow-list of crates intentionally stays Node-only and
+An explicit allow-list, currently one crate, intentionally stays Node-only and
 **must NOT** have a `wasm/` directory:
 
 | Crate | Reason |
 |---|---|
-| `argon2` | Performance — ~2× slower in WASM than native (memory-hard hash); browser password hashing is an anti-pattern |
 | `jose` | Server-only crypto — private signing keys must not ship to the browser |
-| `jwt` | Server-only crypto — same as jose |
 
 The list is the single source of truth — duplicated as a constant in
 `audit.mjs` (`NODE_ONLY_CRATES`), `scripts/sync-registry.mjs`,
@@ -117,7 +115,7 @@ The reference crates were set up so parity with the npm original can be verified
 
 The `npm/` platform stubs are what `@napi-rs/cli` publishes as `optionalDependencies`. Tiny metadata packages, but without them `npm install` fails on platforms with no matching binary — the publish is effectively broken.
 
-And `docs/packages.json` is the single source of truth for the GitHub Pages dashboard. A package not listed there is **invisible to users** even if it's on npm.
+And `docs/packages.json` is the single source of truth for the website (amigo-labs.dev/native). A package not listed there is **invisible to users** even if it's on npm.
 
 A crate that drifts from the conventions will eventually cause a CI failure, a broken install on some platform, or an embarrassing gap on the landing page. This skill catches — and offers to fix — all three before they ship.
 

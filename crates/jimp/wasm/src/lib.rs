@@ -1,5 +1,14 @@
 use amigo_jimp_core as core;
+use serde::Serialize;
 use wasm_bindgen::prelude::*;
+
+#[derive(Serialize)]
+struct BitmapJs<'a> {
+    width: u32,
+    height: u32,
+    #[serde(with = "serde_bytes")]
+    data: &'a [u8],
+}
 
 #[wasm_bindgen]
 pub struct Jimp {
@@ -70,18 +79,24 @@ impl Jimp {
     }
 
     #[wasm_bindgen]
-    pub fn contrast(&mut self, value: f64) {
-        core::contrast(&mut self.img, value);
+    pub fn contrast(&mut self, value: f64) -> Result<(), JsError> {
+        core::contrast(&mut self.img, value).map_err(|e| JsError::new(&e))
     }
 
     #[wasm_bindgen]
-    pub fn composite(&mut self, src: &Jimp, x: i64, y: i64) {
-        core::composite(&mut self.img, &src.img, x, y);
+    pub fn composite(&mut self, src: &Jimp, x: f64, y: f64) {
+        // `f64`, because an `i64` parameter would only accept a BigInt.
+        core::composite(&mut self.img, &src.img, x as i64, y as i64);
     }
 
     #[wasm_bindgen]
-    pub fn bitmap(&self) -> Vec<u8> {
-        self.img.as_raw().clone()
+    pub fn bitmap(&self) -> Result<JsValue, JsError> {
+        let bitmap = BitmapJs {
+            width: self.img.width(),
+            height: self.img.height(),
+            data: self.img.as_raw(),
+        };
+        serde_wasm_bindgen::to_value(&bitmap).map_err(|e| JsError::new(&e.to_string()))
     }
 
     #[wasm_bindgen(js_name = "getBufferSync")]

@@ -4,7 +4,12 @@
 
 use std::io::Cursor;
 
+use image::codecs::jpeg::JpegEncoder;
+
 pub use image::RgbaImage;
+
+/// The default of jimp.
+const JPEG_QUALITY: u8 = 100;
 
 pub fn from_buffer(input: &[u8]) -> Result<RgbaImage, String> {
     let img = image::load_from_memory(input).map_err(|e| format!("jimp decode: {e}"))?;
@@ -47,24 +52,20 @@ pub fn rotate(img: &RgbaImage, deg: i32) -> Result<RgbaImage, String> {
     let normalized = deg.rem_euclid(360);
     Ok(match normalized {
         0 => img.clone(),
-        90 => image::imageops::rotate90(img),
+        // Counter-clockwise like jimp; image-rs turns clockwise.
+        90 => image::imageops::rotate270(img),
         180 => image::imageops::rotate180(img),
-        270 => image::imageops::rotate270(img),
-        _ => return Err("v0.1 only supports 90° multiples for rotate()".to_string()),
+        270 => image::imageops::rotate90(img),
+        _ => return Err("rotate() only supports multiples of 90°".to_string()),
     })
 }
 
+/// Rec. 709 luminance. Like in jimp, channel values are truncated, not rounded.
 pub fn greyscale(img: &mut RgbaImage) {
     for px in img.pixels_mut() {
-        let r = px[0] as f32;
-        let g = px[1] as f32;
-        let b = px[2] as f32;
-        let y = (0.2989 * r + 0.587 * g + 0.114 * b)
-            .round()
-            .clamp(0.0, 255.0) as u8;
-        px[0] = y;
-        px[1] = y;
-        px[2] = y;
+        let [r, g, b, _] = px.0.map(f64::from);
+        let y = (0.2126 * r + 0.7152 * g + 0.0722 * b) as u8;
+        px.0[..3].fill(y);
     }
 }
 
@@ -76,39 +77,29 @@ pub fn invert(img: &mut RgbaImage) {
     }
 }
 
-pub fn brightness(img: &mut RgbaImage, value: f64) {
-    let clamped = value.clamp(-1.0, 1.0);
+fn map_colors(img: &mut RgbaImage, f: impl Fn(f64) -> f64) {
+    // `as u8` truncates and saturates, and turns NaN into 0.
+    let table: [u8; 256] = std::array::from_fn(|c| f(c as f64) as u8);
     for px in img.pixels_mut() {
         for c in &mut px.0[..3] {
-            let f = *c as f64;
-            let v = if clamped < 0.0 {
-                f * (1.0 + clamped)
-            } else {
-                f + (255.0 - f) * clamped
-            };
-            *c = v.round().clamp(0.0, 255.0) as u8;
+            *c = table[*c as usize];
         }
     }
 }
 
-pub fn contrast(img: &mut RgbaImage, value: f64) {
-    let clamped = value.clamp(-1.0, 1.0);
-    let adjust = |c: u8| -> u8 {
-        let f = c as f64 / 255.0;
-        let v = if clamped < 0.0 {
-            ((f - 0.5) * (1.0 + clamped)) + 0.5
-        } else if clamped > 0.0 {
-            (f - 0.5) / (1.0 - clamped).max(1e-9) + 0.5
-        } else {
-            f
-        };
-        (v.clamp(0.0, 1.0) * 255.0).round() as u8
-    };
-    for px in img.pixels_mut() {
-        px[0] = adjust(px[0]);
-        px[1] = adjust(px[1]);
-        px[2] = adjust(px[2]);
+/// Multiplies the colour channels: 1 changes nothing, 0 gives black.
+pub fn brightness(img: &mut RgbaImage, value: f64) {
+    map_colors(img, |c| c * value);
+}
+
+/// `value` goes from -1 (grey) over 0 (no change) to 1 (only black and white).
+pub fn contrast(img: &mut RgbaImage, value: f64) -> Result<(), String> {
+    if !(-1.0..=1.0).contains(&value) {
+        return Err("contrast must be a number between -1 and 1".to_string());
     }
+    let factor = (value + 1.0) / (1.0 - value);
+    map_colors(img, |c| (factor * (c - 127.0) + 127.0).floor());
+    Ok(())
 }
 
 pub fn composite(dst: &mut RgbaImage, src: &RgbaImage, x: i64, y: i64) {
@@ -116,18 +107,25 @@ pub fn composite(dst: &mut RgbaImage, src: &RgbaImage, x: i64, y: i64) {
 }
 
 pub fn encode(img: &RgbaImage, mime: &str) -> Result<Vec<u8>, String> {
-    let mut out: Vec<u8> = Vec::new();
-    let mut cursor = Cursor::new(&mut out);
-    let fmt = match mime {
-        "image/png" => image::ImageFormat::Png,
-        "image/jpeg" | "image/jpg" => image::ImageFormat::Jpeg,
+    let mut out = Cursor::new(Vec::new());
+    match mime {
+        "image/png" => img.write_to(&mut out, image::ImageFormat::Png),
+        "image/jpeg" | "image/jpg" => {
+            // JPEG has no alpha channel; jimp drops it as well.
+            let rgb: Vec<u8> = img.pixels().flat_map(|p| [p[0], p[1], p[2]]).collect();
+            JpegEncoder::new_with_quality(&mut out, JPEG_QUALITY).encode(
+                &rgb,
+                img.width(),
+                img.height(),
+                image::ExtendedColorType::Rgb8,
+            )
+        }
         other => {
             return Err(format!(
-                "v0.1 supports image/png and image/jpeg only (got: {other})"
+                "only image/png and image/jpeg are supported (got: {other})"
             ));
         }
-    };
-    img.write_to(&mut cursor, fmt)
-        .map_err(|e| format!("jimp encode: {e}"))?;
-    Ok(out)
+    }
+    .map_err(|e| format!("jimp encode: {e}"))?;
+    Ok(out.into_inner())
 }

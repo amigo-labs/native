@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 use wasm_bindgen::prelude::*;
 
 #[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
 struct ZipEntryInfoJs {
     name: String,
     size: u64,
@@ -17,6 +18,8 @@ struct ZipEntryInfoJs {
 #[derive(Serialize)]
 struct ZipEntryDataJs {
     name: String,
+    // A plain `Vec<u8>` would become an array of numbers, not a `Uint8Array`.
+    #[serde(with = "serde_bytes")]
     data: Vec<u8>,
 }
 

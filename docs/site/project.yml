@@ -56,8 +56,8 @@ features:
       de: Die meisten Pakete enthalten im selben Tarball ein napi-Binary für Node.js und einen WASM-Build für Browser und Bundler (Vite, esbuild, webpack ≥ 5, Rollup). Bedingte Exports wählen den passenden aus; der Import bleibt gleich.
   - title: { en: Server-only where it matters, de: "Nur auf dem Server, wo es darauf ankommt" }
     text:
-      en: argon2, jose and jwt stay Node-only on purpose — browser password hashing is an anti-pattern, and private signing keys must not ship to the browser.
-      de: argon2, jose und jwt bleiben bewusst Node-only – Passwort-Hashing im Browser ist ein Anti-Pattern, und private Signaturschlüssel gehören nicht in den Browser.
+      en: jose stays Node-only on purpose — private signing keys must not ship to the browser.
+      de: jose bleibt bewusst Node-only – private Signaturschlüssel gehören nicht in den Browser.
   - title: { en: No dependency tree, de: Kein Abhängigkeitsbaum }
     text:
       en: Installing a package pulls in the package and its platform binary, nothing else. The one exception is sanitize-html, whose compatibility layer uses htmlparser2.
@@ -85,3 +85,27 @@ releases:
   versioned: false
 
 catalog: docs/packages.json
+
+# Both the chart and the benchmarks page are generated: node scripts/render-site.mjs
+benchmarks:
+  - benchmarks/speedup.json
+
+pages:
+  - slug: getting-started
+    title: { en: Getting started, de: Erste Schritte }
+    summary:
+      en: Installation, when a native package pays off, Node.js and browser builds, and troubleshooting.
+      de: Installation, wann sich ein natives Paket lohnt, Node.js- und Browser-Build und Fehlerbehebung.
+    body: { en: pages/getting-started.md, de: pages/getting-started.de.md }
+  - slug: benchmarks
+    title: { en: Benchmarks, de: Benchmarks }
+    summary:
+      en: Every package against its fastest alternative, native and as WASM.
+      de: Jedes Paket gegen seine schnellste Alternative, nativ und als WASM.
+    body: { en: pages/benchmarks.md, de: pages/benchmarks.de.md }
+  - slug: perf-review
+    title: { en: Perf review, de: Perf-Review }
+    summary:
+      en: How packages are measured and judged, and what happens to the slow ones.
+      de: Wie Pakete gemessen und eingestuft werden und was mit den langsamen passiert.
+    body: { en: pages/perf-review.md, de: pages/perf-review.de.md }

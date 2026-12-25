@@ -1,0 +1,277 @@
+{
+  "title": {
+    "en": "Speed-up per package",
+    "de": "Geschwindigkeitsgewinn je Paket"
+  },
+  "intro": {
+    "en": "Median over all scenarios, against the fastest alternative in each. 1 × is equally fast.",
+    "de": "Median über alle Szenarien, jeweils gegen die schnellste Alternative. 1 × ist gleich schnell."
+  },
+  "better": "higher",
+  "unit": "×",
+  "machine": "Node.js, linux/x64",
+  "method": "https://github.com/amigo-labs/native#benchmark",
+  "groups": [
+    {
+      "label": {
+        "en": "Native (Node.js)",
+        "de": "Nativ (Node.js)"
+      },
+      "results": [
+        {
+          "name": "graph-layout",
+          "value": 66.7,
+          "own": true
+        },
+        {
+          "name": "file-type",
+          "value": 51.39,
+          "own": true
+        },
+        {
+          "name": "diff",
+          "value": 26.09,
+          "own": true
+        },
+        {
+          "name": "svgo",
+          "value": 16.6,
+          "own": true
+        },
+        {
+          "name": "turndown",
+          "value": 11.38,
+          "own": true
+        },
+        {
+          "name": "jimp",
+          "value": 9.2,
+          "own": true
+        },
+        {
+          "name": "commonmark",
+          "value": 8.45,
+          "own": true
+        },
+        {
+          "name": "force-layout",
+          "value": 8.39,
+          "own": true
+        },
+        {
+          "name": "fuse",
+          "value": 7.82,
+          "own": true
+        },
+        {
+          "name": "language-detect",
+          "value": 7.45,
+          "own": true
+        },
+        {
+          "name": "jpeg-js",
+          "value": 7.36,
+          "own": true
+        },
+        {
+          "name": "stemmer",
+          "value": 6.47,
+          "own": true
+        },
+        {
+          "name": "pdf",
+          "value": 5.44,
+          "own": true
+        },
+        {
+          "name": "zip",
+          "value": 4.77,
+          "own": true
+        },
+        {
+          "name": "minisearch",
+          "value": 4.29,
+          "own": true
+        },
+        {
+          "name": "deepmerge",
+          "value": 4.18,
+          "own": true
+        },
+        {
+          "name": "jose",
+          "value": 3.02,
+          "own": true
+        },
+        {
+          "name": "sanitize-html",
+          "value": 3,
+          "own": true
+        },
+        {
+          "name": "slugify",
+          "value": 3,
+          "own": true
+        },
+        {
+          "name": "bm25",
+          "value": 2.45,
+          "own": true
+        },
+        {
+          "name": "pngjs",
+          "value": 2.25,
+          "own": true
+        },
+        {
+          "name": "xlsx",
+          "value": 2.2,
+          "own": true
+        },
+        {
+          "name": "pdf-parse",
+          "value": 1.96,
+          "own": true
+        },
+        {
+          "name": "sentences",
+          "value": 1.9,
+          "own": true
+        },
+        {
+          "name": "csv",
+          "value": 1.85,
+          "own": true
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "WASM (browser build, run in Node.js)",
+        "de": "WASM (Browser-Build, in Node.js gemessen)"
+      },
+      "results": [
+        {
+          "name": "graph-layout",
+          "value": 92.6,
+          "own": true
+        },
+        {
+          "name": "diff",
+          "value": 16.4,
+          "own": true
+        },
+        {
+          "name": "svgo",
+          "value": 11.67,
+          "own": true
+        },
+        {
+          "name": "turndown",
+          "value": 8.85,
+          "own": true
+        },
+        {
+          "name": "file-type",
+          "value": 7.32,
+          "own": true
+        },
+        {
+          "name": "force-layout",
+          "value": 6.66,
+          "own": true
+        },
+        {
+          "name": "jpeg-js",
+          "value": 5.49,
+          "own": true
+        },
+        {
+          "name": "jimp",
+          "value": 5.29,
+          "own": true
+        },
+        {
+          "name": "commonmark",
+          "value": 5.07,
+          "own": true
+        },
+        {
+          "name": "stemmer",
+          "value": 4.86,
+          "own": true
+        },
+        {
+          "name": "language-detect",
+          "value": 4.79,
+          "own": true
+        },
+        {
+          "name": "fuse",
+          "value": 4.55,
+          "own": true
+        },
+        {
+          "name": "pdf",
+          "value": 4.3,
+          "own": true
+        },
+        {
+          "name": "pdf-parse",
+          "value": 4.3,
+          "own": true
+        },
+        {
+          "name": "minisearch",
+          "value": 3.79,
+          "own": true
+        },
+        {
+          "name": "zip",
+          "value": 3.22,
+          "own": true
+        },
+        {
+          "name": "xlsx",
+          "value": 2.28,
+          "own": true
+        },
+        {
+          "name": "sanitize-html",
+          "value": 2.11,
+          "own": true
+        },
+        {
+          "name": "bm25",
+          "value": 2.01,
+          "own": true
+        },
+        {
+          "name": "slugify",
+          "value": 1.77,
+          "own": true
+        },
+        {
+          "name": "pngjs",
+          "value": 1.51,
+          "own": true
+        },
+        {
+          "name": "csv",
+          "value": 1.35,
+          "own": true
+        },
+        {
+          "name": "sentences",
+          "value": 1.32,
+          "own": true
+        },
+        {
+          "name": "deepmerge",
+          "value": 0.48,
+          "own": true
+        }
+      ]
+    }
+  ]
+}

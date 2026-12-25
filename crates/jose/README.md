@@ -6,7 +6,7 @@
 
 JOSE key-format primitives powered by Rust via [NAPI-RS](https://napi.rs). Native Ed25519 JWK generation and RFC 7638 thumbprints — a fast companion to the [`jose`](https://www.npmjs.com/package/jose) npm package's key-handling subset.
 
-> **v0.1 scope.** Ed25519 key-pair generation and JWK thumbprints only. JWS sign/verify is provided by [`@amigo-labs/jwt`](https://www.npmjs.com/package/@amigo-labs/jwt). JWE encrypt/decrypt is roadmap for v0.2. **RSA key generation is not exposed** because Node's built-in `crypto.generateKeyPair('rsa')` (OpenSSL via the libuv thread-pool) outpaces every pure-Rust `rsa` crate we can link — see the "Notes on RSA" section below.
+> **v0.1 scope.** Ed25519 key-pair generation and JWK thumbprints only. JWS sign/verify is provided by the [`jose`](https://www.npmjs.com/package/jose) npm package. JWE encrypt/decrypt is roadmap for v0.2. **RSA key generation is not exposed** because Node's built-in `crypto.generateKeyPair('rsa')` (OpenSSL via the libuv thread-pool) outpaces every pure-Rust `rsa` crate we can link — see the "Notes on RSA" section below.
 
 ## Installation
 
@@ -39,7 +39,7 @@ Computes the SHA-256 JWK thumbprint per RFC 7638. Returns a base64url-encoded st
 
 ## Performance
 
-Live benchmark numbers vs [`jose`](https://www.npmjs.com/package/jose) (panva) are on the [dashboard](https://amigo-native.amigo-labs.workers.dev/) and in [`docs/data.json`](../../docs/data.json).
+Live benchmark numbers vs [`jose`](https://www.npmjs.com/package/jose) (panva) are on the [benchmarks page](https://amigo-labs.dev/native/benchmarks/) and in [`docs/data.json`](../../docs/data.json).
 
 ## Notes on RSA
 

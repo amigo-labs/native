@@ -1,9 +1,9 @@
 {
   "crate": "bm25",
-  "generatedAt": "2026-05-28T21:42:41.414Z",
-  "commit": "45d29b4",
+  "generatedAt": "2026-12-25T22:58:07.204Z",
+  "commit": "9495462",
   "runner": "linux-x64",
-  "nodeVersion": "v24.16.0",
+  "nodeVersion": "v26.15.1",
   "suites": [
     {
       "file": "crates/bm25/__bench__/index.bench.ts",
@@ -11,9 +11,21 @@
       "entries": [
         {
           "name": "@amigo-labs/bm25 (napi) addAll",
-          "hz": 287.54,
-          "rme": 0.58,
-          "samples": 144
+          "hz": 320.36,
+          "rme": 0.71,
+          "samples": 321
+        },
+        {
+          "name": "@amigo-labs/bm25 (wasm) addAll",
+          "hz": 255.6,
+          "rme": 0.97,
+          "samples": 256
+        },
+        {
+          "name": "wink-bm25-text-search",
+          "hz": 97.11,
+          "rme": 5.34,
+          "samples": 98
         }
       ]
     },
@@ -23,15 +35,27 @@
       "entries": [
         {
           "name": "@amigo-labs/bm25 (napi) search",
-          "hz": 18012.67,
-          "rme": 0.54,
-          "samples": 9007
+          "hz": 21265.82,
+          "rme": 0.41,
+          "samples": 21266
+        },
+        {
+          "name": "@amigo-labs/bm25 (wasm) search",
+          "hz": 18291.55,
+          "rme": 0.4,
+          "samples": 18292
+        },
+        {
+          "name": "wink-bm25-text-search",
+          "hz": 13206.71,
+          "rme": 0.83,
+          "samples": 13213
         },
         {
           "name": "okapibm25 (rebuild every query)",
-          "hz": 1370.76,
-          "rme": 0.4,
-          "samples": 686
+          "hz": 1627.27,
+          "rme": 0.73,
+          "samples": 1628
         }
       ]
     }

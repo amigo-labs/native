@@ -17,3 +17,5 @@ rust_xlsxwriter = "0.101"
 # workspace-level `--cfg getrandom_backend="wasm_js"` rustflag.
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 getrandom = { version = "0.3", features = ["wasm_js"] }
+# Without this feature `SystemTime::now()` traps and nothing can be written.
+rust_xlsxwriter = { version = "0.101", features = ["wasm"] }

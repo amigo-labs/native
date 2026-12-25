@@ -42,6 +42,3 @@ sanitize-skip-categorization.md
 .wrangler/
 .dev.vars
 
-# Astro (web/)
-web/dist/
-web/.astro/

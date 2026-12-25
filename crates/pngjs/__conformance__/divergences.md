@@ -1,15 +1,11 @@
 # Divergences — pngjs
 
-> Empty if parity is 100%. Entries added as divergences are found.
+> Differences from the `pngjs` npm package. Each behavioural one has an `it.fails`
+> test, so a fix shows up as a failing test here.
 
-<!--
-Template for a divergence entry:
+## `colorType` is always `rgba`
 
-## <short title>
-
-- **Input:** `...`
-- **Upstream:** `...`
-- **@amigo-labs/pngjs:** `...`
-- **Why:** <one or two sentences>
-- **Workaround:** <if any>
--->
+- **Input:** an RGB file
+- **Upstream:** `2`
+- **@amigo-labs/pngjs:** `'rgba'`
+- **Why:** Ours describes the returned pixels, upstream the file.

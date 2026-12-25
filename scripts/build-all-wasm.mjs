@@ -14,7 +14,7 @@
  * if missing the optimisation step is skipped with a warning instead of
  * failing the build.
  *
- * Skips the Node-only tier (argon2 / jose / jwt) — these crates intentionally
+ * Skips the Node-only tier (jose), which intentionally
  * ship no wasm sub-directory per docs/specs/expansion-2026.md.
  */
 
@@ -23,7 +23,7 @@ import { existsSync, readdirSync, renameSync, rmSync, statSync, unlinkSync } fro
 import { join } from 'node:path'
 
 const root = process.cwd()
-const NODE_ONLY_CRATES = new Set(['argon2', 'jose', 'jwt'])
+const NODE_ONLY_CRATES = new Set(['jose'])
 
 function parseArgs(argv) {
   const args = { crates: null, optimize: false }

@@ -6,6 +6,8 @@ use wasm_bindgen::prelude::*;
 struct DecodedJpegJs {
     width: u32,
     height: u32,
+    // A plain `Vec<u8>` would become an array of numbers, not a `Uint8Array`.
+    #[serde(with = "serde_bytes")]
     data: Vec<u8>,
 }
 

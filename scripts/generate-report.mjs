@@ -13,9 +13,8 @@
  *   docs/history/<crate>.jsonl     — append-only trend log. One JSONL line
  *                                    per bench run per crate; compact
  *                                    (only hz + ratio) so it stays small.
- *   docs/data.json                 — legacy aggregate the dashboard
- *                                    (docs/app.js) consumes directly.
- *                                    Rebuilt from every shard on every run.
+ *   docs/data.json                 — aggregate, rebuilt from every shard on
+ *                                    every run.
  *   docs/packages.json             — only the `speedup` field per entry is
  *                                    regenerated from the aggregated data.
  *
@@ -170,15 +169,12 @@ function entryVariant(name) {
 
 /**
  * Tier of an amigo bench entry: `'napi'` for native bindings, `'wasm'` for
- * the wasm-bindgen build, `null` for everything else (competitors or legacy
- * unsuffixed amigo entries). Driven entirely by the label suffix injected
- * by `scripts/scaffold-wasm-bench.mjs`.
+ * the wasm-bindgen build, `null` for competitors. An amigo entry without a
+ * suffix (injected by `scripts/scaffold-wasm-bench.mjs`) is the native one.
  */
 function entryTier(name) {
   if (!name.includes('@amigo')) return null
-  if (name.includes('(napi)')) return 'napi'
-  if (name.includes('(wasm)')) return 'wasm'
-  return null
+  return name.includes('(wasm)') ? 'wasm' : 'napi'
 }
 
 /**
@@ -230,7 +226,7 @@ function ratiosToLabel(ratios) {
 }
 
 /**
- * Build the speedupDetails structure consumed by the web UI per
+ * Build the speedupDetails structure consumed by scripts/render-site.mjs per
  * docs/specs/wasm-perf-coverage.md Phase 5.
  *
  *   {
@@ -261,7 +257,9 @@ function computeSpeedupDetails(suites) {
       ? Math.exp(hzs.reduce((s, h) => s + Math.log(h), 0) / hzs.length)
       : null
     const sortedRatios = [...ratios].sort((a, b) => a - b)
-    const medianRatio = sortedRatios[Math.floor(sortedRatios.length / 2)]
+    const mid = sortedRatios.length >> 1
+    const medianRatio =
+      sortedRatios.length % 2 ? sortedRatios[mid] : (sortedRatios[mid - 1] + sortedRatios[mid]) / 2
     result[tier] = {
       label,
       hz: geomHz !== null ? Math.round(geomHz) : null,

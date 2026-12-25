@@ -1,0 +1,105 @@
+{
+  "crate": "jpeg-js",
+  "generatedAt": "2026-12-25T22:58:07.204Z",
+  "commit": "9495462",
+  "runner": "linux-x64",
+  "nodeVersion": "v26.15.1",
+  "suites": [
+    {
+      "file": "crates/jpeg-js/__bench__/index.bench.ts",
+      "name": "decode 128×128",
+      "entries": [
+        {
+          "name": "@amigo-labs/jpeg-js (napi)",
+          "hz": 4485.58,
+          "rme": 1.86,
+          "samples": 4486
+        },
+        {
+          "name": "@amigo-labs/jpeg-js (wasm)",
+          "hz": 3473.73,
+          "rme": 0.84,
+          "samples": 3474
+        },
+        {
+          "name": "jpeg-js",
+          "hz": 569.13,
+          "rme": 6.77,
+          "samples": 570
+        }
+      ]
+    },
+    {
+      "file": "crates/jpeg-js/__bench__/index.bench.ts",
+      "name": "encode 128×128, quality 80",
+      "entries": [
+        {
+          "name": "@amigo-labs/jpeg-js (napi)",
+          "hz": 6010.13,
+          "rme": 0.26,
+          "samples": 6011
+        },
+        {
+          "name": "@amigo-labs/jpeg-js (wasm)",
+          "hz": 4489.86,
+          "rme": 0.46,
+          "samples": 4490
+        },
+        {
+          "name": "jpeg-js",
+          "hz": 72.25,
+          "rme": 20.53,
+          "samples": 75
+        }
+      ]
+    },
+    {
+      "file": "crates/jpeg-js/__bench__/index.bench.ts",
+      "name": "decode 1024×768",
+      "entries": [
+        {
+          "name": "@amigo-labs/jpeg-js (napi)",
+          "hz": 112.75,
+          "rme": 6.93,
+          "samples": 114
+        },
+        {
+          "name": "@amigo-labs/jpeg-js (wasm)",
+          "hz": 78.96,
+          "rme": 3.55,
+          "samples": 80
+        },
+        {
+          "name": "jpeg-js",
+          "hz": 16.48,
+          "rme": 13.13,
+          "samples": 64
+        }
+      ]
+    },
+    {
+      "file": "crates/jpeg-js/__bench__/index.bench.ts",
+      "name": "encode 1024×768, quality 80",
+      "entries": [
+        {
+          "name": "@amigo-labs/jpeg-js (napi)",
+          "hz": 126.99,
+          "rme": 0.96,
+          "samples": 127
+        },
+        {
+          "name": "@amigo-labs/jpeg-js (wasm)",
+          "hz": 91.86,
+          "rme": 1.7,
+          "samples": 92
+        },
+        {
+          "name": "jpeg-js",
+          "hz": 18.82,
+          "rme": 6.25,
+          "samples": 64
+        }
+      ]
+    }
+  ]
+}

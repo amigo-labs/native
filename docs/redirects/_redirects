@@ -1,0 +1,9 @@
+# native.amigo-labs.dev moved to amigo-labs.dev/native/ (see wrangler.toml).
+/getting-started https://amigo-labs.dev/native/getting-started/ 301
+/getting-started/ https://amigo-labs.dev/native/getting-started/ 301
+/perf-review https://amigo-labs.dev/native/perf-review/ 301
+/perf-review/ https://amigo-labs.dev/native/perf-review/ 301
+/changelog https://amigo-labs.dev/native/releases/ 301
+/changelog/ https://amigo-labs.dev/native/releases/ 301
+/packages/* https://amigo-labs.dev/native/benchmarks/ 301
+/* https://amigo-labs.dev/native/ 301

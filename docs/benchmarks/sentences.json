@@ -1,9 +1,9 @@
 {
   "crate": "sentences",
-  "generatedAt": "2026-07-21T20:18:29.127Z",
-  "commit": "f558865",
+  "generatedAt": "2026-12-25T22:58:07.204Z",
+  "commit": "9495462",
   "runner": "linux-x64",
-  "nodeVersion": "v24.18.0",
+  "nodeVersion": "v26.15.1",
   "suites": [
     {
       "file": "crates/sentences/__bench__/index.bench.ts",
@@ -11,21 +11,33 @@
       "entries": [
         {
           "name": "@amigo-labs/sentences (napi) split()",
-          "hz": 119995,
-          "rme": 0.15,
-          "samples": 59998
+          "hz": 152337.45,
+          "rme": 0.34,
+          "samples": 152338
+        },
+        {
+          "name": "@amigo-labs/sentences (wasm) split()",
+          "hz": 194486.76,
+          "rme": 0.31,
+          "samples": 194487
         },
         {
           "name": "@amigo-labs/sentences (napi) splitToOffsets()",
-          "hz": 93564.6,
-          "rme": 0.27,
-          "samples": 46783
+          "hz": 62485.67,
+          "rme": 1.02,
+          "samples": 62486
+        },
+        {
+          "name": "@amigo-labs/sentences (wasm) splitToOffsets()",
+          "hz": 233835.74,
+          "rme": 0.21,
+          "samples": 233836
         },
         {
           "name": "sbd",
-          "hz": 366318.52,
-          "rme": 0.37,
-          "samples": 183160
+          "hz": 420650.51,
+          "rme": 0.72,
+          "samples": 420651
         }
       ]
     },
@@ -35,21 +47,33 @@
       "entries": [
         {
           "name": "@amigo-labs/sentences (napi) split()",
-          "hz": 29051.35,
-          "rme": 0.31,
-          "samples": 14526
+          "hz": 37235.2,
+          "rme": 0.33,
+          "samples": 37236
+        },
+        {
+          "name": "@amigo-labs/sentences (wasm) split()",
+          "hz": 22554.25,
+          "rme": 0.44,
+          "samples": 22555
         },
         {
           "name": "@amigo-labs/sentences (napi) splitToOffsets()",
-          "hz": 31698.38,
-          "rme": 0.6,
-          "samples": 15850
+          "hz": 49906.8,
+          "rme": 0.41,
+          "samples": 49907
+        },
+        {
+          "name": "@amigo-labs/sentences (wasm) splitToOffsets()",
+          "hz": 32393.56,
+          "rme": 0.19,
+          "samples": 32394
         },
         {
           "name": "sbd",
-          "hz": 9237.02,
-          "rme": 1.06,
-          "samples": 4619
+          "hz": 10847.21,
+          "rme": 0.71,
+          "samples": 10848
         }
       ]
     }

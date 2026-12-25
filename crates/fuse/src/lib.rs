@@ -1,6 +1,7 @@
 //! Fuzzy search index — thin napi wrapper around `amigo-fuse-core`.
 
 use amigo_fuse_core as core;
+use napi::{Error, Result};
 use napi_derive::napi;
 
 #[napi(object)]
@@ -52,10 +53,10 @@ fn into_core(opts: Option<FuseOptions>) -> core::FuseOptions {
 #[napi]
 impl Fuse {
     #[napi(constructor)]
-    pub fn new(records_json: Vec<String>, options: Option<FuseOptions>) -> Self {
-        Self {
-            inner: core::Fuse::new(records_json, into_core(options)),
-        }
+    pub fn new(records_json: Vec<String>, options: Option<FuseOptions>) -> Result<Self> {
+        core::Fuse::new(records_json, into_core(options))
+            .map(|inner| Self { inner })
+            .map_err(Error::from_reason)
     }
 
     #[napi]

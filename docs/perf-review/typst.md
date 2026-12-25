@@ -1,6 +1,10 @@
 # Candidate review: `typst`
 
-> **Status:** GO (as a new package, not a drop-in) · **Predicted:** 🟢 Green · **Reviewed:** 2026-04-20
+> **Status:** 🗄️ **ARCHIVED 2026-12-25** · does not compile and cannot be measured
+> against an alternative. See the [post-mortem](../post-mortems/typst.md). The
+> review below is the state before that.
+>
+> **Previous status:** GO (as a new package, not a drop-in) · **Predicted:** 🟢 Green · **Reviewed:** 2026-04-20
 > **Shipped:** v0.1 on branch `claude/crate-performance-audit-6KLOJ` (2026-04-23). Benchmarks measured.
 
 

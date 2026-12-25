@@ -1,25 +1,31 @@
 {
   "crate": "language-detect",
-  "generatedAt": "2026-05-22T13:00:24.045Z",
-  "commit": "b67b03d",
+  "generatedAt": "2026-12-25T22:58:07.204Z",
+  "commit": "9495462",
   "runner": "linux-x64",
-  "nodeVersion": "v24.15.0",
+  "nodeVersion": "v26.15.1",
   "suites": [
     {
       "file": "crates/language-detect/__bench__/index.bench.ts",
       "name": "language-detect — tweet (50 B)",
       "entries": [
         {
-          "name": "@amigo-labs/language-detect",
-          "hz": 12137.51,
-          "rme": 0.74,
-          "samples": 6069
+          "name": "@amigo-labs/language-detect (napi)",
+          "hz": 12177.87,
+          "rme": 0.53,
+          "samples": 12178
+        },
+        {
+          "name": "@amigo-labs/language-detect (wasm)",
+          "hz": 9681.92,
+          "rme": 0.24,
+          "samples": 9682
         },
         {
           "name": "franc",
-          "hz": 7019.62,
-          "rme": 0.26,
-          "samples": 3510
+          "hz": 6600.86,
+          "rme": 0.6,
+          "samples": 6601
         }
       ]
     },
@@ -28,16 +34,22 @@
       "name": "language-detect — paragraph (~300 B)",
       "entries": [
         {
-          "name": "@amigo-labs/language-detect",
-          "hz": 8835.18,
-          "rme": 0.52,
-          "samples": 4418
+          "name": "@amigo-labs/language-detect (napi)",
+          "hz": 9104.69,
+          "rme": 0.35,
+          "samples": 9105
+        },
+        {
+          "name": "@amigo-labs/language-detect (wasm)",
+          "hz": 6528.53,
+          "rme": 0.25,
+          "samples": 6529
         },
         {
           "name": "franc",
-          "hz": 1096.13,
-          "rme": 0.22,
-          "samples": 549
+          "hz": 955.95,
+          "rme": 0.39,
+          "samples": 956
         }
       ]
     },
@@ -46,16 +58,22 @@
       "name": "language-detect — article (~11 KB)",
       "entries": [
         {
-          "name": "@amigo-labs/language-detect",
-          "hz": 4946.72,
-          "rme": 0.4,
-          "samples": 2474
+          "name": "@amigo-labs/language-detect (napi)",
+          "hz": 5541.37,
+          "rme": 0.28,
+          "samples": 5542
+        },
+        {
+          "name": "@amigo-labs/language-detect (wasm)",
+          "hz": 3568.39,
+          "rme": 0.15,
+          "samples": 3569
         },
         {
           "name": "franc",
-          "hz": 835.62,
-          "rme": 0.33,
-          "samples": 418
+          "hz": 744.22,
+          "rme": 0.6,
+          "samples": 745
         }
       ]
     }

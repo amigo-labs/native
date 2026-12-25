@@ -1,15 +1,17 @@
 # Divergences — jimp
 
-> Empty if parity is 100%. Entries added as divergences are found.
+> Differences from the `jimp` npm package.
 
-<!--
-Template for a divergence entry:
+## Resizing images with hard edges
 
-## <short title>
+- **Input:** `resize(w, h)`
+- **Upstream:** bilinear
+- **@amigo-labs/jimp:** triangle filter
+- **Why:** Smooth images match within 2 of 255; sharp pixel patterns differ visibly.
 
-- **Input:** `...`
-- **Upstream:** `...`
-- **@amigo-labs/jimp:** `...`
-- **Why:** <one or two sentences>
-- **Workaround:** <if any>
--->
+## Not supported
+
+- **Input:** rotation by other angles, blur, `print`, BMP / GIF / TIFF
+- **Upstream:** supported
+- **@amigo-labs/jimp:** throws, or the method does not exist
+- **Why:** outside of the scope of this package.

@@ -53,9 +53,9 @@ impl Fuse {
     #[wasm_bindgen(constructor)]
     pub fn new(records_json: Vec<String>, options: JsValue) -> Result<Fuse, JsError> {
         let opts = parse_opts(options)?;
-        Ok(Fuse {
-            inner: core::Fuse::new(records_json, opts),
-        })
+        core::Fuse::new(records_json, opts)
+            .map(|inner| Fuse { inner })
+            .map_err(|e| JsError::new(&e))
     }
 
     #[wasm_bindgen]

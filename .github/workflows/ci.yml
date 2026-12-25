@@ -21,14 +21,12 @@ env:
   # Source of truth: docs/specs/expansion-2026.md § Node.js server-only tier.
   # Mirrored by .agents/skills/audit-crates/scripts/audit.mjs (NODE_ONLY_CRATES)
   # and by .github/workflows/release.yml (the publish-job WASM build gate).
-  NODE_ONLY_CRATES: 'argon2 jose jwt'
+  NODE_ONLY_CRATES: 'jose'
   # Crates temporarily skipped in CI because of an unresolved upstream
   # build break. Mirrors `[workspace] exclude` in Cargo.toml.
   # Remove a crate from this list once it compiles again on stable rustc
   # and unexclude it in Cargo.toml in the same commit.
-  #   typst — typst-library 0.14.x has an E0282 in foundations/str.rs:700
-  #           on stable rustc; fixed upstream but no crates.io release yet.
-  BROKEN_CRATES: 'typst'
+  BROKEN_CRATES: ''
 
 jobs:
   # ── change detection ────────────────────────────────────────────────────
@@ -118,6 +116,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Check crate registry is in sync
         run: node scripts/sync-registry.mjs --check
+      - name: Check the benchmark data for amigo-labs.dev is in sync
+        run: node scripts/render-site.mjs --check
       - name: Check agent skills mirrors are in sync
         run: node .agents/sync.mjs --check
       - run: pnpm run lint
@@ -428,11 +428,7 @@ jobs:
             pnpm -r $broken_filters --workspace-concurrency=4 run build
           else
             echo "::notice::Building only: ${{ needs.detect-changes.outputs.crates }}"
-            # commonmark is always built — `test-node` runs
-            # render-readmes.mjs which requires the commonmark binary,
-            # so partial builds that don't touch commonmark would
-            # otherwise leave the artifact missing it.
-            filters="--filter @amigo-labs/commonmark"
+            filters=""
             for c in $(echo "${{ needs.detect-changes.outputs.crates }}" | tr ',' ' '); do
               if echo " $BROKEN_CRATES " | grep -q " $c "; then
                 echo "::notice::Skipping build for $c (in BROKEN_CRATES)"
@@ -470,10 +466,6 @@ jobs:
         with:
           name: napi-binaries
           path: crates/
-      - name: Check rendered READMEs are in sync
-        run: node scripts/render-readmes.mjs --check
-      - name: Check rendered perf-reviews are in sync
-        run: node scripts/render-perf-reviews.mjs --check
       - name: Test crates
         run: |
           set -euo pipefail
@@ -625,10 +617,11 @@ jobs:
           node scripts/measure-size.mjs
           node scripts/parity-report.mjs
           node scripts/generate-report.mjs
+          node scripts/render-site.mjs
       - name: Commit shards + history + aggregate
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/benchmarks/ docs/history/ docs/data.json docs/packages.json
+          git add docs/benchmarks/ docs/history/ docs/data.json docs/packages.json docs/site/
           git diff --cached --quiet || git commit -m "docs: update benchmarks [skip ci]"
           git push

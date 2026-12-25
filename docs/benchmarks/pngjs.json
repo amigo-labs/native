@@ -1,0 +1,105 @@
+{
+  "crate": "pngjs",
+  "generatedAt": "2026-12-25T22:58:07.204Z",
+  "commit": "9495462",
+  "runner": "linux-x64",
+  "nodeVersion": "v26.15.1",
+  "suites": [
+    {
+      "file": "crates/pngjs/__bench__/index.bench.ts",
+      "name": "decode 128×128",
+      "entries": [
+        {
+          "name": "@amigo-labs/pngjs (napi)",
+          "hz": 5721.66,
+          "rme": 1.24,
+          "samples": 5722
+        },
+        {
+          "name": "@amigo-labs/pngjs (wasm)",
+          "hz": 3971.72,
+          "rme": 0.9,
+          "samples": 3972
+        },
+        {
+          "name": "pngjs",
+          "hz": 987.93,
+          "rme": 3.84,
+          "samples": 989
+        }
+      ]
+    },
+    {
+      "file": "crates/pngjs/__bench__/index.bench.ts",
+      "name": "encode 128×128",
+      "entries": [
+        {
+          "name": "@amigo-labs/pngjs (napi)",
+          "hz": 194.6,
+          "rme": 0.32,
+          "samples": 195
+        },
+        {
+          "name": "@amigo-labs/pngjs (wasm)",
+          "hz": 146.22,
+          "rme": 0.48,
+          "samples": 147
+        },
+        {
+          "name": "pngjs",
+          "hz": 466.89,
+          "rme": 1.59,
+          "samples": 467
+        }
+      ]
+    },
+    {
+      "file": "crates/pngjs/__bench__/index.bench.ts",
+      "name": "decode 1024×768",
+      "entries": [
+        {
+          "name": "@amigo-labs/pngjs (napi)",
+          "hz": 125.04,
+          "rme": 1.76,
+          "samples": 126
+        },
+        {
+          "name": "@amigo-labs/pngjs (wasm)",
+          "hz": 83.13,
+          "rme": 1.33,
+          "samples": 84
+        },
+        {
+          "name": "pngjs",
+          "hz": 30.69,
+          "rme": 2.31,
+          "samples": 64
+        }
+      ]
+    },
+    {
+      "file": "crates/pngjs/__bench__/index.bench.ts",
+      "name": "encode 1024×768",
+      "entries": [
+        {
+          "name": "@amigo-labs/pngjs (napi)",
+          "hz": 4.09,
+          "rme": 0.27,
+          "samples": 64
+        },
+        {
+          "name": "@amigo-labs/pngjs (wasm)",
+          "hz": 3.05,
+          "rme": 0.26,
+          "samples": 64
+        },
+        {
+          "name": "pngjs",
+          "hz": 11.61,
+          "rme": 0.48,
+          "samples": 64
+        }
+      ]
+    }
+  ]
+}

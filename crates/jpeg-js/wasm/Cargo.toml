@@ -15,8 +15,10 @@ amigo-jpeg-js-core = { path = "../../_jpeg-js-core" }
 wasm-bindgen = { workspace = true }
 serde-wasm-bindgen = { workspace = true }
 serde = { version = "1", features = ["derive"] }
+serde_bytes = "0.11"
 
 [dev-dependencies]
+js-sys = "0.3"
 wasm-bindgen-test = { workspace = true }
 
 [package.metadata.wasm-pack.profile.release]

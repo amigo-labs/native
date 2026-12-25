@@ -31,7 +31,7 @@ import { decodeRgba, encodeRgba } from '@amigo-labs/pngjs'
 
 ## Parity
 
-RGBA 8-bit on input and output. Source PNGs in palette / 16-bit / interlaced modes go through image-rs's converter to 8-bit RGBA. See [`__conformance__/`](./__conformance__) and [`divergences.md`](./__conformance__/divergences.md).
+Decodes every PNG (greyscale, RGB, palette, 1 to 16 bit, interlaced) to 8-bit RGBA and encodes 8-bit RGBA. See [`__conformance__/`](./__conformance__) and [`divergences.md`](./__conformance__/divergences.md).
 
 ## License
 

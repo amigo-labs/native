@@ -104,8 +104,8 @@ Render the `templates/existing-review.md` template and write to `reportPath`.
    - Batch realism. If callers normally loop, require a batch API in the design.
 4. **Pattern-match to the post-mortem heuristics**:
    - **FFI-trap shape** (mime, dotenv, cosmiconfig, shallow clone/equal): tiny-work-per-call, output is a small primitive. Predict Red or Black.
-   - **Green shape** (jwt, inflate, sanitize-html, encoding): bytes-in / bytes-out, substantial compute, streaming friendly.
-   - **Unclear** (file-type-style magic-bytes, xxhash for small buffers): predict Yellow and note the benchmark scenarios that would decide it.
+   - **Green shape** (sanitize-html, file-type, turndown): bytes-in / bytes-out, substantial compute, streaming friendly.
+   - **Unclear** (file-type-style magic-bytes, hashing small buffers): predict Yellow and note the benchmark scenarios that would decide it.
 5. **Go / No-Go recommendation**:
    - **GO** → fill the "If GO" section: recommended crate name, API sketch (TS signature), must-have benchmark scenarios (small/medium/large, realistic median), Green-gate threshold, risks.
    - **NO-GO** → fill the "If NO-GO" section: draft `BACKLOG.md` entry under the right category (Parity too expensive / Scope too large / FFI overhead > gain / Needs a JS engine / Deprecated).

@@ -1,6 +1,10 @@
 # Candidate review: `tldts`
 
-> **Status:** 🟡 GO (conditional on batch API) · **Predicted:** Yellow per-call, Green for batch · **Reviewed:** 2026-05-10
+> **Status:** 🗄️ **ARCHIVED 2026-12-25** · native median 0.97x on Node.js 26, below the
+> required 1.5x. See the [post-mortem](../post-mortems/tldts.md). The review below
+> is the state before that.
+>
+> **Previous status:** 🟡 GO (conditional on batch API) · **Predicted:** Yellow per-call, Green for batch · **Reviewed:** 2026-05-10
 
 ## Verdict
 
