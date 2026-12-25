@@ -3,7 +3,7 @@
 Working dashboard. Source of truth for "what is in flight, what was just shipped,
 what to pick up next." Updated as work moves.
 
-> **Last updated:** 2026-07-02
+> **Last updated:** 2026-12-25
 > **Active branch:** `claude/code-review-optimization-xhk4ft` (deep-fixup session)
 
 ---
@@ -41,6 +41,7 @@ do this as they merge.
 
 | Date       | What                                                                      |
 | :--------- | :------------------------------------------------------------------------ |
+| 2026-12-25 | **Portfolio cut**: eleven packages below 1.5x native speed-up archived, 25 remain (PR #300) |
 | 2026-06-10 | **Deep-fixup session**: csv option truncation + xlsx column wraparound bug fixes, dual-target `new-package.sh` template, last 8 "Install for the browser" README sections, doc-drift cleanup (PR #158, merge `8c743bf`) |
 | 2026-05-28 | WASM benchmark coverage completed across crates; benchmarks regenerated (PR #151) |
 | 2026-05-17 | **Dual-target expansion complete**: WASM bindings shipped for all 33 eligible crates — Batches 1–3 and all edge cases (zstd decompress-only via ruzstd, text-splitters minus tiktoken, zip, jimp, pdf, pdf-parse, xlsx, typst) (PR #134) |
@@ -64,7 +65,7 @@ Non-blocking — defer until the relevant implementation PR.
 
 | ID   | Question                                                                       | Resolve in                          |
 | :--- | :----------------------------------------------------------------------------- | :---------------------------------- |
-| Q1   | `xxhash` WASM: target `+simd128` by default, ship two variants, or skip SIMD?  | A future `xxhash` perf PR (shipped without SIMD for now) |
+| — | none | — |
 
 Resolved decisions are in [`docs/specs/expansion-2026.md`](docs/specs/expansion-2026.md) § Decisions.
 Q2 (commonmark XSS-warning wording) was resolved in the shipped

@@ -9,12 +9,10 @@
   },
   "heroTaglines": [
     "drop-in for slugify",
-    "drop-in for argon2",
-    "drop-in for bcrypt",
-    "drop-in for xxhash",
+    "drop-in for turndown",
     "drop-in for sanitize-html",
     "drop-in for csv",
-    "drop-in for tiktoken",
+    "drop-in for svgo",
     "zero transitive dependencies",
     "prebuilt native binaries"
   ],
@@ -33,11 +31,11 @@
     },
     {
       "k": "PACKAGES",
-      "v": "36"
+      "v": "25"
     },
     {
       "k": "TARGETS",
-      "v": "NODE + BROWSER (33) / NODE-ONLY (3)"
+      "v": "NODE + BROWSER (24) / NODE-ONLY (1)"
     },
     {
       "k": "NODE",
@@ -57,20 +55,6 @@
     }
   ],
   "packages": [
-    {
-      "name": "argon2",
-      "title": "Argon2",
-      "category": "crypto",
-      "description": "Argon2id password hashing with sync + async API.",
-      "speedup": "1.28× faster",
-      "targets": [
-        "node"
-      ],
-      "npmUrl": "https://www.npmjs.com/package/@amigo-labs/argon2",
-      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/argon2",
-      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/argon2/README.md",
-      "perfReviewUrl": "/perf-review/argon2.md"
-    },
     {
       "name": "bm25",
       "title": "BM25",
@@ -175,21 +159,6 @@
       }
     },
     {
-      "name": "encoding",
-      "title": "Encoding",
-      "category": "text",
-      "description": "Character encoding conversion powered by Mozilla's encoding_rs.",
-      "speedup": "up to 32× faster / 1.67× slower",
-      "targets": [
-        "node",
-        "browser"
-      ],
-      "npmUrl": "https://www.npmjs.com/package/@amigo-labs/encoding",
-      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/encoding",
-      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/encoding/README.md",
-      "perfReviewUrl": "/perf-review/encoding.md"
-    },
-    {
       "name": "file-type",
       "title": "File Type",
       "category": "util",
@@ -271,21 +240,6 @@
       }
     },
     {
-      "name": "inflate",
-      "title": "Inflate",
-      "category": "archive",
-      "description": "zlib deflate/inflate/gzip powered by flate2 + zlib-rs.",
-      "speedup": "up to 11× faster / 1.18× slower",
-      "targets": [
-        "node",
-        "browser"
-      ],
-      "npmUrl": "https://www.npmjs.com/package/@amigo-labs/inflate",
-      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/inflate",
-      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/inflate/README.md",
-      "perfReviewUrl": "/perf-review/inflate.md"
-    },
-    {
       "name": "jimp",
       "title": "jimp",
       "category": "document",
@@ -330,20 +284,6 @@
       "perfReviewUrl": "/perf-review/jpeg-js.md"
     },
     {
-      "name": "jwt",
-      "title": "JWT",
-      "category": "crypto",
-      "description": "JWT sign, verify, and decode via the jsonwebtoken Rust crate.",
-      "speedup": "up to 8.3× faster / 3.3× slower",
-      "targets": [
-        "node"
-      ],
-      "npmUrl": "https://www.npmjs.com/package/@amigo-labs/jwt",
-      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/jwt",
-      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/jwt/README.md",
-      "perfReviewUrl": "/perf-review/jwt.md"
-    },
-    {
       "name": "language-detect",
       "title": "Language Detect",
       "category": "text",
@@ -357,21 +297,6 @@
       "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/language-detect",
       "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/language-detect/README.md",
       "perfReviewUrl": "/perf-review/language-detect.md"
-    },
-    {
-      "name": "linkify-it",
-      "title": "linkify-it",
-      "category": "text",
-      "description": "Find URLs and emails in text. Offset-packed Uint32Array fast path for batch / render-loop workloads.",
-      "speedup": "2–5× expected vs JS FSM",
-      "targets": [
-        "node",
-        "browser"
-      ],
-      "npmUrl": "https://www.npmjs.com/package/@amigo-labs/linkify-it",
-      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/linkify-it",
-      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/linkify-it/README.md",
-      "perfReviewUrl": "/perf-review/linkify-it.md"
     },
     {
       "name": "minisearch",
@@ -431,21 +356,6 @@
           "vsJs": 0.07
         }
       }
-    },
-    {
-      "name": "pixelmatch",
-      "title": "pixelmatch",
-      "category": "util",
-      "description": "Pixel-level RGBA image diff with YIQ delta + anti-aliasing detection, bit-identical to mapbox/pixelmatch.",
-      "speedup": "Bit-identical to upstream",
-      "targets": [
-        "node",
-        "browser"
-      ],
-      "npmUrl": "https://www.npmjs.com/package/@amigo-labs/pixelmatch",
-      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/pixelmatch",
-      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/pixelmatch/README.md",
-      "perfReviewUrl": "/perf-review/pixelmatch.md"
     },
     {
       "name": "pngjs",
@@ -566,43 +476,6 @@
       "perfReviewUrl": "/perf-review/svgo.md"
     },
     {
-      "name": "text-splitters",
-      "title": "Text Splitters",
-      "category": "text",
-      "description": "RAG text splitters (recursive-character + markdown-aware), with native tiktoken length.",
-      "speedup": "up to 2.6× faster / 4.7× slower",
-      "targets": [
-        "node",
-        "browser"
-      ],
-      "npmUrl": "https://www.npmjs.com/package/@amigo-labs/text-splitters",
-      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/text-splitters",
-      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/text-splitters/README.md",
-      "perfReviewUrl": "/perf-review/text-splitters.md",
-      "speedupDetails": {
-        "napi": {
-          "label": "up to 2.6× faster / 4.7× slower",
-          "hz": 1770,
-          "vsJs": 1.21
-        }
-      }
-    },
-    {
-      "name": "tldts",
-      "title": "tldts",
-      "category": "util",
-      "description": "Parse domain / public suffix / subdomain from a hostname or URL. Bundled IANA PSL + idna; batch parseMany API.",
-      "speedup": "Bundled IANA PSL",
-      "targets": [
-        "node",
-        "browser"
-      ],
-      "npmUrl": "https://www.npmjs.com/package/@amigo-labs/tldts",
-      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/tldts",
-      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/tldts/README.md",
-      "perfReviewUrl": "/perf-review/tldts.md"
-    },
-    {
       "name": "turndown",
       "title": "Turndown",
       "category": "text",
@@ -616,21 +489,6 @@
       "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/turndown",
       "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/turndown/README.md",
       "perfReviewUrl": "/perf-review/turndown.md"
-    },
-    {
-      "name": "typst",
-      "title": "Typst",
-      "category": "document",
-      "description": "Typst document compiler — source in, PDF out. Bundled Libertinus fonts; offline-only packages.",
-      "speedup": "TBD",
-      "targets": [
-        "node",
-        "browser"
-      ],
-      "npmUrl": "https://www.npmjs.com/package/@amigo-labs/typst",
-      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/typst",
-      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/typst/README.md",
-      "perfReviewUrl": "/perf-review/typst.md"
     },
     {
       "name": "xlsx",
@@ -655,28 +513,6 @@
       }
     },
     {
-      "name": "xxhash",
-      "title": "XXHash",
-      "category": "crypto",
-      "description": "XXH32, XXH64, and XXH3 with batch + streaming support.",
-      "speedup": "up to 6.6× faster / 3.4× slower",
-      "targets": [
-        "node",
-        "browser"
-      ],
-      "npmUrl": "https://www.npmjs.com/package/@amigo-labs/xxhash",
-      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/xxhash",
-      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/xxhash/README.md",
-      "perfReviewUrl": "/perf-review/xxhash.md",
-      "speedupDetails": {
-        "napi": {
-          "label": "up to 6.6× faster / 3.4× slower",
-          "hz": 26972,
-          "vsJs": 1.18
-        }
-      }
-    },
-    {
       "name": "zip",
       "title": "ZIP",
       "category": "archive",
@@ -697,21 +533,6 @@
           "vsJs": 5.35
         }
       }
-    },
-    {
-      "name": "zstd",
-      "title": "zstd",
-      "category": "archive",
-      "description": "Zstandard compress/decompress via libzstd, with reusable Compressor / Decompressor contexts and trained-dictionary support.",
-      "speedup": "libzstd via reused context",
-      "targets": [
-        "node",
-        "browser"
-      ],
-      "npmUrl": "https://www.npmjs.com/package/@amigo-labs/zstd",
-      "sourceUrl": "https://github.com/amigo-labs/native/tree/main/crates/zstd",
-      "readmeUrl": "https://github.com/amigo-labs/native/blob/main/crates/zstd/README.md",
-      "perfReviewUrl": "/perf-review/zstd.md"
     }
   ]
 }

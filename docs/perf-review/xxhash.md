@@ -1,6 +1,10 @@
 # Perf-Review: `@amigo-labs/xxhash`
 
-> **Status:** 🟢 Green · **Reviewed:** 2026-04-21 · **Version:** 0.2.0
+> **Status:** 🗄️ **ARCHIVED 2026-12-25** · native median 1.25x on Node.js 26, below the
+> required 1.5x. See the [post-mortem](../post-mortems/xxhash.md). The review below
+> is the state before that.
+>
+> **Previous status:** 🟢 Green · **Reviewed:** 2026-04-21 · **Version:** 0.2.0
 
 ## Verdict
 

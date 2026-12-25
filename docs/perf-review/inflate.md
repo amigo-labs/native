@@ -1,6 +1,10 @@
 # Perf-Review: `@amigo-labs/inflate`
 
-> **Status:** 🟡 Yellow (perf-review.md label) / 🟢 Green-likely post-Phase-C (measured) · **Reviewed:** 2026-04-21 · **Version:** 0.1.0
+> **Status:** 🗄️ **ARCHIVED 2026-12-25** · native median 0.62x on Node.js 26, below the
+> required 1.5x. See the [post-mortem](../post-mortems/inflate.md). The review below
+> is the state before that.
+>
+> **Previous status:** 🟡 Yellow (perf-review.md label) / 🟢 Green-likely post-Phase-C (measured) · **Reviewed:** 2026-04-21 · **Version:** 0.1.0
 
 ## Verdict
 

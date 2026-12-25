@@ -42,8 +42,7 @@ query-filters:
       # contract.
       #
       # The same pattern is present in every existing crate with a
-      # stateful NAPI class: xxhash (`Xxh32Hasher`, `Xxh64Hasher`,
-      # `Xxh3Hasher`), bm25 (`Index`), minisearch (`Index`),
+      # stateful NAPI class: bm25 (`Index`), minisearch (`Index`),
       # force-layout (`Layout`), csv (`Reader`, `Writer`),
       # language-detect (`Detector`), and others. They all live on
       # main without alerts because they predate CodeQL Rust being

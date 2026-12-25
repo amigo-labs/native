@@ -6,7 +6,7 @@ plus the existing `release.yml` publish workflow.
 ## How it works
 
 ```
-   feat(argon2): … pushed to main
+   feat(slugify): … pushed to main
             │
             ▼
    release-please.yml  ──── on: push: branches: [main]
@@ -22,7 +22,7 @@ plus the existing `release.yml` publish workflow.
    release.yml  ──── on: push: tags: '*@*'   (unchanged)
             │  Cross-compiles 6 NAPI targets and publishes to npm with provenance.
             ▼
-   @amigo-labs/argon2@0.1.1 published
+   @amigo-labs/slugify@0.1.1 published
 ```
 
 The two workflows are decoupled: release-please owns version bumps, changelogs,
@@ -77,7 +77,7 @@ applies to:
 
 ```bash
 git commit --allow-empty \
-  -m "chore(argon2): release" \
+  -m "chore(slugify): release" \
   -m "Release-As: 0.2.0"
 git push origin main
 ```
@@ -104,9 +104,9 @@ generated CHANGELOG.
 The scope of every commit that should release a crate **must** match a crate
 directory name under `crates/`. Examples:
 
-- `fix(argon2): handle salt overflow` → bumps `argon2` patch, appears in
-  `crates/argon2/CHANGELOG.md`.
-- `feat(text-splitters): add markdown splitter` → bumps `text-splitters` minor.
+- `fix(slugify): handle empty input` → bumps `slugify` patch, appears in
+  `crates/slugify/CHANGELOG.md`.
+- `feat(csv): add a reader option` → bumps `csv` minor.
 - `chore: bump dev deps` (no scope) → ignored by release-please, no release.
 - `docs(perf-review): note new baseline` → no crate scope, no release.
 

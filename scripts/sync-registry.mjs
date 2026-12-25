@@ -33,7 +33,7 @@ const RELEASE_END = '# PACKAGES:END'
 // Crates that intentionally stay Node.js-only. Source of truth for the
 // "targets" field both in docs/packages.json and (mirrored) in CI/audit.
 // See docs/specs/expansion-2026.md § Node.js server-only tier.
-const NODE_ONLY_CRATES = new Set(['argon2', 'jose', 'jwt'])
+const NODE_ONLY_CRATES = new Set(['jose'])
 
 function loadJson(path) {
   return JSON.parse(readFileSync(path, 'utf-8'))
@@ -58,7 +58,7 @@ export function loadCrates(baseDir = cratesDir) {
 function resolveTargets(dir, amigo) {
   // Honour the per-crate `amigo.targets` if set, otherwise derive from
   // the Node-only allow-list. This keeps the audit deterministic: the
-  // 3-crate Node-only group is exactly what NODE_ONLY_CRATES says it is.
+  // Node-only group is exactly what NODE_ONLY_CRATES says it is.
   if (Array.isArray(amigo.targets)) return amigo.targets
   return NODE_ONLY_CRATES.has(dir) ? ['node'] : ['node', 'browser']
 }
@@ -263,7 +263,7 @@ function main() {
       for (const g of releasePleaseGaps) {
         console.error(`  - crates/${g.crate} missing from ${g.file}`)
       }
-      console.error('  Add the entries by hand (both files are hand-maintained; see the crates/argon2 entry for the shape).')
+      console.error('  Add the entries by hand (both files are hand-maintained; see the crates/jose entry for the shape).')
     }
     if (stale) process.exit(1)
     console.log(`sync-registry: up to date (${crates.length} crates, all stubs aligned, release-please covers all).`)

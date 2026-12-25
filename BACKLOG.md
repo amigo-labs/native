@@ -24,6 +24,7 @@ This file tracks npm packages we evaluated and archived as NO-GO, or that are st
 |---|---:|---|---|---|
 | `ajv` | ~40M | `[PARITY]` | codegen-based vs. Rust's spec-interpreter `jsonschema` — different philosophies | [ajv.md](docs/perf-review/ajv.md) |
 | `@anthropic-ai/sdk` | ~3M | `[IO]` | pure HTTP client; network latency dominates any Rust JSON-parse gain | [openai.md](docs/perf-review/openai.md) |
+| `argon2` | shipped + archived 0.3.1 | `[MEASURED]` `[NATIVE]` | native median 1.44x (range 1.40x-1.47x) on Node 26 vs. `argon2`; required is 1.5x | [argon2.md](docs/perf-review/argon2.md), [post-mortem](docs/post-mortems/argon2.md) |
 | `cheerio` | ~10M | `[CALLBACK]` `[PARITY]` | `parse5`/`htmlparser2` backend + 70+ mutation chain-methods = `xml` antipattern | [cheerio.md](docs/perf-review/cheerio.md) |
 | `cohere-ai` | ~200k | `[IO]` | pure HTTP client | [openai.md](docs/perf-review/openai.md) |
 | `compute-cosine-similarity` + siblings | ~500k | `[FFI]` | two small f64 arrays in, scalar out; V8 vectorizes the inner loop, marshalling drowns SIMD | [compute-cosine-similarity.md](docs/perf-review/compute-cosine-similarity.md) |
@@ -32,6 +33,7 @@ This file tracks npm packages we evaluated and archived as NO-GO, or that are st
 | `deep-equal` | shipped + deprecated 0.2.0 | `[MEASURED]` | 0.96×–1.30× across sizes; `fast-deep-equal` is 50 lines of V8-friendly JS, FFI has no headroom | [deep-equal.md](docs/perf-review/deep-equal.md), [post-mortem](docs/post-mortems/deep-equal.md) |
 | `dotenv` | ~91M | `[FFI]` | parser is ~50 lines of V8-JIT'd JS; NAPI boundary exceeds the parse itself | [dotenv.md](docs/perf-review/dotenv.md) |
 | `ejs` | ~39M | `[JS-ENGINE]` | embeds JS code at render time; needs QuickJS integration | [ejs.md](docs/perf-review/ejs.md) |
+| `encoding` | shipped + archived 0.4.0 | `[MEASURED]` `[NATIVE]` | native median 1.03x (range 0.87x-18.38x) on Node 26 vs. `iconv-lite`; required is 1.5x | [encoding.md](docs/perf-review/encoding.md), [post-mortem](docs/post-mortems/encoding.md) |
 | `faiss-node` | ~10k | `[NATIVE]` | already a native C++ binding to Facebook-Faiss | [onnxruntime-node.md](docs/perf-review/onnxruntime-node.md) |
 | `fastest-levenshtein` | ~2M | `[FFI]` | short-string-dominant corpus; repeats our measured `levenshtein` failure | [string-similarity.md](docs/perf-review/string-similarity.md) |
 | `gpt-tokenizer` | — | `[MEASURED]` | 2–3× faster than our `@amigo-labs/tiktoken` Rust binding across all sizes | [gpt-tokenizer.md](docs/perf-review/gpt-tokenizer.md) |
@@ -39,23 +41,32 @@ This file tracks npm packages we evaluated and archived as NO-GO, or that are st
 | `har-validator` | ~5M | `[DEPRECATED]` | upstream deprecated since 2020; orphaned by `request`'s deprecation | [har-validator.md](docs/perf-review/har-validator.md) |
 | `hnswlib-node` | ~50k | `[NATIVE]` | already native C++ `hnswlib`; Rust `hnsw_rs` vs. C++ `hnswlib` ≈ 0.9–1.4× | [hnswlib-node.md](docs/perf-review/hnswlib-node.md) |
 | `htmlparser2` | part of ~192M (w/ parse5) | `[PARITY]` | reaching `parse5`-level error-recovery parity plus two adapter APIs is too much | [htmlparser2.md](docs/perf-review/htmlparser2.md) |
+| `inflate` | shipped + archived 0.3.0 | `[MEASURED]` `[NATIVE]` | native median 0.62x (range 0.50x-2.12x) on Node 26 vs. `node:zlib`; required is 1.5x | [inflate.md](docs/perf-review/inflate.md), [post-mortem](docs/post-mortems/inflate.md) |
 | `js-yaml` | ~156M | `[PARITY]` | legacy custom tags + Ruby Psych compat quirks; possible as alternative, not drop-in | [js-yaml.md](docs/perf-review/js-yaml.md) |
 | `jsdom` | ~76M | `[SCOPE]` | browser-API surface is gigantic | [jsdom.md](docs/perf-review/jsdom.md) |
+| `jwt` | shipped + archived 0.3.0 | `[MEASURED]` `[NATIVE]` | native median 0.70x (range 0.35x-5.92x) on Node 26 vs. `jsonwebtoken`; required is 1.5x | [jwt.md](docs/perf-review/jwt.md), [post-mortem](docs/post-mortems/jwt.md) |
 | `langchain` / `@langchain/core` | ~4M | `[CALLBACK]` `[IO]` `[PARITY]` | orchestration framework over network-I/O + user callbacks; zero compute surface. Sub-scope `@langchain/textsplitters` is a separate GO candidate | [langchain.md](docs/perf-review/langchain.md) |
 | `leven` | ~300k | `[FFI]` | see `string-similarity` | [string-similarity.md](docs/perf-review/string-similarity.md) |
 | `levenshtein` | shipped + deprecated 0.2.0 | `[MEASURED]` | 0.13× at 10k chars; UTF-16↔UTF-8 marshalling dominates; SIMD can't offset | [levenshtein.md](docs/perf-review/levenshtein.md), [post-mortem](docs/post-mortems/levenshtein.md) |
+| `linkify-it` | shipped + archived 0.4.0 | `[MEASURED]` `[FFI]` | native median 1.37x (range 1.25x-19.77x) on Node 26 vs. `linkify-it`; required is 1.5x | [linkify-it.md](docs/perf-review/linkify-it.md), [post-mortem](docs/post-mortems/linkify-it.md) |
 | `marked` | ~30M | `[PARITY]` | `marked`'s GFM ≠ `pulldown-cmark`'s GFM; `@amigo-labs/commonmark` shipped as the spec-strict alternative | [marked.md](docs/perf-review/marked.md) |
 | `mime` / `mime-types` | combined ~343M | `[FFI]` | pure hashmap lookups in JS; NAPI slower than JS baseline | [mime.md](docs/perf-review/mime.md), [mime-types.md](docs/perf-review/mime-types.md) |
 | `moment` | ~15M, declining | `[DEPRECATED]` | upstream "in maintenance mode" since 2020; use `date-fns`/`dayjs`/`Temporal` | [moment.md](docs/perf-review/moment.md) |
 | `onnxruntime-node` | ~400k | `[NATIVE]` | already wraps ONNX Runtime C++; Rust `ort` wraps the same library | [onnxruntime-node.md](docs/perf-review/onnxruntime-node.md) |
 | `openai` | ~20M | `[IO]` | pure HTTP client; network RTT dominates by orders of magnitude | [openai.md](docs/perf-review/openai.md) |
 | `parse5` | part of ~192M (w/ htmlparser2) | `[PARITY]` | `html5ever` is excellent but `parse5`-level error-recovery parity is too much | [parse5.md](docs/perf-review/parse5.md) |
+| `pixelmatch` | shipped + archived 0.4.0 | `[MEASURED]` `[FFI]` | native median 1.20x (range 1.11x-1.39x) on Node 26 vs. `pixelmatch`; required is 1.5x | [pixelmatch.md](docs/perf-review/pixelmatch.md), [post-mortem](docs/post-mortems/pixelmatch.md) |
 | `remark` / `unified` | ~8M core / ~50M ecosystem | `[CALLBACK]` `[PARITY]` | core mdast parse already covered by `@amigo-labs/commonmark`; plugin-graph value-prop requires AST-marshalling = `xml` antipattern | [remark.md](docs/perf-review/remark.md) |
 | `request` | ~8M, declining | `[DEPRECATED]` `[IO]` | formally deprecated Feb 2020 | [request.md](docs/perf-review/request.md) |
 | `semver` | ~150M | `[FFI]` | V8-JIT'd parse + range-compare is microsecond work; 109 ns FFI floor eats any Rust gain; no batch ecosystem | [semver.md](docs/perf-review/semver.md) |
 | `stopword` | ~1M | `[FFI]` | hashset lookup inside a filter loop; `Vec<String>` marshalling 30× the Rust compute. Integrated into `@amigo-labs/stemmer` instead | [stopword.md](docs/perf-review/stopword.md) |
 | `string-similarity` | ~10M | `[FFI]` | short-string-dominant corpus; same failure mode as archived `levenshtein` crate | [string-similarity.md](docs/perf-review/string-similarity.md) |
+| `text-splitters` | shipped + archived 0.3.0 | `[MEASURED]` `[FFI]` | native median 1.17x (range 0.17x-3.05x) on Node 26 vs. `@langchain/textsplitters`; required is 1.5x | [text-splitters.md](docs/perf-review/text-splitters.md), [post-mortem](docs/post-mortems/text-splitters.md) |
+| `tldts` | shipped + archived 0.4.0 | `[MEASURED]` `[FFI]` | native median 0.97x (range 0.39x-1.35x) on Node 26 vs. `tldts`; required is 1.5x | [tldts.md](docs/perf-review/tldts.md), [post-mortem](docs/post-mortems/tldts.md) |
 | `tough-cookie` | ~157M | `[PARITY]` | browser-compat quirks + Public Suffix List + cookie-jar state; easily a month-long project | [tough-cookie.md](docs/perf-review/tough-cookie.md) |
+| `typst` | shipped + archived 0.4.0 | `[SCOPE]` | does not compile on the current stable Rust because of a bug in `typst-library` 0.14, and there is no comparable JavaScript package to measure against | [typst.md](docs/perf-review/typst.md), [post-mortem](docs/post-mortems/typst.md) |
 | `ws` | ~204M | `[SCOPE]` | integrating a WebSocket impl into the NAPI event loop is hard | [ws.md](docs/perf-review/ws.md) |
 | `@xenova/transformers` | ~500k | `[NATIVE]` `[PARITY]` | ORT-WASM abstraction layer; compute is ORT's, parity surface is Python HF Transformers | [xenova-transformers.md](docs/perf-review/xenova-transformers.md) |
 | `xml` | never published, archived 2026-04-19 | `[MEASURED]` | 0.72× `sax` at 10 MB SOAP; AST-over-FFI → V8 `JSON.parse` dominates output | [xml.md](docs/perf-review/xml.md), [post-mortem](docs/post-mortems/xml.md) |
+| `xxhash` | shipped + archived 0.5.0 | `[MEASURED]` `[FFI]` | native median 1.25x (range 0.13x-3.97x) on Node 26 vs. `xxhash-wasm`; required is 1.5x | [xxhash.md](docs/perf-review/xxhash.md), [post-mortem](docs/post-mortems/xxhash.md) |
+| `zstd` | shipped + archived 0.4.0 | `[MEASURED]` `[NATIVE]` | native median 0.95x (range 0.93x-1.07x) on Node 26 vs. `node:zlib` and `fzstd`; required is 1.5x | [zstd.md](docs/perf-review/zstd.md), [post-mortem](docs/post-mortems/zstd.md) |

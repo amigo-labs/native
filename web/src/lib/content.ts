@@ -120,7 +120,7 @@ export function extractPerfMeta(html: string | null): PerfMeta {
   let verdict: Verdict | null = null;
   let verdictLabel: string | null = null;
   // Pick the first verdict emoji that appears in the status fragment so
-  // packages like inflate (which carries "🟡 Yellow / 🟢 Green-likely
+  // packages with two labels (such as "🟡 Yellow / 🟢 Green-likely
   // post-Phase-C" on the same line) still surface the official label.
   let earliest = Number.POSITIVE_INFINITY;
   for (const p of VERDICT_PATTERNS) {

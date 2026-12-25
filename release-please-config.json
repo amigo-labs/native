@@ -20,19 +20,6 @@
     {"type":"chore","section":"Miscellaneous","hidden":true}
   ],
   "packages": {
-    "crates/argon2": {
-      "package-name": "@amigo-labs/argon2",
-      "component": "argon2",
-      "extra-files": [
-        {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
-        {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/darwin-x64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-arm64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-musl/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/win32-x64-msvc/package.json","jsonpath":"$.version"}
-      ]
-    },
     "crates/bm25": {
       "package-name": "@amigo-labs/bm25",
       "component": "bm25",
@@ -98,19 +85,6 @@
         {"type":"json","path":"npm/win32-x64-msvc/package.json","jsonpath":"$.version"}
       ]
     },
-    "crates/encoding": {
-      "package-name": "@amigo-labs/encoding",
-      "component": "encoding",
-      "extra-files": [
-        {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
-        {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/darwin-x64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-arm64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-musl/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/win32-x64-msvc/package.json","jsonpath":"$.version"}
-      ]
-    },
     "crates/file-type": {
       "package-name": "@amigo-labs/file-type",
       "component": "file-type",
@@ -163,19 +137,6 @@
         {"type":"json","path":"npm/win32-x64-msvc/package.json","jsonpath":"$.version"}
       ]
     },
-    "crates/inflate": {
-      "package-name": "@amigo-labs/inflate",
-      "component": "inflate",
-      "extra-files": [
-        {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
-        {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/darwin-x64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-arm64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-musl/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/win32-x64-msvc/package.json","jsonpath":"$.version"}
-      ]
-    },
     "crates/jimp": {
       "package-name": "@amigo-labs/jimp",
       "component": "jimp",
@@ -215,35 +176,9 @@
         {"type":"json","path":"npm/win32-x64-msvc/package.json","jsonpath":"$.version"}
       ]
     },
-    "crates/jwt": {
-      "package-name": "@amigo-labs/jwt",
-      "component": "jwt",
-      "extra-files": [
-        {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
-        {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/darwin-x64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-arm64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-musl/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/win32-x64-msvc/package.json","jsonpath":"$.version"}
-      ]
-    },
     "crates/language-detect": {
       "package-name": "@amigo-labs/language-detect",
       "component": "language-detect",
-      "extra-files": [
-        {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
-        {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/darwin-x64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-arm64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-musl/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/win32-x64-msvc/package.json","jsonpath":"$.version"}
-      ]
-    },
-    "crates/linkify-it": {
-      "package-name": "@amigo-labs/linkify-it",
-      "component": "linkify-it",
       "extra-files": [
         {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
         {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},
@@ -283,19 +218,6 @@
     "crates/pdf-parse": {
       "package-name": "@amigo-labs/pdf-parse",
       "component": "pdf-parse",
-      "extra-files": [
-        {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
-        {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/darwin-x64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-arm64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-musl/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/win32-x64-msvc/package.json","jsonpath":"$.version"}
-      ]
-    },
-    "crates/pixelmatch": {
-      "package-name": "@amigo-labs/pixelmatch",
-      "component": "pixelmatch",
       "extra-files": [
         {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
         {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},
@@ -384,48 +306,9 @@
         {"type":"json","path":"npm/win32-x64-msvc/package.json","jsonpath":"$.version"}
       ]
     },
-    "crates/text-splitters": {
-      "package-name": "@amigo-labs/text-splitters",
-      "component": "text-splitters",
-      "extra-files": [
-        {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
-        {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/darwin-x64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-arm64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-musl/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/win32-x64-msvc/package.json","jsonpath":"$.version"}
-      ]
-    },
-    "crates/tldts": {
-      "package-name": "@amigo-labs/tldts",
-      "component": "tldts",
-      "extra-files": [
-        {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
-        {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/darwin-x64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-arm64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-musl/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/win32-x64-msvc/package.json","jsonpath":"$.version"}
-      ]
-    },
     "crates/turndown": {
       "package-name": "@amigo-labs/turndown",
       "component": "turndown",
-      "extra-files": [
-        {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
-        {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/darwin-x64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-arm64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-musl/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/win32-x64-msvc/package.json","jsonpath":"$.version"}
-      ]
-    },
-    "crates/typst": {
-      "package-name": "@amigo-labs/typst",
-      "component": "typst",
       "extra-files": [
         {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
         {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},
@@ -449,35 +332,9 @@
         {"type":"json","path":"npm/win32-x64-msvc/package.json","jsonpath":"$.version"}
       ]
     },
-    "crates/xxhash": {
-      "package-name": "@amigo-labs/xxhash",
-      "component": "xxhash",
-      "extra-files": [
-        {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
-        {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/darwin-x64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-arm64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-musl/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/win32-x64-msvc/package.json","jsonpath":"$.version"}
-      ]
-    },
     "crates/zip": {
       "package-name": "@amigo-labs/zip",
       "component": "zip",
-      "extra-files": [
-        {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
-        {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/darwin-x64/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-arm64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-gnu/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/linux-x64-musl/package.json","jsonpath":"$.version"},
-        {"type":"json","path":"npm/win32-x64-msvc/package.json","jsonpath":"$.version"}
-      ]
-    },
-    "crates/zstd": {
-      "package-name": "@amigo-labs/zstd",
-      "component": "zstd",
       "extra-files": [
         {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
         {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},

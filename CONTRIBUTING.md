@@ -101,7 +101,7 @@ WASM sub-crate at `crates/<name>/wasm/` — with the dual-target
    the `release.yml` dispatch options in one step. Don't edit those by hand.
    Register the crate in `release-please-config.json` and
    `.release-please-manifest.json` too (hand-maintained; copy the
-   `crates/argon2` entry shape) — `sync-registry --check` fails in CI when
+   `crates/slugify` entry shape) — `sync-registry --check` fails in CI when
    an entry is missing.
 7. Add `MIGRATION.md` if the package isn't a 100 % drop-in.
 8. Add a platform-stub `npm/` directory per target (6 total — see existing
@@ -137,7 +137,7 @@ threat-model rationale (private-key crypto). Add the crate's name to the
 
 - Use conventional-commit style prefixes: `feat(<crate>):`, `fix(<crate>):`,
   `perf(<crate>):`, `docs(<area>):`, `chore(...):`, `refactor(...):`. The
-  scope MUST match a crate directory name (`argon2`, `csv`, …) for that crate
+  scope MUST match a crate directory name (`slugify`, `csv`, …) for that crate
   to be released — unscoped commits do not trigger any release.
 - One logical change per PR. Doc-only PRs are fine on their own.
 - Fill out [the PR template](.github/PULL_REQUEST_TEMPLATE.md) — in particular
@@ -159,14 +159,14 @@ threat-model rationale (private-key crypto). Add the crate's name to the
 
 Releases are automated via [release-please](https://github.com/googleapis/release-please).
 
-1. Use scoped conventional commits, e.g. `fix(argon2): …`, `feat(csv): …`.
+1. Use scoped conventional commits, e.g. `fix(slugify): …`, `feat(csv): …`.
    Unscoped commits do NOT bump any package — they are ignored by release-please.
 2. On every push to `main`, the `release-please` workflow opens or refreshes a
    single grouped Release PR titled `chore: release main` proposing per-crate
    version bumps and CHANGELOG entries.
 3. Review the proposed bumps. Edit the offending commit on `main` if a type
    was misclassified, or add an empty commit scoped to the target crate with a
-   `Release-As: <ver>` footer (e.g. `chore(argon2): release` + `Release-As:
+   `Release-As: <ver>` footer (e.g. `chore(slugify): release` + `Release-As:
    0.2.0`) to override. The scope is required — without it the override is
    ignored.
 4. Merge the Release PR. release-please tags each released crate as

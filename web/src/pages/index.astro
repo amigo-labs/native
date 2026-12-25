@@ -8,10 +8,9 @@ import CategoryFilter from "~/components/CategoryFilter";
 import { packages, categories, categoryLabel } from "~/lib/packages";
 import { findSuite } from "~/lib/benchmarks";
 
-// Featured benchmark — argon2 password hash is a relatable example with
-// three competitors (native C bindings, WASM, ours) so the visual story is
-// immediate. Fall back to the first suite if not present.
-const featured = findSuite("argon2 - hash") ?? findSuite("argon2") ?? null;
+// Featured benchmark — Markdown rendering is a relatable example with
+// several competitors. The section is hidden if the suite is missing.
+const featured = findSuite("commonmark") ?? null;
 
 // Group the catalog by category in a deterministic order so the SSR markup
 // is stable across builds.

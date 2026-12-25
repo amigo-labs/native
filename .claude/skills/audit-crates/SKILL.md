@@ -1,11 +1,11 @@
 ---
 name: audit-crates
-description: Audit and fix crate/package consistency in the amigo-native monorepo. Use whenever new crates are added, branches are merged that introduced new crates, or you need to verify every crate follows the reference conventions established by argon2/csv/sanitize-html/slugify/xxhash. Checks __conformance__ test infrastructure (parity.spec.ts/upstream.spec.ts + fuzz.spec.ts), package.json scripts (test:conformance, test:all) and dev-deps (fast-check), README presence, npm/ platform-stub directories (6 NAPI targets), docs/packages.json registration with all metadata fields, and marquee PACKAGES count. Flags the legacy __parity__/test:parity convention as outdated. After reporting gaps, this skill offers to apply the fix plan interactively — mechanical fixes (renames, script patches, npm stubs) get applied automatically, content fixes (README, docs entries, fuzz tests) get generated as templates the user reviews. Run this before publishing, before opening PRs that add crates, after merging feature branches, or when CI fails on test:conformance or missing platform binaries.
+description: Audit and fix crate/package consistency in the amigo-native monorepo. Use whenever new crates are added, branches are merged that introduced new crates, or you need to verify every crate follows the reference conventions established by csv/sanitize-html/slugify. Checks __conformance__ test infrastructure (parity.spec.ts/upstream.spec.ts + fuzz.spec.ts), package.json scripts (test:conformance, test:all) and dev-deps (fast-check), README presence, npm/ platform-stub directories (6 NAPI targets), docs/packages.json registration with all metadata fields, and marquee PACKAGES count. Flags the legacy __parity__/test:parity convention as outdated. After reporting gaps, this skill offers to apply the fix plan interactively — mechanical fixes (renames, script patches, npm stubs) get applied automatically, content fixes (README, docs entries, fuzz tests) get generated as templates the user reviews. Run this before publishing, before opening PRs that add crates, after merging feature branches, or when CI fails on test:conformance or missing platform binaries.
 ---
 
 # audit-crates
 
-Verify every `crates/*` entry in the amigo-native monorepo conforms to the reference conventions established by **argon2**, **csv**, **sanitize-html**, **slugify**, and **xxhash** — then offer to fix the gaps.
+Verify every `crates/*` entry in the amigo-native monorepo conforms to the reference conventions established by **csv**, **sanitize-html**, and **slugify** — then offer to fix the gaps.
 
 ## When to use
 
@@ -78,14 +78,12 @@ For each crate (excluding `_template`):
 
 ### Node.js server-only group
 
-A small, explicit allow-list of crates intentionally stays Node-only and
+An explicit allow-list, currently one crate, intentionally stays Node-only and
 **must NOT** have a `wasm/` directory:
 
 | Crate | Reason |
 |---|---|
-| `argon2` | Performance — ~2× slower in WASM than native (memory-hard hash); browser password hashing is an anti-pattern |
 | `jose` | Server-only crypto — private signing keys must not ship to the browser |
-| `jwt` | Server-only crypto — same as jose |
 
 The list is the single source of truth — duplicated as a constant in
 `audit.mjs` (`NODE_ONLY_CRATES`), `scripts/sync-registry.mjs`,

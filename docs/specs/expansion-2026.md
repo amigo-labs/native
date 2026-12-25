@@ -405,26 +405,24 @@ draft. Per consumer demand (Angular/React drop-ins) the scope was
 widened: **every public crate that can plausibly run in the browser
 ships a WASM binding**. The selection criteria collapse to a single
 exclusion principle, and the result is a 33-crate dual-target tier plus
-a 3-crate **Node.js server-only tier**.
+a 1-crate **Node.js server-only tier**.
 
 ### Node.js server-only tier
 
-The three crates below intentionally **do not** ship a WASM binding.
+The crate below intentionally **does not** ship a WASM binding.
 This is a deliberate category, not a TODO — the exclusion reason is
-either threat-model or performance, and won't change without a concrete
+a matter of threat model, and won't change without a concrete
 new use case.
 
 | Crate    | Reason                                                                                                                                                                |
 | :------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `argon2` | Performance — Argon2 is memory-hard by design; the inner blake2b loop is ~2× slower in WASM. Browser password hashing is a security anti-pattern (server-side only).  |
 | `jose`   | Server-only crypto — the package's primary surface is private-key operations (JWK generation, signing). Exposing that to the browser is an exfiltration risk.         |
-| `jwt`    | Server-only crypto — sign-and-verify in the same module; private signing keys must not reach the browser. Browser verify-only flows can use the Web Crypto API.       |
 
-Each carries `amigo.targets: ["node"]` in its `package.json` and a
+It carries `amigo.targets: ["node"]` in its `package.json` and a
 "WASM-target exclusion" section in its `docs/perf-review/<name>.md`.
 
 **Single source of truth:** the constant
-`NODE_ONLY_CRATES = {argon2, jose, jwt}` is duplicated in six spots
+`NODE_ONLY_CRATES = {jose}` is duplicated in six spots
 (`.agents/skills/audit-crates/scripts/audit.mjs`,
 `scripts/sync-registry.mjs`, `scripts/build-all-wasm.mjs`,
 `scripts/scaffold-wasm-bench.mjs`, `.github/workflows/ci.yml`,
@@ -434,6 +432,9 @@ Node-only crates must NOT have a `wasm/` directory; every other public
 crate must have one.
 
 ### Updated rollout buckets (33 dual-target crates)
+
+> State of 2026-05. Eleven of the packages were archived on 2026-12-25, see
+> [`archived/README.md`](../../archived/README.md).
 
 The 33 dual-target crates are scaffolded in batches. Each batch follows
 the slugify pilot pattern (`_<name>-core` + napi shim + `wasm/` sub-crate).

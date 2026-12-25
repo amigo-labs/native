@@ -1,6 +1,10 @@
 # Candidate review: `zstd`
 
-> **Status:** 🟡 GO (conditional) · **Predicted:** Yellow with Green-on-WASM, Yellow-on-native · **Reviewed:** 2026-05-10
+> **Status:** 🗄️ **ARCHIVED 2026-12-25** · native median 0.95x on Node.js 26, below the
+> required 1.5x. See the [post-mortem](../post-mortems/zstd.md). The review below
+> is the state before that.
+>
+> **Previous status:** 🟡 GO (conditional) · **Predicted:** Yellow with Green-on-WASM, Yellow-on-native · **Reviewed:** 2026-05-10
 
 ## Verdict
 

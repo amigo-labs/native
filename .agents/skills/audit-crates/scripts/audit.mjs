@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * audit-crates — verify every crate in crates/* conforms to the reference
- * conventions (argon2/csv/sanitize-html/slugify/xxhash). Outputs a markdown
+ * conventions (csv/sanitize-html/slugify). Outputs a markdown
  * report with a per-crate status table and a prioritized gap-fix checklist.
  *
  * Run from the monorepo root:
@@ -27,7 +27,7 @@ const REGISTRY_FIELDS = ['title', 'description', 'speedup', 'npmUrl', 'sourceUrl
 // Crates that intentionally stay Node.js-only and never get a WASM build.
 // Source of truth: docs/specs/expansion-2026.md § Node.js server-only tier.
 // Mirrored by scripts/sync-registry.mjs and .github/workflows/{ci,release}.yml.
-const NODE_ONLY_CRATES = new Set(['argon2', 'jose', 'jwt'])
+const NODE_ONLY_CRATES = new Set(['jose'])
 
 const asJson = process.argv.includes('--json')
 const asPlan = process.argv.includes('--plan')
@@ -416,7 +416,7 @@ if (asPlan) {
   if (!releasePlease.ok) {
     plan.push('## 5. release-please registration (hand-maintained)')
     plan.push('')
-    plan.push('Add an entry per crate to `release-please-config.json` (copy the `crates/argon2` shape) and `"crates/<name>": "<version>"` to `.release-please-manifest.json`:')
+    plan.push('Add an entry per crate to `release-please-config.json` (copy the `crates/jose` shape) and `"crates/<name>": "<version>"` to `.release-please-manifest.json`:')
     plan.push('')
     const rpMissing = [...new Set([...releasePlease.missingInConfig, ...releasePlease.missingInManifest])]
     for (const name of rpMissing) {

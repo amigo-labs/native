@@ -1,6 +1,10 @@
 # Candidate review: `linkify-it`
 
-> **Status:** 🟢 GO · **Predicted:** Green for batch / large text, Yellow for tiny inputs · **Reviewed:** 2026-05-10
+> **Status:** 🗄️ **ARCHIVED 2026-12-25** · native median 1.37x on Node.js 26, below the
+> required 1.5x. See the [post-mortem](../post-mortems/linkify-it.md). The review below
+> is the state before that.
+>
+> **Previous status:** 🟢 GO · **Predicted:** Green for batch / large text, Yellow for tiny inputs · **Reviewed:** 2026-05-10
 
 ## Verdict
 

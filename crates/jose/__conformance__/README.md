@@ -19,8 +19,7 @@ see [`crates/jose/README.md`](../README.md).
   on malformed JWK input.
 
 The shipped surface is **not** a general-purpose `jose` replacement. It
-covers JWK operations and Ed25519 key generation — the gap our
-[`@amigo-labs/jwt`](../../jwt) crate leaves open. JWE encryption, JWKS
+covers JWK operations and Ed25519 key generation. JWE encryption, JWKS
 caching, and full JWS surface are out of scope; use `panva/jose` for those.
 
 ## Running

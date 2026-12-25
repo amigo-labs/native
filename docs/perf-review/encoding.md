@@ -1,6 +1,10 @@
 # Perf-Review: `@amigo-labs/encoding`
 
-> **Status:** 🟢 Green (post-Phase-C, after the shift_jis re-measurement) · **Reviewed:** 2026-04-21 · **Version:** 0.1.0
+> **Status:** 🗄️ **ARCHIVED 2026-12-25** · native median 1.03x on Node.js 26, below the
+> required 1.5x. See the [post-mortem](../post-mortems/encoding.md). The review below
+> is the state before that.
+>
+> **Previous status:** 🟢 Green (post-Phase-C, after the shift_jis re-measurement) · **Reviewed:** 2026-04-21 · **Version:** 0.1.0
 
 ## Verdict
 

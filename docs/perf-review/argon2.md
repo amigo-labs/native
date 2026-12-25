@@ -1,6 +1,10 @@
 # Perf-Review: `@amigo-labs/argon2`
 
-> **Status:** 🟡 Yellow · **Reviewed:** 2026-04-21 · **Version:** 0.1.0 ·
+> **Status:** 🗄️ **ARCHIVED 2026-12-25** · native median 1.44x on Node.js 26, below the
+> required 1.5x. See the [post-mortem](../post-mortems/argon2.md). The review below
+> is the state before that.
+>
+> **Previous status:** 🟡 Yellow · **Reviewed:** 2026-04-21 · **Version:** 0.1.0 ·
 > **Targets:** `node` (Node.js server-only group)
 
 ## WASM-target exclusion

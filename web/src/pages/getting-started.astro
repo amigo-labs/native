@@ -204,30 +204,15 @@ const colorClass: Record<Verdict["color"], string> = {
       </p>
 
       <h3 class="mt-6 text-md font-semibold tracking-(--tracking-snug) text-fg">
-        Three packages are server-only
+        One package is server-only
       </h3>
       <ul class="mt-2 flex flex-col gap-2 text-sm text-fg-muted">
-        <li>
-          <a href="/packages/argon2" class="text-accent hover:text-accent-hot">
-            argon2
-          </a>
-          — memory-hard hash; the inner blake2b loop runs ~2× slower in
-          WASM, and browser password hashing is a security anti-pattern.
-          Server-side only.
-        </li>
         <li>
           <a href="/packages/jose" class="text-accent hover:text-accent-hot">
             jose
           </a>
           — JWK keygen + signing. Private signing keys must not ship to the
           browser, so the WASM build is intentionally not produced.
-        </li>
-        <li>
-          <a href="/packages/jwt" class="text-accent hover:text-accent-hot">
-            jwt
-          </a>
-          — sign-and-verify in the same module; same exfiltration concern as
-          <code class="font-mono text-xs">jose</code>.
         </li>
       </ul>
 

@@ -2,7 +2,7 @@
 //!
 //! v0.1 scope is intentionally narrow — key-format operations only where the
 //! Rust stack has a measurable advantage. JWS sign/verify is covered by
-//! `@amigo-labs/jwt`. JWE encrypt/decrypt is roadmap (see README).
+//! the `jose` npm package. JWE encrypt/decrypt is roadmap (see README).
 //!
 //! **RSA key generation is not exposed** — Node's built-in
 //! `crypto.generateKeyPair('rsa', ...)` uses OpenSSL's BIGNUM math via the

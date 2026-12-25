@@ -7,14 +7,13 @@
  *   node scripts/clippy-wasm.mjs
  *
  * `cargo clippy --workspace --all-targets` only lints the host target, so code
- * behind `#[cfg(target_arch = "wasm32")]` (e.g. the ruzstd fallback in
- * `_zstd-core`) would never see the workspace lint table. Clippy is installed
+ * behind `#[cfg(target_arch = "wasm32")]` would never see the workspace lint table. Clippy is installed
  * as `RUSTC_WORKSPACE_WRAPPER`, so the `_<name>-core` crates the wasm crates
  * depend on are linted for wasm32 as well.
  *
- * The crate list comes from `cargo metadata`: the Node-only tier (argon2 /
- * jose / jwt) has no wasm sub-crate and excluded crates (typst) are not
- * workspace members, so neither needs to be listed here.
+ * The crate list comes from `cargo metadata`: the Node-only tier (jose) has no
+ * wasm sub-crate and excluded crates are not workspace members, so neither
+ * needs to be listed here.
  */
 
 import { spawnSync } from 'node:child_process'

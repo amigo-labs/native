@@ -56,8 +56,8 @@ features:
       de: Die meisten Pakete enthalten im selben Tarball ein napi-Binary für Node.js und einen WASM-Build für Browser und Bundler (Vite, esbuild, webpack ≥ 5, Rollup). Bedingte Exports wählen den passenden aus; der Import bleibt gleich.
   - title: { en: Server-only where it matters, de: "Nur auf dem Server, wo es darauf ankommt" }
     text:
-      en: argon2, jose and jwt stay Node-only on purpose — browser password hashing is an anti-pattern, and private signing keys must not ship to the browser.
-      de: argon2, jose und jwt bleiben bewusst Node-only – Passwort-Hashing im Browser ist ein Anti-Pattern, und private Signaturschlüssel gehören nicht in den Browser.
+      en: jose stays Node-only on purpose — private signing keys must not ship to the browser.
+      de: jose bleibt bewusst Node-only – private Signaturschlüssel gehören nicht in den Browser.
   - title: { en: No dependency tree, de: Kein Abhängigkeitsbaum }
     text:
       en: Installing a package pulls in the package and its platform binary, nothing else. The one exception is sanitize-html, whose compatibility layer uses htmlparser2.

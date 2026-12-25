@@ -33,7 +33,7 @@ body:
     attributes:
       label: Package name
       description: Existing `@amigo-labs/<name>`, or the npm name of the package you want ported.
-      placeholder: "e.g. xxhash — or: hnswlib-node"
+      placeholder: "e.g. slugify — or: hnswlib-node"
     validations:
       required: true
 

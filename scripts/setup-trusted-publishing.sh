@@ -74,7 +74,7 @@ PLATFORMS=(darwin-arm64 darwin-x64 linux-arm64-gnu linux-x64-gnu linux-x64-musl 
 if [[ -n "$SINGLE_CRATE" ]]; then
   CRATES=("$SINGLE_CRATE")
 else
-  CRATES=(argon2 csv sanitize-html slugify xxhash)
+  CRATES=(csv sanitize-html slugify)
 fi
 
 CONFIGURED=0
