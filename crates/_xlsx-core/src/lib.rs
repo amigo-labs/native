@@ -3,7 +3,7 @@
 
 use calamine::{Data, Reader, Xlsx, open_workbook_from_rs};
 use rust_xlsxwriter::Workbook;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::io::Cursor;
 
 #[derive(Debug, Clone)]
@@ -116,27 +116,39 @@ pub fn read_sheet(buf: &[u8], sheet_name: &str) -> Result<Sheet, String> {
     })
 }
 
+/// The object key for a header cell: its text, or the number / boolean as it reads;
+/// `col{i}` for a cell without a value.
+fn header_name(cell: CellValue, i: usize) -> String {
+    cell.text
+        .or_else(|| cell.number.map(|n| n.to_string()))
+        .or_else(|| cell.bool_value.map(|b| b.to_string()))
+        .unwrap_or_else(|| format!("col{i}"))
+}
+
+/// The rows below the header row, each as `(header, cell)` in column order.
 pub fn read_sheet_as_objects(
     buf: &[u8],
     sheet_name: &str,
-) -> Result<Vec<HashMap<String, CellValue>>, String> {
+) -> Result<Vec<Vec<(String, CellValue)>>, String> {
     let sheet = read_sheet(buf, sheet_name)?;
     let mut rows_iter = sheet.rows.into_iter();
     let headers: Vec<String> = match rows_iter.next() {
         Some(h) => h
             .into_iter()
-            .map(|c| c.text.unwrap_or_else(|| "column".into()))
+            .enumerate()
+            .map(|(i, c)| header_name(c, i))
             .collect(),
         None => return Ok(Vec::new()),
     };
-    let out: Vec<HashMap<String, CellValue>> = rows_iter
+    let out = rows_iter
         .map(|row| {
-            let mut obj = HashMap::new();
-            for (i, cell) in row.into_iter().enumerate() {
-                let key = headers.get(i).cloned().unwrap_or_else(|| format!("col{i}"));
-                obj.insert(key, cell);
-            }
-            obj
+            row.into_iter()
+                .enumerate()
+                .map(|(i, cell)| {
+                    let key = headers.get(i).cloned().unwrap_or_else(|| format!("col{i}"));
+                    (key, cell)
+                })
+                .collect()
         })
         .collect();
     Ok(out)
@@ -200,9 +212,10 @@ pub fn write_workbook(sheets: Vec<WriteSheet>) -> Result<Vec<u8>, String> {
     wb.save_to_buffer().map_err(|e| format!("save: {e}"))
 }
 
+/// Writes `rows` under a header row; the columns come in the order the keys first appear.
 pub fn write_sheet_from_objects(
     sheet_name: &str,
-    rows: Vec<HashMap<String, WriteCell>>,
+    rows: Vec<Vec<(String, WriteCell)>>,
 ) -> Result<Vec<u8>, String> {
     if rows.is_empty() {
         return write_workbook(vec![WriteSheet {
@@ -212,9 +225,9 @@ pub fn write_sheet_from_objects(
     }
 
     let mut headers: Vec<String> = Vec::new();
-    let mut seen: std::collections::HashSet<String> = std::collections::HashSet::new();
+    let mut seen: HashSet<String> = HashSet::new();
     for row in &rows {
-        for k in row.keys() {
+        for (k, _) in row {
             if seen.insert(k.clone()) {
                 headers.push(k.clone());
             }
@@ -234,10 +247,11 @@ pub fn write_sheet_from_objects(
             .collect(),
     );
     for row in rows {
+        let mut by_key: HashMap<String, WriteCell> = row.into_iter().collect();
         let cells: Vec<WriteCell> = headers
             .iter()
             .map(|h| {
-                row.get(h).cloned().unwrap_or(WriteCell {
+                by_key.remove(h).unwrap_or(WriteCell {
                     kind: "empty".into(),
                     text: None,
                     number: None,
@@ -279,6 +293,46 @@ mod tests {
         }])
         .unwrap_err();
         assert_eq!(err, "sheet \"Sheet1\" row 1: too many cells (65537)");
+    }
+
+    #[test]
+    fn objects_keep_their_column_order() {
+        let keys = ["zip", "name", "age", "city", "id", "mail"];
+        let row = |keys: &[&str]| {
+            keys.iter()
+                .map(|k| (k.to_string(), cell("string", Some(k))))
+                .collect::<Vec<_>>()
+        };
+        let bytes = write_sheet_from_objects("S", vec![row(&keys[..4]), row(&keys)]).unwrap();
+        let rows = read_sheet_as_objects(&bytes, "S").unwrap();
+        let got: Vec<&str> = rows[1].iter().map(|(k, _)| k.as_str()).collect();
+        assert_eq!(got, keys);
+    }
+
+    #[test]
+    fn headers_without_text_keep_their_columns_apart() {
+        let number = |n| WriteCell {
+            kind: "number".into(),
+            text: None,
+            number: Some(n),
+            bool_value: None,
+        };
+        let bytes = write_workbook(vec![WriteSheet {
+            name: "S".into(),
+            rows: vec![
+                vec![
+                    number(2024.0),
+                    number(2025.0),
+                    cell("empty", None),
+                    number(1.5),
+                ],
+                vec![number(1.0), number(2.0), number(3.0), number(4.0)],
+            ],
+        }])
+        .unwrap();
+        let rows = read_sheet_as_objects(&bytes, "S").unwrap();
+        let got: Vec<&str> = rows[0].iter().map(|(k, _)| k.as_str()).collect();
+        assert_eq!(got, ["2024", "2025", "col2", "1.5"]);
     }
 
     #[test]

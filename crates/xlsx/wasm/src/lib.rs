@@ -1,6 +1,8 @@
 use amigo_xlsx_core as core;
-use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
+use serde::de::{MapAccess, Visitor};
+use serde::ser::SerializeMap;
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
+use std::marker::PhantomData;
 use wasm_bindgen::prelude::*;
 
 #[derive(Serialize)]
@@ -52,6 +54,43 @@ impl From<WriteCellJs> for core::WriteCell {
     }
 }
 
+/// A JS object as its entries, in the order of its keys (a `HashMap` would lose it).
+struct Entries<T>(Vec<(String, T)>);
+
+impl<T: Serialize> Serialize for Entries<T> {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut map = serializer.serialize_map(Some(self.0.len()))?;
+        for (key, value) in &self.0 {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+
+impl<'de, T: Deserialize<'de>> Deserialize<'de> for Entries<T> {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        struct EntriesVisitor<T>(PhantomData<T>);
+
+        impl<'de, T: Deserialize<'de>> Visitor<'de> for EntriesVisitor<T> {
+            type Value = Entries<T>;
+
+            fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+                f.write_str("an object")
+            }
+
+            fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Self::Value, A::Error> {
+                let mut entries = Vec::new();
+                while let Some(entry) = map.next_entry()? {
+                    entries.push(entry);
+                }
+                Ok(Entries(entries))
+            }
+        }
+
+        deserializer.deserialize_map(EntriesVisitor(PhantomData))
+    }
+}
+
 #[derive(Deserialize)]
 struct WriteSheetJs {
     name: String,
@@ -95,9 +134,9 @@ pub fn read_sheet(buf: &[u8], sheet_name: &str) -> Result<JsValue, JsError> {
 #[wasm_bindgen(js_name = "readSheetAsObjects")]
 pub fn read_sheet_as_objects(buf: &[u8], sheet_name: &str) -> Result<JsValue, JsError> {
     let objects = core::read_sheet_as_objects(buf, sheet_name).map_err(|e| JsError::new(&e))?;
-    let js: Vec<HashMap<String, CellValueJs>> = objects
+    let js: Vec<Entries<CellValueJs>> = objects
         .into_iter()
-        .map(|m| m.into_iter().map(|(k, v)| (k, v.into())).collect())
+        .map(|row| Entries(row.into_iter().map(|(k, v)| (k, v.into())).collect()))
         .collect();
     serde_wasm_bindgen::to_value(&js).map_err(|e| JsError::new(&e.to_string()))
 }
@@ -122,11 +161,11 @@ pub fn write_workbook(sheets: JsValue) -> Result<Vec<u8>, JsError> {
 
 #[wasm_bindgen(js_name = "writeSheetFromObjects")]
 pub fn write_sheet_from_objects(sheet_name: &str, rows: JsValue) -> Result<Vec<u8>, JsError> {
-    let rs: Vec<HashMap<String, WriteCellJs>> =
+    let rs: Vec<Entries<WriteCellJs>> =
         serde_wasm_bindgen::from_value(rows).map_err(|e| JsError::new(&e.to_string()))?;
-    let core_rows: Vec<HashMap<String, core::WriteCell>> = rs
+    let core_rows = rs
         .into_iter()
-        .map(|m| m.into_iter().map(|(k, v)| (k, v.into())).collect())
+        .map(|row| row.0.into_iter().map(|(k, v)| (k, v.into())).collect())
         .collect();
     core::write_sheet_from_objects(sheet_name, core_rows).map_err(|e| JsError::new(&e))
 }

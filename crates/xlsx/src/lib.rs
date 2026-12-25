@@ -3,7 +3,6 @@
 use amigo_xlsx_core as core;
 use napi::bindgen_prelude::*;
 use napi_derive::napi;
-use std::collections::HashMap;
 
 #[napi(object)]
 pub struct CellValue {
@@ -65,17 +64,28 @@ pub fn read_sheet(buf: Buffer, sheet_name: String) -> Result<Sheet> {
     })
 }
 
-#[napi(js_name = "readSheetAsObjects")]
-pub fn read_sheet_as_objects(
+#[napi(
+    js_name = "readSheetAsObjects",
+    ts_return_type = "Array<Record<string, CellValue>>"
+)]
+pub fn read_sheet_as_objects<'env>(
+    env: &'env Env,
     buf: Buffer,
     sheet_name: String,
-) -> Result<Vec<HashMap<String, CellValue>>> {
+) -> Result<Vec<Object<'env>>> {
     let objects =
         core::read_sheet_as_objects(buf.as_ref(), &sheet_name).map_err(Error::from_reason)?;
-    Ok(objects
+    // Plain objects rather than a map type, so the keys stay in column order.
+    objects
         .into_iter()
-        .map(|m| m.into_iter().map(|(k, v)| (k, from_core_cell(v))).collect())
-        .collect())
+        .map(|row| {
+            let mut object = Object::new(env)?;
+            for (key, cell) in row {
+                object.set(key, from_core_cell(cell))?;
+            }
+            Ok(object)
+        })
+        .collect()
 }
 
 #[napi(object)]
@@ -124,16 +134,20 @@ pub fn write_workbook(sheets: Vec<WriteSheet>) -> Result<Buffer> {
 #[napi(js_name = "writeSheetFromObjects")]
 pub fn write_sheet_from_objects(
     sheet_name: String,
-    rows: Vec<HashMap<String, WriteCell>>,
+    #[napi(ts_arg_type = "Array<Record<string, WriteCell>>")] rows: Vec<Object>,
 ) -> Result<Buffer> {
-    let core_rows: Vec<HashMap<String, core::WriteCell>> = rows
+    let core_rows = rows
         .into_iter()
-        .map(|m| {
-            m.into_iter()
-                .map(|(k, v)| (k, into_core_write_cell(v)))
+        .map(|row| {
+            Object::keys(&row)?
+                .into_iter()
+                .map(|key| {
+                    let cell: WriteCell = row.get_named_property(&key)?;
+                    Ok((key, into_core_write_cell(cell)))
+                })
                 .collect()
         })
-        .collect();
+        .collect::<Result<Vec<Vec<_>>>>()?;
     core::write_sheet_from_objects(&sheet_name, core_rows)
         .map(Buffer::from)
         .map_err(Error::from_reason)
