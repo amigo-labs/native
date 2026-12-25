@@ -74,8 +74,8 @@ impl Jimp {
     }
 
     #[napi]
-    pub fn contrast(&mut self, value: f64) {
-        core::contrast(&mut self.img, value);
+    pub fn contrast(&mut self, value: f64) -> Result<()> {
+        core::contrast(&mut self.img, value).map_err(Error::from_reason)
     }
 
     #[napi]

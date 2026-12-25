@@ -1,6 +1,6 @@
 <h1 id="amigo-labs-jimp">@amigo-labs/jimp</h1>
 <blockquote>
-<p>Scoped v0.1 of <a href="https://www.npmjs.com/package/jimp"><code>jimp</code></a> — PNG/JPEG decode + encode, resize, crop, flip, rotate (90° multiples), greyscale, brightness, contrast, composite. Backed by <a href="https://crates.io/crates/image"><code>image-rs</code></a>.</p>
+<p>Scoped version of <a href="https://www.npmjs.com/package/jimp"><code>jimp</code></a> — PNG/JPEG decode + encode, resize, crop, flip, rotate (90° multiples), greyscale, brightness, contrast, composite. Backed by <a href="https://crates.io/crates/image"><code>image-rs</code></a>.</p>
 </blockquote>
 <h2 id="install">Install</h2>
 <pre><code class="language-bash">npm install @amigo-labs/jimp
@@ -21,6 +21,6 @@ const out = img.getBufferSync('image/png')
 <pre><code class="language-ts">const { Jimp } = await import('@amigo-labs/jimp')
 </code></pre>
 <h2 id="parity">Parity</h2>
-<p>Scoped v0.1 covers the most-used jimp API surface; arbitrary-angle rotate, blur/gaussian, GIF/BMP/TIFF, and <code>print</code> are not implemented. See <a href="./__conformance__/divergences.md"><code>__conformance__/divergences.md</code></a> for details.</p>
+<p>It covers the most-used jimp API surface; arbitrary-angle rotate, blur/gaussian, GIF/BMP/TIFF, and <code>print</code> are not implemented. See <a href="./__conformance__/divergences.md"><code>__conformance__/divergences.md</code></a> for details.</p>
 <h2 id="license">License</h2>
 <p>MIT</p>

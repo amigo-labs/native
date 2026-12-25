@@ -2,8 +2,8 @@ import { Jimp as Upstream } from 'jimp'
 import { describe, expect, it } from 'vitest'
 import { Jimp } from '../index.js'
 
-// Differential tests against the `jimp` npm package. Known differences are
-// `it.fails` and described in divergences.md.
+// Differential tests against the `jimp` npm package. What still differs is
+// described in divergences.md.
 type Theirs = InstanceType<typeof Upstream>
 
 function source(width: number, height: number, rgba: (x: number, y: number) => number[]): Theirs {
@@ -38,8 +38,22 @@ describe('jimp — same pixels as upstream', () => {
     [false, true],
     [true, true],
   ])('flip(%s, %s)', (horizontal, vertical) => compare(SMALL, (i) => i.flip(horizontal, vertical), (i) => i.flip({ horizontal, vertical })))
-  it.each([180, 360])('rotate(%i)', (deg) => compare(SMALL, (i) => i.rotate(deg), (i) => i.rotate(deg)))
+  it.each([90, 180, 270, 360, -90])('rotate(%i)', (deg) => compare(SMALL, (i) => i.rotate(deg), (i) => i.rotate(deg)))
   it('invert', () => compare(SMALL, (i) => i.invert(), (i) => i.invert()))
+  it('greyscale', () => compare(SMALL, (i) => i.greyscale(), (i) => i.greyscale()))
+  it.each([0, 0.5, 1, 1.5, 20])('brightness(%f)', (v) => compare(SMALL, (i) => i.brightness(v), (i) => i.brightness(v)))
+  it.each([-1, -0.5, 0, 0.3, 1])('contrast(%f)', (v) => compare(SMALL, (i) => i.contrast(v), (i) => i.contrast(v)))
+  it('contrast outside of -1..1 throws', () => {
+    expect(() => Jimp.create(1, 1).contrast(1.1)).toThrow()
+    expect(() => new Upstream({ width: 1, height: 1 }).contrast(1.1)).toThrow()
+  })
+  it('encodes JPEG about as accurately, without the alpha channel', async () => {
+    const pixels = (b: Buffer) => Jimp.fromBuffer(b).bitmap().data
+    const original = pixels(SMOOTH)
+    const worst = (b: Buffer) => pixels(b).reduce((max, v, i) => Math.max(max, Math.abs(v - original[i]!)), 0)
+    const ours = Jimp.fromBuffer(SMOOTH).getBufferSync('image/jpeg')
+    expect(worst(ours)).toBeLessThanOrEqual(worst(JPEG) + 2)
+  })
   it('downscales a smooth image (within rounding)', () => compare(SMOOTH, (i) => i.resize(50, 40), (i) => i.resize({ w: 50, h: 40 }), 2))
   it.each([
     ['opaque, partly outside', 0xff0000ff, -1],
@@ -51,11 +65,4 @@ describe('jimp — same pixels as upstream', () => {
       (i) => i.composite(new Upstream({ width: 3, height: 3, color }), at, at),
       1,
     ))
-})
-
-describe('jimp — known divergences', () => {
-  it.fails.each([90, 270, -90])('rotate(%i) turns the same way', (deg) => compare(SMALL, (i) => i.rotate(deg), (i) => i.rotate(deg)))
-  it.fails('greyscale uses the same luminance weights', () => compare(SMALL, (i) => i.greyscale(), (i) => i.greyscale(), 1))
-  it.fails.each([0.5, 1.5])('brightness(%f)', (v) => compare(SMALL, (i) => i.brightness(v), (i) => i.brightness(v), 1))
-  it.fails.each([-0.5, 0.3])('contrast(%f)', (v) => compare(SMALL, (i) => i.contrast(v), (i) => i.contrast(v), 1))
 })

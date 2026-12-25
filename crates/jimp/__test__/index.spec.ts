@@ -42,7 +42,7 @@ describe('jimp — smoke', () => {
     expect(decoded.height).toBe(4)
   })
 
-  it('rejects non-90° rotations in v0.1', () => {
+  it('rejects rotations that are not a multiple of 90°', () => {
     const img = Jimp.create(4, 4)
     expect(() => img.rotate(45)).toThrow()
   })

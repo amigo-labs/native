@@ -12,7 +12,8 @@ describe('jimp — fuzz', () => {
       fc.record({ op: fc.constant('resize' as const), w: size, h: size }),
       fc.record({ op: fc.constantFrom('flip' as const, 'greyscale' as const, 'invert' as const) }),
       fc.record({ op: fc.constant('rotate' as const), deg: fc.constantFrom(-90, 0, 90, 180, 450) }),
-      fc.record({ op: fc.constantFrom('brightness' as const, 'contrast' as const), v: fc.double({ min: -2, max: 2, noNaN: true }) }),
+      fc.record({ op: fc.constant('brightness' as const), v: fc.double() }),
+      fc.record({ op: fc.constant('contrast' as const), v: fc.double({ min: -1, max: 1, noNaN: true }) }),
       fc.record({ op: fc.constant('composite' as const), w: size, h: size, x: fc.integer({ min: -30, max: 30 }), y: fc.integer({ min: -30, max: 30 }) }),
     )
     fc.assert(

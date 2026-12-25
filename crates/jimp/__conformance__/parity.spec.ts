@@ -38,8 +38,7 @@ describe('jimp — invariants', () => {
     expect(() => Jimp.create(4, 4).getBufferSync('image/x-nope')).toThrow()
   })
 
-  // Known bug, see divergences.md.
-  it.fails('encodes JPEG', () => {
+  it('encodes JPEG', () => {
     const { width, height } = Jimp.fromBuffer(Jimp.create(8, 6, 0x336699ff).getBufferSync('image/jpeg'))
     expect([width, height]).toEqual([8, 6])
   })
