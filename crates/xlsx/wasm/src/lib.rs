@@ -6,6 +6,7 @@ use std::marker::PhantomData;
 use wasm_bindgen::prelude::*;
 
 #[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
 struct CellValueJs {
     kind: String,
     text: Option<String>,
@@ -36,6 +37,7 @@ struct WorkbookJs {
 }
 
 #[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
 struct WriteCellJs {
     kind: String,
     text: Option<String>,
