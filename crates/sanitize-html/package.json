@@ -63,7 +63,7 @@
   "devDependencies": {
     "@napi-rs/cli": "^3.13.0",
     "fast-check": "^4.11.1",
-    "isomorphic-dompurify": "^3.19.0",
+    "isomorphic-dompurify": "^4.6.0",
     "sanitize-html": "^2.19.0",
     "vitest": "^5.1.2"
   },

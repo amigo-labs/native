@@ -41,7 +41,7 @@
     "gpt-tokenizer": "^3.4.0",
     "hash-wasm": "^4.13.0",
     "iconv-lite": "^0.7.3",
-    "isomorphic-dompurify": "^3.19.0",
+    "isomorphic-dompurify": "^4.6.0",
     "js-tiktoken": "^1.0.21",
     "jsonwebtoken": "^9.0.3",
     "leven": "^4.1.0",
