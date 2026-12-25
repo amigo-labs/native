@@ -20,16 +20,6 @@ ignore = [
     # `syntect` → `typst-library`. The 2.x line is maintained but
     # syntect hasn't migrated yet.
     "RUSTSEC-2025-0141",
-    # `rsa 0.9.10` has a timing-sidechannel weakness (Marvin Attack)
-    # per RUSTSEC-2023-0071, no upstream fix available. Pulled by
-    # `jsonwebtoken 10` via the `rust_crypto` backend. The Marvin attack
-    # targets RSA *decryption* (PKCS#1 v1.5 / OAEP) and our `jwt` crate
-    # only does JWS sign/verify (signature operations), not JWE
-    # decryption — the vulnerable code path is not reachable from our
-    # API. Switching to the `aws_lc_rs` backend would avoid the dep but
-    # adds cmake/perl/go to the build matrix; we prefer to keep the
-    # NAPI cross-compile toolchain pure-Rust.
-    "RUSTSEC-2023-0071",
     # `proc-macro-error 1.0.4` is unmaintained per RUSTSEC-2024-0370.
     # Pulled by `printpdf` → `allsorts` → `ouroboros 0.17` →
     # `ouroboros_macro`. Build-time proc-macro only, not in the runtime
@@ -55,16 +45,8 @@ ignore = [
     # `lopdf` (both the 0.42 parse path and 0.39 via printpdf). Warning-
     # level only; re-evaluate when lopdf moves to a maintained fork.
     "RUSTSEC-2026-0192",
-    # `crypto-bigint 0.5.5` has timing variability in operations meant to
-    # be constant-time per RUSTSEC-2026-0387 (fixed in 0.7.6). Pulled by
-    # `jsonwebtoken` → `p256`/`p384 0.13` → `elliptic-curve 0.13`; even
-    # jsonwebtoken 11.1 still pins the 0.13 curve crates, so there is no
-    # upstream fix. The path IS reachable: our `jwt` crate signs ES256/
-    # ES384 with private keys. Accepted risk: exploitation needs precise
-    # local timing/microarchitectural observation of the signing process;
-    # the `aws_lc_rs` backend would avoid it at the toolchain cost noted
-    # for RUSTSEC-2023-0071. Re-evaluate when jsonwebtoken moves to
-    # p256/p384 0.14 (elliptic-curve 0.14, crypto-bigint 0.7). Tracked in
-    # https://github.com/amigo-labs/native/issues/266.
-    "RUSTSEC-2026-0387",
+    # `chrono` is unmaintained per RUSTSEC-2026-0543. Warning-level only. We
+    # don't use it directly; it comes in through our dependencies
+    # (`cargo tree -i chrono`). Re-evaluate when they move to `jiff` or `time`.
+    "RUSTSEC-2026-0543",
 ]

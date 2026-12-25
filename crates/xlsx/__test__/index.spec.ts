@@ -89,6 +89,13 @@ describe('readSheetAsObjects / writeSheetFromObjects', () => {
     expect(rows[0].age.number).toBe(30)
   })
 
+  it('keeps the columns in key order', () => {
+    const keys = ['zip', 'name', 'age', 'city', 'id', 'mail']
+    const bytes = writeSheetFromObjects('S', [Object.fromEntries(keys.map((k) => [k, str(k)]))])
+    expect(readSheet(bytes, 'S').rows[0].map((c) => c.text)).toEqual(keys)
+    expect(Object.keys(readSheetAsObjects(bytes, 'S')[0])).toEqual(keys)
+  })
+
   it('handles union of keys across rows', () => {
     const bytes = writeSheetFromObjects('Data', [
       { a: str('x') },

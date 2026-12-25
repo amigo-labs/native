@@ -33,7 +33,9 @@ fn to_err<E: std::fmt::Display>(e: E) -> Error {
 
 fn to_encoding_key(alg: Algorithm, secret: &[u8]) -> Result<EncodingKey> {
     Ok(match alg {
-        Algorithm::HS256 | Algorithm::HS384 | Algorithm::HS512 => EncodingKey::from_secret(secret),
+        Algorithm::HS256 | Algorithm::HS384 | Algorithm::HS512 => {
+            EncodingKey::from_secret(secret).map_err(to_err)?
+        }
         Algorithm::RS256 | Algorithm::RS384 | Algorithm::RS512 => {
             EncodingKey::from_rsa_pem(secret).map_err(to_err)?
         }
@@ -42,12 +44,20 @@ fn to_encoding_key(alg: Algorithm, secret: &[u8]) -> Result<EncodingKey> {
             EncodingKey::from_rsa_pem(secret).map_err(to_err)?
         }
         Algorithm::EdDSA => EncodingKey::from_ed_pem(secret).map_err(to_err)?,
+        // The enum may grow; `parse_alg` only lets the ones above through.
+        other => {
+            return Err(Error::from_reason(format!(
+                "unsupported algorithm: {other:?}"
+            )));
+        }
     })
 }
 
 fn to_decoding_key(alg: Algorithm, secret: &[u8]) -> Result<DecodingKey> {
     Ok(match alg {
-        Algorithm::HS256 | Algorithm::HS384 | Algorithm::HS512 => DecodingKey::from_secret(secret),
+        Algorithm::HS256 | Algorithm::HS384 | Algorithm::HS512 => {
+            DecodingKey::from_secret(secret).map_err(to_err)?
+        }
         Algorithm::RS256 | Algorithm::RS384 | Algorithm::RS512 => {
             DecodingKey::from_rsa_pem(secret).map_err(to_err)?
         }
@@ -56,6 +66,12 @@ fn to_decoding_key(alg: Algorithm, secret: &[u8]) -> Result<DecodingKey> {
             DecodingKey::from_rsa_pem(secret).map_err(to_err)?
         }
         Algorithm::EdDSA => DecodingKey::from_ed_pem(secret).map_err(to_err)?,
+        // The enum may grow; `parse_alg` only lets the ones above through.
+        other => {
+            return Err(Error::from_reason(format!(
+                "unsupported algorithm: {other:?}"
+            )));
+        }
     })
 }
 
@@ -245,12 +261,16 @@ pub fn verify_sync(
     validation.algorithms = algs;
     if let Some(a) = opts.audience {
         validation.set_audience(&[a]);
+        // An expected claim must also be there, or a token without it passes.
+        validation.required_spec_claims.insert("aud".into());
     }
     if let Some(i) = opts.issuer {
         validation.set_issuer(&[i]);
+        validation.required_spec_claims.insert("iss".into());
     }
     if let Some(s) = opts.subject {
         validation.sub = Some(s);
+        validation.required_spec_claims.insert("sub".into());
     }
     if let Some(t) = opts.clock_tolerance {
         validation.leeway = t as u64;

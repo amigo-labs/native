@@ -47,3 +47,6 @@ Not supported in v1:
 - Algorithm mix-match (RS256 signed, HS256 verified) is rejected by the crate's
   `Validation::algorithms` check.
 - Expired tokens reject with a clear error.
+- An empty HMAC secret is rejected, for signing and for verifying.
+- A token without an `aud`, `iss` or `sub` claim is rejected when `audience`,
+  `issuer` or `subject` is set.

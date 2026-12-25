@@ -28,6 +28,45 @@ an encoding test). Those are data, not prose, and should stay as-is.
 When adding new documentation or translating existing content, keep the
 tone and formatting consistent with the surrounding English text.
 
+## Commands and toolchain
+
+Rust 1.99.0 is pinned in `rust-toolchain.toml` and again in the CI workflows
+(`dtolnay/rust-toolchain@1.99.0`): bump both together. Edition 2024, pnpm,
+Node ≥ 22.12 (CI uses 24).
+
+```bash
+pnpm install
+pnpm --filter @amigo-labs/<name> build          # napi binding of one package; `pnpm build` = all
+pnpm --filter @amigo-labs/<name> test           # also: test:conformance, test:wasm, build:wasm
+cargo test --workspace
+pnpm lint                                       # oxlint, cargo fmt --check, clippy, clippy for wasm32
+node scripts/sync-registry.mjs --check          # docs/packages.json; without --check it writes
+node scripts/render-readmes.mjs --check         # generated README parts; also render-perf-reviews.mjs
+node .agents/sync.mjs --check
+./scripts/new-package.sh <name>                 # scaffold from crates/_template
+pnpm web:dev                                    # docs site in web/ (Astro, Cloudflare Worker)
+```
+
+- `Cargo.lock` is gitignored, so every CI run resolves fresh versions; a
+  break without a code change is usually a new dependency release. CI runs
+  `cargo audit --deny warnings`.
+- Lints are silenced with `#[expect(…, reason = "…")]`, not `#[allow(…)]`.
+- `BROKEN_CRATES` in `.github/workflows/ci.yml` (now `typst`) mirrors
+  `[workspace] exclude` in the root `Cargo.toml`. Remove a crate from both in
+  the same commit.
+- `[full-build]` / `[full-bench]` in the commit message make CI build /
+  benchmark every crate. CI pushes benchmark updates to `main` itself
+  (`docs: update benchmarks [skip ci]`).
+- **A change only in `crates/_<name>-core/` is not tested per crate and not
+  released.** CI's change detection skips underscore-prefixed folders, and
+  release-please assigns commits to packages by path (`crates/<name>`). Use
+  `[full-build]` and touch the public crate in the same commit.
+- The release profile sets `panic = "abort"`: a panic ends the Node process
+  and `catch_unwind` does nothing. Return errors for bad input.
+- Releases: release-please opens the PR and tags `<crate>@<version>`;
+  `release.yml` builds and publishes to npm. A new crate needs an entry in
+  `release-please-config.json` and `.release-please-manifest.json`.
+
 ## Dual-target convention (Node + Browser)
 
 Every public crate ships both an napi binding (Node) and a wasm-bindgen
@@ -55,6 +94,11 @@ The pure-Rust core is the **single source of truth** for the algorithm.
 The napi crate translates `Buffer` / `BigInt` / option structs to/from
 the core types; the wasm crate does the same with `Uint8Array` /
 JS BigInt / serde-wasm-bindgen.
+
+Exceptions: `bm25` and `minisearch` share `_search-core`; `argon2`, `jose`
+and `jwt` have no core crate; `csv` and `encoding` have a hand-written
+`index.js` on top of the generated `native.cjs` / `native.d.ts`.
+`crates/_template` (scaffold) and `crates/_ffi-bench` are not packages.
 
 ### Cargo.toml conventions for the wasm sub-crate
 
@@ -174,6 +218,8 @@ wasm32:
 getrandom = { version = "0.3", features = ["wasm_js"] }   # 0.2 uses "js"
 ```
 
-Currently no shipped dual-target crate needs this — `jose` and `jwt`
-are in the Node-only group. Revisit if a future crate adds randomness
-(e.g. a `nanoid`-style ID generator).
+`.cargo/config.toml` sets the matching `--cfg getrandom_backend="wasm_js"`
+for wasm32. `_text-splitters-core`, `_pdf-core`, `_pdf-parse-core`,
+`_xlsx-core` and `_typst-core` carry the entry for transitive dependencies
+only (`_pdf-parse-core` for getrandom 0.4 as well). `jose` uses getrandom
+directly, but it is Node-only.
