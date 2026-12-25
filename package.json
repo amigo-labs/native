@@ -38,7 +38,7 @@
     "deepmerge": "^4.3.1",
     "fast-levenshtein": "^3.0.0",
     "file-type": "^22.4.0",
-    "gpt-tokenizer": "^3.4.0",
+    "gpt-tokenizer": "^4.1.0",
     "hash-wasm": "^4.13.0",
     "iconv-lite": "^0.7.3",
     "isomorphic-dompurify": "^4.6.0",
