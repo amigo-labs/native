@@ -18,8 +18,16 @@ type Hit = { refIndex: number; score?: number }
 function compare(records: unknown[], options: Options, query: string, limit?: number) {
   const ours: Hit[] = new Fuse(records.map((r) => JSON.stringify(r)), options).search(query, limit)
   const theirs: Hit[] = new FuseJs(records, { ...options, includeScore: true }).search(query, limit === undefined ? undefined : { limit })
-  expect(ours.map((r) => r.refIndex)).toEqual(theirs.map((r) => r.refIndex))
   ours.forEach((r, i) => expect(r.score).toBeCloseTo(theirs[i]!.score!, 12))
+  // Records may only swap places if their scores are equal except for the
+  // last digits, where `Math.pow` and Rust's `powf` round differently.
+  const scores = new Map(theirs.map((r) => [r.refIndex, r.score!]))
+  const order = ours.map((r, i) => {
+    const score = scores.get(r.refIndex)
+    return score !== undefined && Math.abs(score - theirs[i]!.score!) < 1e-12 ? theirs[i]!.refIndex : r.refIndex
+  })
+  expect(order).toEqual(theirs.map((r) => r.refIndex))
+  expect(new Set(ours.map((r) => r.refIndex)).size).toBe(ours.length)
   return ours
 }
 const TITLE = { keys: [{ name: 'title' }] }
@@ -54,6 +62,11 @@ describe('fuse — same result as fuse.js', () => {
       compare(records, { keys }, query)
       for (const key of keys) compare(records, { keys: [key] }, query)
     }
+  })
+
+  it('scores that are equal except for rounding', () => {
+    const records = [{ title: 'a', tags: [] }, { title: '', tags: ['a', 'a'] }]
+    compare(records, { keys: [{ name: 'title', weight: 2 }, { name: 'tags' }], threshold: 2 / 3 }, 'aaa')
   })
 
   it('arbitrary words with typos', () => {

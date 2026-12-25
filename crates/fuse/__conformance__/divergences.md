@@ -11,6 +11,13 @@
 - **@amigo-labs/fuse:** no result
 - **Why:** each of our results has a score, and an empty query matches nothing.
 
+## Order of equal scores
+
+- **Input:** records whose scores are mathematically equal
+- **Upstream:** the last digit of the score can decide the order
+- **@amigo-labs/fuse:** the same, but the last digit can differ
+- **Why:** `Math.pow` and Rust's `powf` round differently.
+
 ## API shape
 
 - **Input:** the constructor and the results
