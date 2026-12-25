@@ -1,15 +1,4 @@
 # Divergences — zstd
 
-> Empty if parity is 100%. Entries added as divergences are found.
-
-<!--
-Template for a divergence entry:
-
-## <short title>
-
-- **Input:** `...`
-- **Upstream:** `...`
-- **@amigo-labs/zstd:** `...`
-- **Why:** <one or two sentences>
-- **Workaround:** <if any>
--->
+None known. `@amigo-labs/zstd` has its own API, so there is no drop-in claim;
+`upstream.spec.ts` checks the format against `node:zlib` and `fzstd`.

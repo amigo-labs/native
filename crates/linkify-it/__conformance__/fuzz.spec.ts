@@ -1,24 +1,32 @@
-import { describe, it } from 'vitest'
 import fc from 'fast-check'
-// import { something } from '../index.js'
+import { describe, expect, it } from 'vitest'
+import { matches, matchOffsets, test as hasLink } from '../index.js'
 
 const runs = Number(process.env.FUZZ_RUNS ?? 200)
 
-describe('linkify-it — fuzz (totality + safety)', () => {
-  it.todo('never throws on arbitrary unicode input', () => {
+describe('linkify-it — fuzz', () => {
+  it('handles arbitrary text, with ordered and non-overlapping matches', () => {
     fc.assert(
-      fc.property(fc.string({ unit: 'binary' }), (_input) => {
-        // something(_input)
+      fc.property(fc.string({ unit: 'binary' }), (text) => {
+        const found = matches(text)
+        expect(hasLink(text)).toBe(found.length > 0)
+        expect(matchOffsets(Buffer.from(text)).length).toBe(found.length * 12)
+        let end = 0
+        for (const m of found) {
+          expect(m.index).toBeGreaterThanOrEqual(end)
+          expect(m.lastIndex).toBeGreaterThan(m.index)
+          end = m.lastIndex
+        }
       }),
       { numRuns: runs },
     )
   })
 
-  it.todo('output is always valid UTF-8 (Buffer round-trip)', () => {
+  it('finds any well-formed URL between ASCII words', () => {
     fc.assert(
-      fc.property(fc.string({ unit: 'binary' }), (_input) => {
-        // const out = something(_input)
-        // expect(Buffer.from(out, 'utf8').toString('utf8')).toBe(out)
+      fc.property(fc.stringMatching(/^[a-z]{1,10}$/), fc.stringMatching(/^[a-z0-9]{1,10}$/), (host, path) => {
+        const url = `https://${host}.com/${path}`
+        expect(matches(`before ${url} after`)).toMatchObject([{ index: 7, lastIndex: 7 + url.length, text: url }])
       }),
       { numRuns: runs },
     )

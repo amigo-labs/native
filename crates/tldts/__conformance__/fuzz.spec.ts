@@ -1,25 +1,42 @@
-import { describe, it } from 'vitest'
 import fc from 'fast-check'
-// import { something } from '../index.js'
+import * as upstream from 'tldts'
+import { describe, expect, it } from 'vitest'
+import { parse, parseMany } from '../index.js'
 
 const runs = Number(process.env.FUZZ_RUNS ?? 200)
+const label = fc.stringMatching(/^[a-z]([a-z0-9]{0,8}[a-z0-9])?$/)
 
-describe('tldts — fuzz (totality + safety)', () => {
-  it.todo('never throws on arbitrary unicode input', () => {
+describe('tldts — fuzz', () => {
+  it('handles arbitrary text', () => {
     fc.assert(
-      fc.property(fc.string({ unit: 'binary' }), (_input) => {
-        // something(_input)
+      fc.property(fc.array(fc.string({ unit: 'binary' }), { maxLength: 5 }), (inputs) => {
+        for (const input of inputs) {
+          const r = parse(input)
+          if (r.domain) expect(r.hostname?.endsWith(r.domain)).toBe(true)
+        }
+        expect(parseMany(inputs).flags.length).toBe(inputs.length)
       }),
       { numRuns: runs },
     )
   })
 
-  it.todo('output is always valid UTF-8 (Buffer round-trip)', () => {
+  it('agrees with upstream on ordinary URLs', () => {
     fc.assert(
-      fc.property(fc.string({ unit: 'binary' }), (_input) => {
-        // const out = something(_input)
-        // expect(Buffer.from(out, 'utf8').toString('utf8')).toBe(out)
-      }),
+      fc.property(
+        fc.array(label, { minLength: 1, maxLength: 4 }),
+        fc.constantFrom('com', 'co.uk', 'de', 'org', 'com.au', 'k12.ca.us'),
+        fc.constantFrom('', 'https://', 'http://'),
+        fc.constantFrom('', '/path', ':8080/x?y=z', '#frag'),
+        (labels, tld, scheme, rest) => {
+          const input = `${scheme}${labels.join('.')}.${tld}${rest}`
+          const [ours, theirs] = [parse(input), upstream.parse(input)]
+          expect([ours.hostname, ours.domain, ours.publicSuffix]).toEqual([
+            theirs.hostname,
+            theirs.domain ?? undefined,
+            theirs.publicSuffix,
+          ])
+        },
+      ),
       { numRuns: runs },
     )
   })
