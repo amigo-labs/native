@@ -94,7 +94,6 @@ amigo-native/
 │   ├── ci.yml            # lint + test + benchmark (on main)
 │   └── release.yml       # cross-compile + npm publish
 ├── docs/site/            # content of amigo-labs.dev/native
-├── wrangler.toml         # redirects native.amigo-labs.dev there
 ├── Cargo.toml            # workspace root
 └── vitest.config.ts
 ```

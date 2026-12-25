@@ -38,7 +38,3 @@ sanitize-skip-categorization.md
 .env.*
 .claude/*.local.json
 
-# Cloudflare Workers (local wrangler state)
-.wrangler/
-.dev.vars
-
