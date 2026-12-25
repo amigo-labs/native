@@ -32,11 +32,14 @@ describe('pngjs — invariants', () => {
     }
   })
 
-  // Known gap, see divergences.md.
-  it.fails('deflateLevel changes the output', () => {
+  it('deflateLevel changes the output, and invalid levels are rejected', () => {
     const flat = Buffer.alloc(100 * 100 * 4, 7)
     expect(encodeRgba(flat, 100, 100, { deflateLevel: 0 }).length).toBeGreaterThan(
       encodeRgba(flat, 100, 100, { deflateLevel: 9 }).length,
     )
+    for (let deflateLevel = 0; deflateLevel <= 9; deflateLevel++) {
+      expect(read(encodeRgba(PIXELS, WIDTH, HEIGHT, { deflateLevel })).data.equals(PIXELS)).toBe(true)
+    }
+    expect(() => encodeRgba(flat, 100, 100, { deflateLevel: 10 })).toThrow()
   })
 })

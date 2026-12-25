@@ -19,6 +19,6 @@ const png = encodeRgba(rgba, width, height)
 </code></pre>
 <p><code>png</code> is pure-Rust, no C dependency — the WASM build is straightforward.</p>
 <h2 id="parity">Parity</h2>
-<p>RGBA 8-bit on input and output. Source PNGs in palette / 16-bit / interlaced modes go through image-rs’s converter to 8-bit RGBA. See <a href="./__conformance__"><code>__conformance__/</code></a> and <a href="./__conformance__/divergences.md"><code>divergences.md</code></a>.</p>
+<p>Decodes every PNG (greyscale, RGB, palette, 1 to 16 bit, interlaced) to 8-bit RGBA and encodes 8-bit RGBA. See <a href="./__conformance__"><code>__conformance__/</code></a> and <a href="./__conformance__/divergences.md"><code>divergences.md</code></a>.</p>
 <h2 id="license">License</h2>
 <p>MIT</p>

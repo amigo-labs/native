@@ -13,9 +13,9 @@ pub struct DecodedPng {
     pub color_type: String,
 }
 
-/// Encoder options. v0.1 has no tunables — preserved for the v0.2 wire-up.
 #[napi(object)]
 pub struct EncodeOptions {
+    /// Compression level from 0 (none) to 9 (smallest file).
     pub deflate_level: Option<u32>,
 }
 
@@ -36,9 +36,10 @@ pub fn encode_rgba(
     pixels: Buffer,
     width: u32,
     height: u32,
-    _opts: Option<EncodeOptions>,
+    opts: Option<EncodeOptions>,
 ) -> Result<Buffer> {
-    core::encode_rgba(pixels.as_ref(), width, height)
+    let deflate_level = opts.and_then(|o| o.deflate_level);
+    core::encode_rgba(pixels.as_ref(), width, height, deflate_level)
         .map(Buffer::from)
         .map_err(Error::from_reason)
 }

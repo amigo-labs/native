@@ -10,8 +10,8 @@ export interface DecodedPng {
 
 export declare function decodeRgba(input: Buffer): DecodedPng
 
-/** Encoder options. v0.1 has no tunables — preserved for the v0.2 wire-up. */
 export interface EncodeOptions {
+  /** Compression level from 0 (none) to 9 (smallest file). */
   deflateLevel?: number
 }
 
