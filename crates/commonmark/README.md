@@ -86,7 +86,7 @@ The XSS warning above applies doubly to browser usage — pair with [`@amigo-lab
 
 ## Performance
 
-Live benchmark numbers vs `marked` and `markdown-it` are on the [dashboard](https://native.amigo-labs.dev/) and in [`docs/data.json`](../../docs/data.json). Notes on the options that move them:
+Live benchmark numbers vs `marked` and `markdown-it` are on the [benchmarks page](https://amigo-labs.dev/native/benchmarks/) and in [`docs/data.json`](../../docs/data.json). Notes on the options that move them:
 
 - `renderBytes(Buffer)` avoids the V8 UTF-16 → UTF-8 copy on input — faster than `render(string)` on small inputs; roughly parity once rendering dominates.
 - `{ headingIds: false, unsafeHtml: true }` enables the streaming fast-path: no event collection, no filter pass.

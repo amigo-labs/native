@@ -116,6 +116,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Check crate registry is in sync
         run: node scripts/sync-registry.mjs --check
+      - name: Check the benchmark data for amigo-labs.dev is in sync
+        run: node scripts/render-site.mjs --check
       - name: Check agent skills mirrors are in sync
         run: node .agents/sync.mjs --check
       - run: pnpm run lint
@@ -426,11 +428,7 @@ jobs:
             pnpm -r $broken_filters --workspace-concurrency=4 run build
           else
             echo "::notice::Building only: ${{ needs.detect-changes.outputs.crates }}"
-            # commonmark is always built — `test-node` runs
-            # render-readmes.mjs which requires the commonmark binary,
-            # so partial builds that don't touch commonmark would
-            # otherwise leave the artifact missing it.
-            filters="--filter @amigo-labs/commonmark"
+            filters=""
             for c in $(echo "${{ needs.detect-changes.outputs.crates }}" | tr ',' ' '); do
               if echo " $BROKEN_CRATES " | grep -q " $c "; then
                 echo "::notice::Skipping build for $c (in BROKEN_CRATES)"
@@ -468,10 +466,6 @@ jobs:
         with:
           name: napi-binaries
           path: crates/
-      - name: Check rendered READMEs are in sync
-        run: node scripts/render-readmes.mjs --check
-      - name: Check rendered perf-reviews are in sync
-        run: node scripts/render-perf-reviews.mjs --check
       - name: Test crates
         run: |
           set -euo pipefail
@@ -623,10 +617,11 @@ jobs:
           node scripts/measure-size.mjs
           node scripts/parity-report.mjs
           node scripts/generate-report.mjs
+          node scripts/render-site.mjs
       - name: Commit shards + history + aggregate
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/benchmarks/ docs/history/ docs/data.json docs/packages.json
+          git add docs/benchmarks/ docs/history/ docs/data.json docs/packages.json docs/site/
           git diff --cached --quiet || git commit -m "docs: update benchmarks [skip ci]"
           git push

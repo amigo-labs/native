@@ -10,8 +10,8 @@
 > The portfolio later grew to 36 packages. On 2026-12-25, eleven were archived
 > because their native median stayed below 1.5x on Node.js 26 (or, for `typst`,
 > could not be measured); see `archived/README.md`. 25 remain. Current per-package
-> verdicts live in `docs/perf-review/<name>.md` (rendered on the
-> dashboard), with live measurements in `docs/data.json`. The verdict
+> verdicts live in `docs/perf-review/<name>.md` (linked from
+> <https://amigo-labs.dev/native/benchmarks/>), with live measurements in `docs/data.json`. The verdict
 > legend below remains the canonical definition every review uses.
 
 ## Verdict legend

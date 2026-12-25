@@ -1,6 +1,5 @@
 packages:
   - "crates/*"
-  - "web"
 onlyBuiltDependencies:
   - esbuild
   - sharp

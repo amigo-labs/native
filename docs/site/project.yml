@@ -31,9 +31,6 @@ about:
 platforms: [node, browser]
 license: MIT
 
-links:
-  - { label: { en: Package documentation, de: Paketdokumentation }, url: https://native.amigo-labs.dev }
-
 highlights:
   - value: "6"
     label: { en: platforms with prebuilt binaries, de: Plattformen mit vorgefertigten Binaries }
@@ -88,3 +85,27 @@ releases:
   versioned: false
 
 catalog: docs/packages.json
+
+# Both the chart and the benchmarks page are generated: node scripts/render-site.mjs
+benchmarks:
+  - benchmarks/speedup.json
+
+pages:
+  - slug: getting-started
+    title: { en: Getting started, de: Erste Schritte }
+    summary:
+      en: Installation, when a native package pays off, Node.js and browser builds, and troubleshooting.
+      de: Installation, wann sich ein natives Paket lohnt, Node.js- und Browser-Build und Fehlerbehebung.
+    body: { en: pages/getting-started.md, de: pages/getting-started.de.md }
+  - slug: benchmarks
+    title: { en: Benchmarks, de: Benchmarks }
+    summary:
+      en: Every package against its fastest alternative, native and as WASM.
+      de: Jedes Paket gegen seine schnellste Alternative, nativ und als WASM.
+    body: { en: pages/benchmarks.md, de: pages/benchmarks.de.md }
+  - slug: perf-review
+    title: { en: Perf review, de: Perf-Review }
+    summary:
+      en: How packages are measured and judged, and what happens to the slow ones.
+      de: Wie Pakete gemessen und eingestuft werden und was mit den langsamen passiert.
+    body: { en: pages/perf-review.md, de: pages/perf-review.de.md }

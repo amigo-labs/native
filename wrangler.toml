@@ -1,41 +1,16 @@
-# amigo-native docs — Cloudflare Worker (static-asset hosting)
+# Redirects native.amigo-labs.dev, the former documentation site, to
+# amigo-labs.dev/native/. That page is built in amigo-labs/website from
+# docs/site/ in this repository.
 #
-# This worker has no JS code of its own; it serves the Astro build output
-# from web/dist/. Cloudflare's Git integration (configured in the Workers
-# dashboard) deploys this on every push to main and creates per-branch
-# preview URLs for any other branch.
+# The worker has no code, only the rules in docs/redirects/_redirects.
+# Cloudflare's Git integration (configured in the Workers dashboard, like the
+# custom domain) deploys it on every push to main.
 #
-# Workers Builds reads the [build] block below and runs the listed command
-# before invoking `wrangler deploy`, so web/dist/ does not need to be
-# checked into the repo.
-#
-# Local: `pnpm run deploy:dry` to build + validate without touching
-# production. `pnpm run deploy` for a manual deploy (requires
-# CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID env vars).
+# Local: `pnpm deploy:dry` validates without touching production.
 
 name = "amigo-native"
 compatibility_date = "2025-04-01"
 workers_dev = true
 
-[build]
-command = "corepack enable && pnpm install --frozen-lockfile && pnpm run web:build"
-
 [assets]
-directory = "./web/dist"
-# Astro emits one HTML file per route (incl. /packages/<slug>/index.html and
-# /404.html). Static-asset routing serves those directly; unknown paths fall
-# through to /404.html via the Cloudflare default 404 handler. The legacy
-# data files (docs/perf-review/*.md, docs/history/*.jsonl, …) remain
-# checked into the repo as the canonical content source — they are read at
-# build time by the Astro project rather than served as static URLs.
-
-# This is the package documentation at https://native.amigo-labs.dev (per-package
-# pages, benchmarks, perf reviews). The project page amigo-labs.dev/native links
-# to it; both read their content from docs/. The custom domain is set up in the
-# Cloudflare dashboard, not here.
-
-# `wrangler observability` opt-in — keeps a small request-log tail visible in
-# the Cloudflare dashboard for the worker. Free tier includes a generous quota.
-[observability]
-enabled = true
-
+directory = "./docs/redirects"

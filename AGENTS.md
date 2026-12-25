@@ -41,10 +41,9 @@ pnpm --filter @amigo-labs/<name> test           # also: test:conformance, test:w
 cargo test --workspace
 pnpm lint                                       # oxlint, cargo fmt --check, clippy, clippy for wasm32
 node scripts/sync-registry.mjs --check          # docs/packages.json; without --check it writes
-node scripts/render-readmes.mjs --check         # generated README parts; also render-perf-reviews.mjs
+node scripts/render-site.mjs --check            # benchmark data for amigo-labs.dev; without --check it writes
 node .agents/sync.mjs --check
 ./scripts/new-package.sh <name>                 # scaffold from crates/_template
-pnpm web:dev                                    # docs site in web/ (Astro, Cloudflare Worker)
 ```
 
 - `Cargo.lock` is gitignored, so every CI run resolves fresh versions; a
@@ -63,6 +62,10 @@ pnpm web:dev                                    # docs site in web/ (Astro, Clou
   `[full-build]` and touch the public crate in the same commit.
 - The release profile sets `panic = "abort"`: a panic ends the Node process
   and `catch_unwind` does nothing. Return errors for bad input.
+- The website is [amigo-labs.dev/native](https://amigo-labs.dev/native/), built in
+  `amigo-labs/website` from `docs/site/` and `docs/packages.json`. Every text
+  there is in English and German. `docs/site/benchmarks/` and
+  `docs/site/pages/benchmarks*.md` are generated.
 - Releases: release-please opens the PR and tags `<crate>@<version>`;
   `release.yml` builds and publishes to npm. A new crate needs an entry in
   `release-please-config.json` and `.release-please-manifest.json`.
