@@ -1,5 +1,7 @@
 [workspace]
-members = ["crates/*", "crates/*/wasm"]
+# `[!.]` skips the temporary `.<name>.napi-stage-*` folders that a parallel
+# `napi build` creates here.
+members = ["crates/[!.]*", "crates/[!.]*/wasm"]
 exclude = ["crates/_template"]
 resolver = "3"
 
