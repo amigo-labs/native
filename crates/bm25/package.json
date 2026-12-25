@@ -52,11 +52,11 @@
     "bench": "vitest bench"
   },
   "devDependencies": {
-    "@napi-rs/cli": "^3.10.9",
-    "fast-check": "^4.10.2",
-    "okapibm25": "^1.2.2",
-    "vitest": "^5.0.5",
-    "wink-bm25-text-search": "^3.1.0",
+    "@napi-rs/cli": "^3.13.0",
+    "fast-check": "^4.11.1",
+    "okapibm25": "^1.4.1",
+    "vitest": "^5.1.2",
+    "wink-bm25-text-search": "^3.1.2",
     "wink-nlp-utils": "^2.1.0"
   },
   "license": "MIT",
