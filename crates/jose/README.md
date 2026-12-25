@@ -39,7 +39,7 @@ Computes the SHA-256 JWK thumbprint per RFC 7638. Returns a base64url-encoded st
 
 ## Performance
 
-Live benchmark numbers vs [`jose`](https://www.npmjs.com/package/jose) (panva) are on the [dashboard](https://amigo-native.amigo-labs.workers.dev/) and in [`docs/data.json`](../../docs/data.json).
+Live benchmark numbers vs [`jose`](https://www.npmjs.com/package/jose) (panva) are on the [dashboard](https://native.amigo-labs.dev/) and in [`docs/data.json`](../../docs/data.json).
 
 ## Notes on RSA
 

@@ -90,9 +90,12 @@ body {
   background-position: 0 0, 0 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* In the base layer, so that utilities such as `text-accent-on` win. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }
 
 ::selection {

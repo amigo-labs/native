@@ -32,12 +32,6 @@ export const nodeVersion: string = report.nodeVersion;
 export const platform: string = report.platform;
 export const suites: BenchSuite[] = report.benchmarks.suites;
 
-/** Find a suite whose name contains the given fragment (case-insensitive). */
-export function findSuite(fragment: string): BenchSuite | undefined {
-  const needle = fragment.toLowerCase();
-  return suites.find((s) => s.name.toLowerCase().includes(needle));
-}
-
 /** All suites whose source file is under the given crate directory. */
 export function suitesForCrate(crate: string): BenchSuite[] {
   return suites.filter((s) => s.file.startsWith(`crates/${crate}/`));

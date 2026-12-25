@@ -6,11 +6,11 @@ import BenchmarkBars from "~/components/BenchmarkBars.astro";
 import PackageCard from "~/components/PackageCard.astro";
 import CategoryFilter from "~/components/CategoryFilter";
 import { packages, categories, categoryLabel } from "~/lib/packages";
-import { findSuite } from "~/lib/benchmarks";
+import { suitesForCrate } from "~/lib/benchmarks";
 
 // Featured benchmark — Markdown rendering is a relatable example with
 // several competitors. The section is hidden if the suite is missing.
-const featured = findSuite("commonmark") ?? null;
+const featured = suitesForCrate("commonmark").find((s) => s.name.startsWith("medium"));
 
 // Group the catalog by category in a deterministic order so the SSR markup
 // is stable across builds.

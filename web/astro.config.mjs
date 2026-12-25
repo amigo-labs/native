@@ -7,7 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://amigo-native.amigo-labs.workers.dev",
+  site: "https://native.amigo-labs.dev",
   output: "static",
   integrations: [preact({ compat: false }), mdx(), sitemap()],
   vite: {

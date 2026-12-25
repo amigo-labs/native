@@ -14,7 +14,7 @@
 </p>
 <!-- /amigo-labs header -->
 
-Monorepo of Rust-powered npm packages under `@amigo-labs`, built with [napi-rs](https://napi.rs). See the [dashboard](https://amigo-native.amigo-labs.workers.dev/) for the package catalog, benchmarks, and install instructions.
+Monorepo of Rust-powered npm packages under `@amigo-labs`, built with [napi-rs](https://napi.rs). See the [dashboard](https://native.amigo-labs.dev/) for the package catalog, benchmarks, and install instructions.
 
 ## Quick start
 

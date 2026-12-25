@@ -2,8 +2,8 @@
  * Tailwind v4 consumes the CSS variables below via @theme in globals.css.
  * Dark palette preserves the current site's colors verbatim.
  * Light palette is derived from the dark one with WCAG AA contrast in
- * mind: accent darkens from #FF6B2B to #D9501A so it clears 4.5:1 on the
- * off-white background.
+ * mind: the brand orange #ff9a1f (accent in docs/site/project.yml)
+ * darkens to #995400 so it clears 4.5:1 on the off-white backgrounds.
  */
 
 :root,
@@ -21,10 +21,10 @@
   --fg-muted: #8b8d91;
   --fg-subtle: #6b6e73;
 
-  --accent: #ff6b2b;
-  --accent-hot: #ff8a3d;
-  --accent-glow: rgba(255, 107, 43, 0.25);
-  --accent-dim: rgba(255, 107, 43, 0.08);
+  --accent: #ff9a1f;
+  --accent-hot: #ffb357;
+  --accent-glow: rgba(255, 154, 31, 0.25);
+  --accent-dim: rgba(255, 154, 31, 0.08);
   --accent-on: #0a0b0d;
 
   --ok: #4dd0a8;
@@ -65,10 +65,10 @@
   --fg-muted: #585a60;
   --fg-subtle: #76787e;
 
-  --accent: #c44612;
-  --accent-hot: #b83f0e;
-  --accent-glow: rgba(196, 70, 18, 0.18);
-  --accent-dim: rgba(196, 70, 18, 0.06);
+  --accent: #995400;
+  --accent-hot: #8f4e00;
+  --accent-glow: rgba(153, 84, 0, 0.18);
+  --accent-dim: rgba(153, 84, 0, 0.06);
   --accent-on: #ffffff;
 
   --ok: #16876b;

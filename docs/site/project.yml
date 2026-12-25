@@ -31,6 +31,9 @@ about:
 platforms: [node, browser]
 license: MIT
 
+links:
+  - { label: { en: Package documentation, de: Paketdokumentation }, url: https://native.amigo-labs.dev }
+
 highlights:
   - value: "6"
     label: { en: platforms with prebuilt binaries, de: Plattformen mit vorgefertigten Binaries }

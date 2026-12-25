@@ -25,7 +25,7 @@ const kid = jwkThumbprint(publicJwk);
 <h3 id="jwkthumbprint-jwk-object-string"><code>jwkThumbprint(jwk: object): string</code></h3>
 <p>Computes the SHA-256 JWK thumbprint per RFC 7638. Returns a base64url-encoded string. Accepts public or private JWKs of <code>kty</code> <code>RSA</code>, <code>EC</code>, <code>OKP</code>, or <code>oct</code>; only the canonical required members are hashed.</p>
 <h2 id="performance">Performance</h2>
-<p>Live benchmark numbers vs <a href="https://www.npmjs.com/package/jose"><code>jose</code></a> (panva) are on the <a href="https://amigo-native.amigo-labs.workers.dev/">dashboard</a> and in <a href="../../docs/data.json"><code>docs/data.json</code></a>.</p>
+<p>Live benchmark numbers vs <a href="https://www.npmjs.com/package/jose"><code>jose</code></a> (panva) are on the <a href="https://native.amigo-labs.dev/">dashboard</a> and in <a href="../../docs/data.json"><code>docs/data.json</code></a>.</p>
 <h2 id="notes-on-rsa">Notes on RSA</h2>
 <p><code>generateRsaKeyPair</code> is <strong>deliberately not exposed</strong>. Node ships <code>crypto.generateKeyPair('rsa', …)</code> built-in, which uses OpenSSL’s heavily-optimized BIGNUM prime-search via the libuv thread-pool — pure-Rust <code>rsa</code> crates cannot match that throughput. If you need RSA keys, generate them via Node built-in and pass the resulting JWK to <code>jwkThumbprint</code>:</p>
 <pre><code class="language-ts">import { generateKeyPair } from "node:crypto";

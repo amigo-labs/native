@@ -64,7 +64,7 @@ const safe = sanitize(unsafe_but_html_free)
 <li>You need output byte-identical to GitHub’s renderer (usernames, issue refs, SHA autolinks).</li>
 </ul>
 <h2 id="performance">Performance</h2>
-<p>Live benchmark numbers vs <code>marked</code> and <code>markdown-it</code> are on the <a href="https://amigo-native.amigo-labs.workers.dev/">dashboard</a> and in <a href="../../docs/data.json"><code>docs/data.json</code></a>. Notes on the options that move them:</p>
+<p>Live benchmark numbers vs <code>marked</code> and <code>markdown-it</code> are on the <a href="https://native.amigo-labs.dev/">dashboard</a> and in <a href="../../docs/data.json"><code>docs/data.json</code></a>. Notes on the options that move them:</p>
 <ul>
 <li><code>renderBytes(Buffer)</code> avoids the V8 UTF-16 → UTF-8 copy on input — faster than <code>render(string)</code> on small inputs; roughly parity once rendering dominates.</li>
 <li><code>{ headingIds: false, unsafeHtml: true }</code> enables the streaming fast-path: no event collection, no filter pass.</li>

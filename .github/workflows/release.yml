@@ -233,8 +233,8 @@ jobs:
               fi
               # Only treat a real already-published version as success.
               # E404 (missing org permission / new package) used to be
-              # swallowed as "Already published", which hid the argon2@0.3.0
-              # publish failure.
+              # swallowed as "Already published", which hid
+              # publish failures.
               if npm view "$name@$ver" version >/dev/null 2>&1; then
                 echo "Already published, skipping $name@$ver"
               else
