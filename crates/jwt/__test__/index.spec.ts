@@ -23,6 +23,11 @@ describe('jwt', () => {
     expect(payload.a).toBe(1)
   })
 
+  it('refuses an empty HMAC secret', () => {
+    expect(() => signSync({ a: 1 }, '')).toThrow()
+    expect(() => verifySync(signSync({ a: 1 }, SECRET), '')).toThrow()
+  })
+
   it('rejects bad signature', async () => {
     const token = await sign({ x: 1 }, SECRET)
     await expect(verify(token, 'wrong-secret')).rejects.toThrow()
@@ -79,6 +84,14 @@ describe('jwt', () => {
   it('invalid duration string throws', async () => {
     await expect(sign({ a: 1 }, SECRET, { expiresIn: 'never' })).rejects.toThrow()
   })
+
+  it.each([{ audience: 'app-1' }, { issuer: 'me' }, { subject: 'user-1' }])(
+    'rejects a token without the expected claim: %o',
+    async (expected) => {
+      const token = await sign({ a: 1 }, SECRET)
+      await expect(verify(token, SECRET, expected)).rejects.toThrow()
+    },
+  )
 
   it('audience and issuer are enforced', async () => {
     const token = await sign({ a: 1 }, SECRET, { audience: 'app-1', issuer: 'me' })
