@@ -15,9 +15,7 @@
     "bench:report": "node scripts/build-all-wasm.mjs --optimize && node scripts/run-benchmarks.mjs --skip-wasm-build && node scripts/measure-size.mjs && node scripts/parity-report.mjs && node scripts/generate-report.mjs && node scripts/render-site.mjs",
     "lint": "oxlint --ignore-pattern 'crates/sanitize-html/__conformance__/upstream/**' . && cargo fmt --check && cargo clippy --workspace --all-targets -- -D warnings && node scripts/clippy-wasm.mjs",
     "lint:wasm": "node scripts/clippy-wasm.mjs",
-    "format": "prettier --write . && cargo fmt && taplo format",
-    "deploy:dry": "wrangler deploy --dry-run",
-    "deploy": "wrangler deploy"
+    "format": "prettier --write . && cargo fmt && taplo format"
   },
   "devDependencies": {
     "@napi-rs/cli": "^3.13.0",
@@ -45,7 +43,6 @@
     "tiktoken": "^1.0.22",
     "vite-plugin-wasm": "^3.6.0",
     "vitest": "^5.1.2",
-    "wrangler": "^4.177.0",
     "yauzl": "^3.4.0"
   },
   "packageManager": "pnpm@10.33.0",

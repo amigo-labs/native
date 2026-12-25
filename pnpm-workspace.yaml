@@ -2,4 +2,3 @@ packages:
   - "crates/*"
 onlyBuiltDependencies:
   - esbuild
-  - sharp
