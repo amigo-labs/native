@@ -1,11 +1,33 @@
 import { test } from 'vitest'
-// import { something as amigoSomething } from '../index.js'
-// import jsSomething from '<upstream-package>'
+import upstream from 'pixelmatch'
+import { pixelmatch } from '../index.js'
 
-// Placeholder suite. Replace the `test.todo` with a real benchmark:
-//
-//   test('pixelmatch — small input', async ({ bench }) => {
-//     await bench('@amigo-labs/pixelmatch', () => { amigoSomething(input) }).run()
-//     await bench('<upstream-package>', () => { jsSomething(input) }).run()
-//   })
-test.todo('pixelmatch — small input')
+// Screenshot-like: flat areas with text-like noise, `changed` of the rows differ.
+function screenshot(w: number, h: number, changed: number): [Buffer, Buffer] {
+  const a = Buffer.alloc(w * h * 4, 255)
+  let seed = 7
+  for (let i = 0; i < w * h; i++) {
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff
+    if ((i >> 5) % 3 === 0 && (seed >> 8) % 4 === 0) a.fill((seed >> 12) & 0x7f, i * 4, i * 4 + 3)
+  }
+  const b = Buffer.from(a)
+  for (let y = 0; y < Math.floor(h * changed); y++)
+    for (let x = 0; x < w; x += 2) b.fill((x * 5 + y) & 0xff, (y * w + x) * 4, (y * w + x) * 4 + 3)
+  return [a, b]
+}
+
+for (const [name, w, h, changed] of [
+  ['256×256, 5% changed', 256, 256, 0.05],
+  ['1280×720, 5% changed', 1280, 720, 0.05],
+  ['1280×720, identical', 1280, 720, 0],
+] as const) {
+  const [a, b] = screenshot(w, h, changed)
+  test(name, async ({ bench }) => {
+    await bench('@amigo-labs/pixelmatch (napi)', () => {
+      pixelmatch(a, b, w, h)
+    }).run()
+    await bench('pixelmatch', () => {
+      upstream(a, b, Buffer.alloc(w * h * 4), w, h)
+    }).run()
+  })
+}

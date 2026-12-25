@@ -1,11 +1,41 @@
 import { test } from 'vitest'
-// import { something as amigoSomething } from '../index.js'
-// import jsSomething from '<upstream-package>'
+import upstream from 'jpeg-js'
+import { decode, encode } from '../index.js'
 
-// Placeholder suite. Replace the `test.todo` with a real benchmark:
-//
-//   test('jpeg-js — small input', async ({ bench }) => {
-//     await bench('@amigo-labs/jpeg-js', () => { amigoSomething(input) }).run()
-//     await bench('<upstream-package>', () => { jsSomething(input) }).run()
-//   })
-test.todo('jpeg-js — small input')
+// Photo-like RGBA: smooth gradients plus a little noise.
+function photo(w: number, h: number): Buffer {
+  const data = Buffer.alloc(w * h * 4)
+  let seed = 7
+  for (let y = 0, i = 0; y < h; y++)
+    for (let x = 0; x < w; x++, i += 4) {
+      seed = (seed * 1103515245 + 12345) & 0x7fffffff
+      const noise = (seed >> 16) & 7
+      data[i] = ((x * 255) / w + noise) & 0xff
+      data[i + 1] = ((y * 255) / h + noise) & 0xff
+      data[i + 2] = (((x + y) * 127) / (w + h) + noise) & 0xff
+      data[i + 3] = 255
+    }
+  return data
+}
+
+for (const [name, width, height] of [['128×128', 128, 128], ['1024×768', 1024, 768]] as const) {
+  const image = { width, height, data: photo(width, height) }
+  const encoded = upstream.encode(image, 80).data
+
+  test(`decode ${name}`, async ({ bench }) => {
+    await bench('@amigo-labs/jpeg-js (napi)', () => {
+      decode(encoded)
+    }).run()
+    await bench('jpeg-js', () => {
+      upstream.decode(encoded)
+    }).run()
+  })
+  test(`encode ${name}, quality 80`, async ({ bench }) => {
+    await bench('@amigo-labs/jpeg-js (napi)', () => {
+      encode(image, 80)
+    }).run()
+    await bench('jpeg-js', () => {
+      upstream.encode(image, 80)
+    }).run()
+  })
+}
