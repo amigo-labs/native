@@ -1,9 +1,9 @@
 {
   "crate": "commonmark",
-  "generatedAt": "2026-05-26T07:39:19.739Z",
-  "commit": "762969e",
+  "generatedAt": "2026-12-25T22:58:07.204Z",
+  "commit": "9495462",
   "runner": "linux-x64",
-  "nodeVersion": "v24.15.0",
+  "nodeVersion": "v26.15.1",
   "suites": [
     {
       "file": "crates/commonmark/__bench__/index.bench.ts",
@@ -11,45 +11,63 @@
       "entries": [
         {
           "name": "@amigo-labs/commonmark (napi) render",
-          "hz": 303337.89,
-          "rme": 0.22,
-          "samples": 151669
+          "hz": 404173.58,
+          "rme": 0.97,
+          "samples": 404174
+        },
+        {
+          "name": "@amigo-labs/commonmark (wasm) render",
+          "hz": 249068.23,
+          "rme": 0.55,
+          "samples": 249069
         },
         {
           "name": "@amigo-labs/commonmark (napi) renderBytes",
-          "hz": 317057.94,
-          "rme": 0.18,
-          "samples": 158529
+          "hz": 421340.29,
+          "rme": 0.3,
+          "samples": 421341
         },
         {
           "name": "@amigo-labs/commonmark (napi) render (fast opts)",
-          "hz": 264256.59,
-          "rme": 0.78,
-          "samples": 132129
+          "hz": 413249.67,
+          "rme": 0.64,
+          "samples": 413250
+        },
+        {
+          "name": "@amigo-labs/commonmark (wasm) render (fast opts)",
+          "hz": 260244.43,
+          "rme": 0.82,
+          "samples": 260245
         },
         {
           "name": "@amigo-labs/commonmark (napi) renderFast",
-          "hz": 390182.16,
-          "rme": 0.22,
-          "samples": 195092
+          "hz": 539599.16,
+          "rme": 0.39,
+          "samples": 539600
+        },
+        {
+          "name": "@amigo-labs/commonmark (wasm) renderFast",
+          "hz": 320905.96,
+          "rme": 1.03,
+          "samples": 320906
         },
         {
           "name": "@amigo-labs/commonmark (napi) renderBytesFast",
-          "hz": 392470.75,
-          "rme": 0.11,
-          "samples": 196236
+          "hz": 543855.47,
+          "rme": 0.25,
+          "samples": 543856
         },
         {
           "name": "marked",
-          "hz": 44180.61,
-          "rme": 1.14,
-          "samples": 22091
+          "hz": 63825.35,
+          "rme": 0.73,
+          "samples": 63826
         },
         {
           "name": "markdown-it",
-          "hz": 59083.55,
-          "rme": 0.55,
-          "samples": 29542
+          "hz": 61502.56,
+          "rme": 0.74,
+          "samples": 61504
         }
       ]
     },
@@ -59,33 +77,45 @@
       "entries": [
         {
           "name": "@amigo-labs/commonmark (napi) render",
-          "hz": 30194.91,
-          "rme": 0.62,
-          "samples": 15098
+          "hz": 37221.86,
+          "rme": 0.35,
+          "samples": 37222
+        },
+        {
+          "name": "@amigo-labs/commonmark (wasm) render",
+          "hz": 24302.86,
+          "rme": 0.34,
+          "samples": 24303
         },
         {
           "name": "@amigo-labs/commonmark (napi) renderBytes",
-          "hz": 32205.06,
-          "rme": 0.23,
-          "samples": 16103
+          "hz": 37654.91,
+          "rme": 0.32,
+          "samples": 37655
         },
         {
           "name": "@amigo-labs/commonmark (napi) render (fast opts)",
-          "hz": 38775.25,
-          "rme": 0.26,
-          "samples": 19388
+          "hz": 51625.19,
+          "rme": 0.37,
+          "samples": 51626
+        },
+        {
+          "name": "@amigo-labs/commonmark (wasm) render (fast opts)",
+          "hz": 29357.74,
+          "rme": 0.34,
+          "samples": 29358
         },
         {
           "name": "marked",
-          "hz": 3499.77,
-          "rme": 0.56,
-          "samples": 1750
+          "hz": 5138.69,
+          "rme": 0.79,
+          "samples": 5139
         },
         {
           "name": "markdown-it",
-          "hz": 5158.68,
-          "rme": 1.78,
-          "samples": 2580
+          "hz": 5255.61,
+          "rme": 1.04,
+          "samples": 5256
         }
       ]
     },
@@ -95,33 +125,45 @@
       "entries": [
         {
           "name": "@amigo-labs/commonmark (napi) render",
-          "hz": 376.01,
-          "rme": 0.21,
-          "samples": 189
+          "hz": 788.96,
+          "rme": 0.56,
+          "samples": 789
+        },
+        {
+          "name": "@amigo-labs/commonmark (wasm) render",
+          "hz": 585.5,
+          "rme": 0.62,
+          "samples": 586
         },
         {
           "name": "@amigo-labs/commonmark (napi) renderBytes",
-          "hz": 749.78,
-          "rme": 2.74,
-          "samples": 375
+          "hz": 780.61,
+          "rme": 0.77,
+          "samples": 781
         },
         {
           "name": "@amigo-labs/commonmark (napi) render (fast opts)",
-          "hz": 845.58,
-          "rme": 2.98,
-          "samples": 423
+          "hz": 1141.82,
+          "rme": 0.51,
+          "samples": 1142
+        },
+        {
+          "name": "@amigo-labs/commonmark (wasm) render (fast opts)",
+          "hz": 701,
+          "rme": 0.52,
+          "samples": 701
         },
         {
           "name": "marked",
-          "hz": 78.4818,
-          "rme": 3.66,
-          "samples": 40
+          "hz": 92.17,
+          "rme": 1.63,
+          "samples": 93
         },
         {
           "name": "markdown-it",
-          "hz": 133.98,
-          "rme": 4.99,
-          "samples": 67
+          "hz": 89.97,
+          "rme": 4.04,
+          "samples": 90
         }
       ]
     },
@@ -131,27 +173,33 @@
       "entries": [
         {
           "name": "@amigo-labs/commonmark (napi) renderMany (parallel)",
-          "hz": 124.88,
-          "rme": 0.43,
-          "samples": 63
+          "hz": 209.65,
+          "rme": 1.44,
+          "samples": 210
+        },
+        {
+          "name": "@amigo-labs/commonmark (wasm) renderMany (parallel)",
+          "hz": 46.08,
+          "rme": 0.8,
+          "samples": 64
         },
         {
           "name": "@amigo-labs/commonmark (napi) per-call loop",
-          "hz": 60.8251,
-          "rme": 0.25,
-          "samples": 31
+          "hz": 75.83,
+          "rme": 0.34,
+          "samples": 76
         },
         {
           "name": "marked per-call loop",
-          "hz": 6.6021,
-          "rme": 1.96,
-          "samples": 10
+          "hz": 9.02,
+          "rme": 1.13,
+          "samples": 64
         },
         {
           "name": "markdown-it per-call loop",
-          "hz": 9.2797,
-          "rme": 2.86,
-          "samples": 10
+          "hz": 8.32,
+          "rme": 1.37,
+          "samples": 64
         }
       ]
     }

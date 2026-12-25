@@ -1,139 +1,37 @@
 {
   "crate": "sanitize-html",
-  "generatedAt": "2026-08-18T14:55:52.450Z",
-  "commit": "16060b2",
+  "generatedAt": "2026-12-25T22:58:07.204Z",
+  "commit": "9495462",
   "runner": "linux-x64",
-  "nodeVersion": "v24.19.0",
+  "nodeVersion": "v26.15.1",
   "suites": [
-    {
-      "file": "crates/sanitize-html/__bench__/transforms.bench.ts",
-      "name": "transform ol→ul (simple rename) - small (~80B)",
-      "entries": [
-        {
-          "name": "sanitize-html (npm)",
-          "hz": 48921.91,
-          "rme": 7.05,
-          "samples": 24461
-        },
-        {
-          "name": "regex-wrapper + amigo",
-          "hz": 30758.35,
-          "rme": 0.12,
-          "samples": 15380
-        },
-        {
-          "name": "tokenizer-wrapper + amigo",
-          "hz": 29997.37,
-          "rme": 0.13,
-          "samples": 14999
-        },
-        {
-          "name": "amigo (baseline, no transform)",
-          "hz": 32626.53,
-          "rme": 0.09,
-          "samples": 16314
-        }
-      ]
-    },
-    {
-      "file": "crates/sanitize-html/__bench__/transforms.bench.ts",
-      "name": "transform ol→ul - medium (~6KB, 100 lists)",
-      "entries": [
-        {
-          "name": "sanitize-html (npm)",
-          "hz": 2309.65,
-          "rme": 7.03,
-          "samples": 1155
-        },
-        {
-          "name": "regex-wrapper + amigo",
-          "hz": 5808.26,
-          "rme": 0.7,
-          "samples": 2905
-        },
-        {
-          "name": "tokenizer-wrapper + amigo",
-          "hz": 3663.3,
-          "rme": 0.27,
-          "samples": 1832
-        },
-        {
-          "name": "amigo (baseline, no transform)",
-          "hz": 7366.92,
-          "rme": 0.09,
-          "samples": 3684
-        }
-      ]
-    },
-    {
-      "file": "crates/sanitize-html/__bench__/transforms.bench.ts",
-      "name": "transform ol→ul - heavy (~40KB, 1000 transforms)",
-      "entries": [
-        {
-          "name": "sanitize-html (npm)",
-          "hz": 355.11,
-          "rme": 6.76,
-          "samples": 178
-        },
-        {
-          "name": "regex-wrapper + amigo",
-          "hz": 749.95,
-          "rme": 1.03,
-          "samples": 375
-        },
-        {
-          "name": "tokenizer-wrapper + amigo",
-          "hz": 269.41,
-          "rme": 0.38,
-          "samples": 135
-        },
-        {
-          "name": "amigo (baseline, no transform)",
-          "hz": 988.8,
-          "rme": 0.09,
-          "samples": 495
-        }
-      ]
-    },
-    {
-      "file": "crates/sanitize-html/__bench__/transforms.bench.ts",
-      "name": "transform rewrite ol→ul + add class (attribute mutation) - 1000 tags",
-      "entries": [
-        {
-          "name": "sanitize-html (npm)",
-          "hz": 257.59,
-          "rme": 7.43,
-          "samples": 129
-        },
-        {
-          "name": "tokenizer-wrapper + amigo",
-          "hz": 260.47,
-          "rme": 1.99,
-          "samples": 131
-        }
-      ]
-    },
     {
       "file": "crates/sanitize-html/__bench__/index.bench.ts",
       "name": "sanitize - small safe HTML (~200 chars)",
       "entries": [
         {
           "name": "@amigo-labs/sanitize-html (napi)",
-          "hz": 54582.42,
-          "rme": 0.16,
-          "samples": 27292
+          "hz": 50830.18,
+          "rme": 0.45,
+          "samples": 50831
+        },
+        {
+          "name": "@amigo-labs/sanitize-html (wasm)",
+          "hz": 49752.95,
+          "rme": 0.23,
+          "samples": 49753
         },
         {
           "name": "sanitize-html (npm)",
-          "hz": 40290.92,
-          "rme": 8.82,
-          "samples": 20146
+          "hz": 29952.91,
+          "rme": 6.63,
+          "samples": 29953
         },
         {
           "name": "isomorphic-dompurify",
-          "hz": 4356.57,
-          "rme": 7.36,
-          "samples": 2179
+          "hz": 5315.88,
+          "rme": 5.98,
+          "samples": 5316
         }
       ]
     },
@@ -143,21 +41,27 @@
       "entries": [
         {
           "name": "@amigo-labs/sanitize-html (napi)",
-          "hz": 12405.24,
-          "rme": 0.11,
-          "samples": 6203
+          "hz": 12032.69,
+          "rme": 0.54,
+          "samples": 12033
+        },
+        {
+          "name": "@amigo-labs/sanitize-html (wasm)",
+          "hz": 8484.26,
+          "rme": 0.2,
+          "samples": 8485
         },
         {
           "name": "sanitize-html (npm)",
-          "hz": 4805.14,
-          "rme": 6.17,
-          "samples": 2403
+          "hz": 4014.89,
+          "rme": 4.51,
+          "samples": 4015
         },
         {
           "name": "isomorphic-dompurify",
-          "hz": 363.92,
-          "rme": 7.07,
-          "samples": 182
+          "hz": 461.73,
+          "rme": 4.2,
+          "samples": 462
         }
       ]
     },
@@ -167,21 +71,135 @@
       "entries": [
         {
           "name": "@amigo-labs/sanitize-html (napi)",
-          "hz": 460.76,
-          "rme": 0.49,
-          "samples": 231
+          "hz": 446.29,
+          "rme": 2.56,
+          "samples": 447
+        },
+        {
+          "name": "@amigo-labs/sanitize-html (wasm)",
+          "hz": 328.95,
+          "rme": 1.58,
+          "samples": 329
         },
         {
           "name": "sanitize-html (npm)",
-          "hz": 127.44,
-          "rme": 11.66,
-          "samples": 65
+          "hz": 93.97,
+          "rme": 9.33,
+          "samples": 95
         },
         {
           "name": "isomorphic-dompurify",
-          "hz": 15.0585,
-          "rme": 3.44,
-          "samples": 10
+          "hz": 13.09,
+          "rme": 2.82,
+          "samples": 64
+        }
+      ]
+    },
+    {
+      "file": "crates/sanitize-html/__bench__/transforms.bench.ts",
+      "name": "transform ol→ul (simple rename) - small (~80B)",
+      "entries": [
+        {
+          "name": "sanitize-html (npm)",
+          "hz": 37584.18,
+          "rme": 7.75,
+          "samples": 37731
+        },
+        {
+          "name": "regex-wrapper + amigo",
+          "hz": 29495.25,
+          "rme": 0.23,
+          "samples": 29496
+        },
+        {
+          "name": "tokenizer-wrapper + amigo",
+          "hz": 27505.34,
+          "rme": 0.32,
+          "samples": 27506
+        },
+        {
+          "name": "amigo (baseline, no transform)",
+          "hz": 30633.14,
+          "rme": 0.52,
+          "samples": 30634
+        }
+      ]
+    },
+    {
+      "file": "crates/sanitize-html/__bench__/transforms.bench.ts",
+      "name": "transform ol→ul - medium (~6KB, 100 lists)",
+      "entries": [
+        {
+          "name": "sanitize-html (npm)",
+          "hz": 1863.22,
+          "rme": 5.14,
+          "samples": 1864
+        },
+        {
+          "name": "regex-wrapper + amigo",
+          "hz": 5151.42,
+          "rme": 0.53,
+          "samples": 5152
+        },
+        {
+          "name": "tokenizer-wrapper + amigo",
+          "hz": 3418.66,
+          "rme": 0.65,
+          "samples": 3419
+        },
+        {
+          "name": "amigo (baseline, no transform)",
+          "hz": 7073.25,
+          "rme": 0.22,
+          "samples": 7074
+        }
+      ]
+    },
+    {
+      "file": "crates/sanitize-html/__bench__/transforms.bench.ts",
+      "name": "transform ol→ul - heavy (~40KB, 1000 transforms)",
+      "entries": [
+        {
+          "name": "sanitize-html (npm)",
+          "hz": 285.19,
+          "rme": 5.8,
+          "samples": 286
+        },
+        {
+          "name": "regex-wrapper + amigo",
+          "hz": 678.8,
+          "rme": 0.76,
+          "samples": 679
+        },
+        {
+          "name": "tokenizer-wrapper + amigo",
+          "hz": 246.53,
+          "rme": 0.76,
+          "samples": 247
+        },
+        {
+          "name": "amigo (baseline, no transform)",
+          "hz": 966.16,
+          "rme": 0.26,
+          "samples": 967
+        }
+      ]
+    },
+    {
+      "file": "crates/sanitize-html/__bench__/transforms.bench.ts",
+      "name": "transform rewrite ol→ul + add class (attribute mutation) - 1000 tags",
+      "entries": [
+        {
+          "name": "sanitize-html (npm)",
+          "hz": 185.24,
+          "rme": 7.79,
+          "samples": 186
+        },
+        {
+          "name": "tokenizer-wrapper + amigo",
+          "hz": 244.35,
+          "rme": 0.95,
+          "samples": 245
         }
       ]
     }

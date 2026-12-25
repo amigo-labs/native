@@ -1,9 +1,9 @@
 {
   "crate": "pdf",
-  "generatedAt": "2026-06-10T15:20:03.705Z",
-  "commit": "8c743bf",
+  "generatedAt": "2026-12-25T22:58:07.204Z",
+  "commit": "9495462",
   "runner": "linux-x64",
-  "nodeVersion": "v24.16.0",
+  "nodeVersion": "v26.15.1",
   "suites": [
     {
       "file": "crates/pdf/__bench__/index.bench.ts",
@@ -11,9 +11,21 @@
       "entries": [
         {
           "name": "@amigo-labs/pdf (napi) generate",
-          "hz": 41241.1,
-          "rme": 0.32,
-          "samples": 20621
+          "hz": 37460.74,
+          "rme": 1.05,
+          "samples": 37462
+        },
+        {
+          "name": "@amigo-labs/pdf (wasm) generate",
+          "hz": 38927.53,
+          "rme": 0.47,
+          "samples": 38928
+        },
+        {
+          "name": "pdfkit",
+          "hz": 9059.04,
+          "rme": 5.06,
+          "samples": 9060
         }
       ]
     },
@@ -23,9 +35,21 @@
       "entries": [
         {
           "name": "@amigo-labs/pdf (napi) generate",
-          "hz": 2026.83,
-          "rme": 0.38,
-          "samples": 1014
+          "hz": 2940.44,
+          "rme": 0.5,
+          "samples": 2941
+        },
+        {
+          "name": "@amigo-labs/pdf (wasm) generate",
+          "hz": 2520.95,
+          "rme": 0.89,
+          "samples": 2521
+        },
+        {
+          "name": "pdfkit",
+          "hz": 285.75,
+          "rme": 2.89,
+          "samples": 286
         }
       ]
     },
@@ -35,9 +59,21 @@
       "entries": [
         {
           "name": "@amigo-labs/pdf (napi) generateMany",
-          "hz": 457.47,
-          "rme": 0.7,
-          "samples": 229
+          "hz": 493.88,
+          "rme": 2.94,
+          "samples": 495
+        },
+        {
+          "name": "@amigo-labs/pdf (wasm) generateMany",
+          "hz": 163.75,
+          "rme": 1.43,
+          "samples": 164
+        },
+        {
+          "name": "pdfkit (loop)",
+          "hz": 90.79,
+          "rme": 10.31,
+          "samples": 91
         }
       ]
     }

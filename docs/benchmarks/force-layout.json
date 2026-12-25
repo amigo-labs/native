@@ -1,9 +1,9 @@
 {
   "crate": "force-layout",
-  "generatedAt": "2026-06-10T15:20:03.705Z",
-  "commit": "8c743bf",
+  "generatedAt": "2026-12-25T22:58:07.204Z",
+  "commit": "9495462",
   "runner": "linux-x64",
-  "nodeVersion": "v24.16.0",
+  "nodeVersion": "v26.15.1",
   "suites": [
     {
       "file": "crates/force-layout/__bench__/index.bench.ts",
@@ -11,15 +11,21 @@
       "entries": [
         {
           "name": "@amigo-labs/force-layout (napi)",
-          "hz": 1221.01,
-          "rme": 0.37,
-          "samples": 611
+          "hz": 1497.93,
+          "rme": 0.46,
+          "samples": 1498
+        },
+        {
+          "name": "@amigo-labs/force-layout (wasm)",
+          "hz": 1198.95,
+          "rme": 0.28,
+          "samples": 1199
         },
         {
           "name": "d3-force",
-          "hz": 170.16,
-          "rme": 2.54,
-          "samples": 86
+          "hz": 126.85,
+          "rme": 2.87,
+          "samples": 127
         }
       ]
     },
@@ -29,15 +35,21 @@
       "entries": [
         {
           "name": "@amigo-labs/force-layout (napi)",
-          "hz": 56.6139,
-          "rme": 0.74,
-          "samples": 29
+          "hz": 69.62,
+          "rme": 0.71,
+          "samples": 70
+        },
+        {
+          "name": "@amigo-labs/force-layout (wasm)",
+          "hz": 54.21,
+          "rme": 0.8,
+          "samples": 64
         },
         {
           "name": "d3-force",
-          "hz": 15.8253,
-          "rme": 0.75,
-          "samples": 10
+          "hz": 13.98,
+          "rme": 0.76,
+          "samples": 64
         }
       ]
     }

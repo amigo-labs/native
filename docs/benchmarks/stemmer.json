@@ -1,9 +1,9 @@
 {
   "crate": "stemmer",
-  "generatedAt": "2026-05-28T21:42:41.414Z",
-  "commit": "45d29b4",
+  "generatedAt": "2026-12-25T22:58:07.204Z",
+  "commit": "9495462",
   "runner": "linux-x64",
-  "nodeVersion": "v24.16.0",
+  "nodeVersion": "v26.15.1",
   "suites": [
     {
       "file": "crates/stemmer/__bench__/index.bench.ts",
@@ -11,15 +11,21 @@
       "entries": [
         {
           "name": "@amigo-labs/stemmer (napi)",
-          "hz": 1832.05,
-          "rme": 3.97,
-          "samples": 917
+          "hz": 2321.95,
+          "rme": 0.4,
+          "samples": 2322
+        },
+        {
+          "name": "@amigo-labs/stemmer (wasm)",
+          "hz": 1628.39,
+          "rme": 0.3,
+          "samples": 1629
         },
         {
           "name": "natural.PorterStemmer (loop)",
-          "hz": 260.73,
-          "rme": 1.86,
-          "samples": 131
+          "hz": 389.59,
+          "rme": 0.69,
+          "samples": 390
         }
       ]
     },
@@ -29,15 +35,21 @@
       "entries": [
         {
           "name": "@amigo-labs/stemmer (napi)",
-          "hz": 190.15,
-          "rme": 0.16,
-          "samples": 96
+          "hz": 240.28,
+          "rme": 0.3,
+          "samples": 241
+        },
+        {
+          "name": "@amigo-labs/stemmer (wasm)",
+          "hz": 165.64,
+          "rme": 0.43,
+          "samples": 166
         },
         {
           "name": "natural.PorterStemmer (loop)",
-          "hz": 26.669,
-          "rme": 0.28,
-          "samples": 14
+          "hz": 38.38,
+          "rme": 1.24,
+          "samples": 64
         }
       ]
     },
@@ -47,15 +59,21 @@
       "entries": [
         {
           "name": "@amigo-labs/stemmer (napi)",
-          "hz": 1312.69,
-          "rme": 0.18,
-          "samples": 657
+          "hz": 1643.44,
+          "rme": 0.24,
+          "samples": 1644
+        },
+        {
+          "name": "@amigo-labs/stemmer (wasm)",
+          "hz": 1330.39,
+          "rme": 0.38,
+          "samples": 1331
         },
         {
           "name": "natural.PorterStemmer.tokenizeAndStem",
-          "hz": 172.22,
-          "rme": 0.4,
-          "samples": 87
+          "hz": 246.31,
+          "rme": 0.77,
+          "samples": 247
         }
       ]
     },
@@ -65,15 +83,21 @@
       "entries": [
         {
           "name": "@amigo-labs/stemmer (napi)",
-          "hz": 133.1,
-          "rme": 0.21,
-          "samples": 67
+          "hz": 174.26,
+          "rme": 0.44,
+          "samples": 175
+        },
+        {
+          "name": "@amigo-labs/stemmer (wasm)",
+          "hz": 135.05,
+          "rme": 0.45,
+          "samples": 136
         },
         {
           "name": "natural.PorterStemmer.tokenizeAndStem",
-          "hz": 16.945,
-          "rme": 0.22,
-          "samples": 10
+          "hz": 23.22,
+          "rme": 0.85,
+          "samples": 64
         }
       ]
     }

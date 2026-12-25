@@ -1,0 +1,81 @@
+{
+  "crate": "jimp",
+  "generatedAt": "2026-12-25T22:58:07.204Z",
+  "commit": "9495462",
+  "runner": "linux-x64",
+  "nodeVersion": "v26.15.1",
+  "suites": [
+    {
+      "file": "crates/jimp/__bench__/index.bench.ts",
+      "name": "JPEG thumbnail (1024×768 → 256×192, PNG out)",
+      "entries": [
+        {
+          "name": "@amigo-labs/jimp (napi)",
+          "hz": 57.52,
+          "rme": 1.13,
+          "samples": 64
+        },
+        {
+          "name": "@amigo-labs/jimp (wasm)",
+          "hz": 33.09,
+          "rme": 0.52,
+          "samples": 64
+        },
+        {
+          "name": "jimp",
+          "hz": 6.25,
+          "rme": 6.17,
+          "samples": 64
+        }
+      ]
+    },
+    {
+      "file": "crates/jimp/__bench__/index.bench.ts",
+      "name": "PNG thumbnail (1024×768 → 256×192, PNG out)",
+      "entries": [
+        {
+          "name": "@amigo-labs/jimp (napi)",
+          "hz": 68.33,
+          "rme": 0.68,
+          "samples": 69
+        },
+        {
+          "name": "@amigo-labs/jimp (wasm)",
+          "hz": 48.2,
+          "rme": 0.54,
+          "samples": 64
+        },
+        {
+          "name": "jimp",
+          "hz": 12.61,
+          "rme": 3.2,
+          "samples": 64
+        }
+      ]
+    },
+    {
+      "file": "crates/jimp/__bench__/index.bench.ts",
+      "name": "filters on a decoded 1024×768 image (greyscale + invert)",
+      "entries": [
+        {
+          "name": "@amigo-labs/jimp (napi)",
+          "hz": 425.08,
+          "rme": 0.69,
+          "samples": 426
+        },
+        {
+          "name": "@amigo-labs/jimp (wasm)",
+          "hz": 252.42,
+          "rme": 1.22,
+          "samples": 253
+        },
+        {
+          "name": "jimp",
+          "hz": 14.88,
+          "rme": 0.72,
+          "samples": 64
+        }
+      ]
+    }
+  ]
+}

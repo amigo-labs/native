@@ -1,9 +1,9 @@
 {
   "crate": "diff",
-  "generatedAt": "2026-06-10T15:20:03.705Z",
-  "commit": "8c743bf",
+  "generatedAt": "2026-12-25T22:58:07.204Z",
+  "commit": "9495462",
   "runner": "linux-x64",
-  "nodeVersion": "v24.16.0",
+  "nodeVersion": "v26.15.1",
   "suites": [
     {
       "file": "crates/diff/__bench__/index.bench.ts",
@@ -11,15 +11,21 @@
       "entries": [
         {
           "name": "@amigo-labs/diff (napi)",
-          "hz": 21001.61,
-          "rme": 0.4,
-          "samples": 10501
+          "hz": 30713.87,
+          "rme": 0.35,
+          "samples": 30714
+        },
+        {
+          "name": "@amigo-labs/diff (wasm)",
+          "hz": 21708.41,
+          "rme": 1.39,
+          "samples": 21709
         },
         {
           "name": "diff",
-          "hz": 2240.97,
-          "rme": 0.99,
-          "samples": 1121
+          "hz": 2595.62,
+          "rme": 1.05,
+          "samples": 2596
         }
       ]
     },
@@ -29,22 +35,47 @@
       "entries": [
         {
           "name": "@amigo-labs/diff (napi)",
-          "hz": 159.9,
-          "rme": 0.12,
-          "samples": 80
+          "hz": 193.29,
+          "rme": 0.23,
+          "samples": 194
+        },
+        {
+          "name": "@amigo-labs/diff (wasm)",
+          "hz": 121.55,
+          "rme": 0.34,
+          "samples": 122
         },
         {
           "name": "diff",
-          "hz": 6.2151,
-          "rme": 2.29,
-          "samples": 10
+          "hz": 7.41,
+          "rme": 2.03,
+          "samples": 64
         }
       ]
     },
     {
       "file": "crates/diff/__bench__/index.bench.ts",
       "name": "diff — diffLines 200 KB",
-      "entries": []
+      "entries": [
+        {
+          "name": "@amigo-labs/diff (napi)",
+          "hz": 2.05,
+          "rme": 8.73,
+          "samples": 2
+        },
+        {
+          "name": "@amigo-labs/diff (wasm)",
+          "hz": 1.28,
+          "rme": 5.36,
+          "samples": 2
+        },
+        {
+          "name": "diff",
+          "hz": 0.04,
+          "rme": 11.13,
+          "samples": 2
+        }
+      ]
     },
     {
       "file": "crates/diff/__bench__/index.bench.ts",
@@ -52,15 +83,27 @@
       "entries": [
         {
           "name": "@amigo-labs/diff (napi) (offsets)",
-          "hz": 162.03,
-          "rme": 0.29,
-          "samples": 82
+          "hz": 176.26,
+          "rme": 3.1,
+          "samples": 177
+        },
+        {
+          "name": "@amigo-labs/diff (wasm) (offsets)",
+          "hz": 122.28,
+          "rme": 0.87,
+          "samples": 123
         },
         {
           "name": "@amigo-labs/diff (napi) (hunks)",
-          "hz": 158.88,
-          "rme": 0.23,
-          "samples": 80
+          "hz": 192.06,
+          "rme": 0.25,
+          "samples": 193
+        },
+        {
+          "name": "@amigo-labs/diff (wasm) (hunks)",
+          "hz": 122.49,
+          "rme": 0.52,
+          "samples": 123
         }
       ]
     },
@@ -70,15 +113,21 @@
       "entries": [
         {
           "name": "@amigo-labs/diff (napi)",
-          "hz": 160.89,
-          "rme": 0.2,
-          "samples": 81
+          "hz": 194.23,
+          "rme": 0.56,
+          "samples": 195
+        },
+        {
+          "name": "@amigo-labs/diff (wasm)",
+          "hz": 121.61,
+          "rme": 0.24,
+          "samples": 122
         },
         {
           "name": "diff.createPatch",
-          "hz": 6.205,
-          "rme": 0.64,
-          "samples": 10
+          "hz": 7.27,
+          "rme": 1.72,
+          "samples": 64
         }
       ]
     },
@@ -88,15 +137,21 @@
       "entries": [
         {
           "name": "@amigo-labs/diff (napi)",
-          "hz": 1894.12,
-          "rme": 0.41,
-          "samples": 948
+          "hz": 2283.34,
+          "rme": 0.42,
+          "samples": 2284
+        },
+        {
+          "name": "@amigo-labs/diff (wasm)",
+          "hz": 2267.37,
+          "rme": 0.57,
+          "samples": 2268
         },
         {
           "name": "diff",
-          "hz": 5729.2,
-          "rme": 0.39,
-          "samples": 2865
+          "hz": 4392.36,
+          "rme": 0.87,
+          "samples": 4393
         }
       ]
     }

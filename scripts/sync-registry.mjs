@@ -92,10 +92,10 @@ function buildPackagesJson(crates, existing) {
       readmeUrl: `https://github.com/amigo-labs/native/blob/main/crates/${dir}/README.md`,
     }
     if (reviewSet.has(dir)) {
-      entry.perfReviewUrl = `/perf-review/${dir}.md`
+      entry.perfReviewUrl = `https://github.com/amigo-labs/native/blob/main/docs/perf-review/${dir}.md`
     }
     if (postMortemSet.has(dir)) {
-      entry.postMortemUrl = `/post-mortems/${dir}.md`
+      entry.postMortemUrl = `https://github.com/amigo-labs/native/blob/main/docs/post-mortems/${dir}.md`
     }
     // Per-target benchmark detail (label / hz / vsJs) is produced by the
     // benchmark report pipeline (generate-report.mjs) and is not derivable

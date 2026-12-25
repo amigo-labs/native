@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-10-07",
-  "nodeVersion": "v24.21.0",
+  "generatedAt": "2026-12-25",
+  "nodeVersion": "v26.15.1",
   "platform": "linux x64",
   "benchmarks": {
     "suites": [
@@ -124,9 +124,21 @@
         "entries": [
           {
             "name": "@amigo-labs/bm25 (napi) addAll",
-            "hz": 287.54,
-            "rme": 0.58,
-            "samples": 144
+            "hz": 320.36,
+            "rme": 0.71,
+            "samples": 321
+          },
+          {
+            "name": "@amigo-labs/bm25 (wasm) addAll",
+            "hz": 255.6,
+            "rme": 0.97,
+            "samples": 256
+          },
+          {
+            "name": "wink-bm25-text-search",
+            "hz": 97.11,
+            "rme": 5.34,
+            "samples": 98
           }
         ]
       },
@@ -136,15 +148,27 @@
         "entries": [
           {
             "name": "@amigo-labs/bm25 (napi) search",
-            "hz": 18012.67,
-            "rme": 0.54,
-            "samples": 9007
+            "hz": 21265.82,
+            "rme": 0.41,
+            "samples": 21266
+          },
+          {
+            "name": "@amigo-labs/bm25 (wasm) search",
+            "hz": 18291.55,
+            "rme": 0.4,
+            "samples": 18292
+          },
+          {
+            "name": "wink-bm25-text-search",
+            "hz": 13206.71,
+            "rme": 0.83,
+            "samples": 13213
           },
           {
             "name": "okapibm25 (rebuild every query)",
-            "hz": 1370.76,
-            "rme": 0.4,
-            "samples": 686
+            "hz": 1627.27,
+            "rme": 0.73,
+            "samples": 1628
           }
         ]
       },
@@ -154,45 +178,63 @@
         "entries": [
           {
             "name": "@amigo-labs/commonmark (napi) render",
-            "hz": 303337.89,
-            "rme": 0.22,
-            "samples": 151669
+            "hz": 404173.58,
+            "rme": 0.97,
+            "samples": 404174
+          },
+          {
+            "name": "@amigo-labs/commonmark (wasm) render",
+            "hz": 249068.23,
+            "rme": 0.55,
+            "samples": 249069
           },
           {
             "name": "@amigo-labs/commonmark (napi) renderBytes",
-            "hz": 317057.94,
-            "rme": 0.18,
-            "samples": 158529
+            "hz": 421340.29,
+            "rme": 0.3,
+            "samples": 421341
           },
           {
             "name": "@amigo-labs/commonmark (napi) render (fast opts)",
-            "hz": 264256.59,
-            "rme": 0.78,
-            "samples": 132129
+            "hz": 413249.67,
+            "rme": 0.64,
+            "samples": 413250
+          },
+          {
+            "name": "@amigo-labs/commonmark (wasm) render (fast opts)",
+            "hz": 260244.43,
+            "rme": 0.82,
+            "samples": 260245
           },
           {
             "name": "@amigo-labs/commonmark (napi) renderFast",
-            "hz": 390182.16,
-            "rme": 0.22,
-            "samples": 195092
+            "hz": 539599.16,
+            "rme": 0.39,
+            "samples": 539600
+          },
+          {
+            "name": "@amigo-labs/commonmark (wasm) renderFast",
+            "hz": 320905.96,
+            "rme": 1.03,
+            "samples": 320906
           },
           {
             "name": "@amigo-labs/commonmark (napi) renderBytesFast",
-            "hz": 392470.75,
-            "rme": 0.11,
-            "samples": 196236
+            "hz": 543855.47,
+            "rme": 0.25,
+            "samples": 543856
           },
           {
             "name": "marked",
-            "hz": 44180.61,
-            "rme": 1.14,
-            "samples": 22091
+            "hz": 63825.35,
+            "rme": 0.73,
+            "samples": 63826
           },
           {
             "name": "markdown-it",
-            "hz": 59083.55,
-            "rme": 0.55,
-            "samples": 29542
+            "hz": 61502.56,
+            "rme": 0.74,
+            "samples": 61504
           }
         ]
       },
@@ -202,33 +244,45 @@
         "entries": [
           {
             "name": "@amigo-labs/commonmark (napi) render",
-            "hz": 30194.91,
-            "rme": 0.62,
-            "samples": 15098
+            "hz": 37221.86,
+            "rme": 0.35,
+            "samples": 37222
+          },
+          {
+            "name": "@amigo-labs/commonmark (wasm) render",
+            "hz": 24302.86,
+            "rme": 0.34,
+            "samples": 24303
           },
           {
             "name": "@amigo-labs/commonmark (napi) renderBytes",
-            "hz": 32205.06,
-            "rme": 0.23,
-            "samples": 16103
+            "hz": 37654.91,
+            "rme": 0.32,
+            "samples": 37655
           },
           {
             "name": "@amigo-labs/commonmark (napi) render (fast opts)",
-            "hz": 38775.25,
-            "rme": 0.26,
-            "samples": 19388
+            "hz": 51625.19,
+            "rme": 0.37,
+            "samples": 51626
+          },
+          {
+            "name": "@amigo-labs/commonmark (wasm) render (fast opts)",
+            "hz": 29357.74,
+            "rme": 0.34,
+            "samples": 29358
           },
           {
             "name": "marked",
-            "hz": 3499.77,
-            "rme": 0.56,
-            "samples": 1750
+            "hz": 5138.69,
+            "rme": 0.79,
+            "samples": 5139
           },
           {
             "name": "markdown-it",
-            "hz": 5158.68,
-            "rme": 1.78,
-            "samples": 2580
+            "hz": 5255.61,
+            "rme": 1.04,
+            "samples": 5256
           }
         ]
       },
@@ -238,33 +292,45 @@
         "entries": [
           {
             "name": "@amigo-labs/commonmark (napi) render",
-            "hz": 376.01,
-            "rme": 0.21,
-            "samples": 189
+            "hz": 788.96,
+            "rme": 0.56,
+            "samples": 789
+          },
+          {
+            "name": "@amigo-labs/commonmark (wasm) render",
+            "hz": 585.5,
+            "rme": 0.62,
+            "samples": 586
           },
           {
             "name": "@amigo-labs/commonmark (napi) renderBytes",
-            "hz": 749.78,
-            "rme": 2.74,
-            "samples": 375
+            "hz": 780.61,
+            "rme": 0.77,
+            "samples": 781
           },
           {
             "name": "@amigo-labs/commonmark (napi) render (fast opts)",
-            "hz": 845.58,
-            "rme": 2.98,
-            "samples": 423
+            "hz": 1141.82,
+            "rme": 0.51,
+            "samples": 1142
+          },
+          {
+            "name": "@amigo-labs/commonmark (wasm) render (fast opts)",
+            "hz": 701,
+            "rme": 0.52,
+            "samples": 701
           },
           {
             "name": "marked",
-            "hz": 78.4818,
-            "rme": 3.66,
-            "samples": 40
+            "hz": 92.17,
+            "rme": 1.63,
+            "samples": 93
           },
           {
             "name": "markdown-it",
-            "hz": 133.98,
-            "rme": 4.99,
-            "samples": 67
+            "hz": 89.97,
+            "rme": 4.04,
+            "samples": 90
           }
         ]
       },
@@ -274,27 +340,33 @@
         "entries": [
           {
             "name": "@amigo-labs/commonmark (napi) renderMany (parallel)",
-            "hz": 124.88,
-            "rme": 0.43,
-            "samples": 63
+            "hz": 209.65,
+            "rme": 1.44,
+            "samples": 210
+          },
+          {
+            "name": "@amigo-labs/commonmark (wasm) renderMany (parallel)",
+            "hz": 46.08,
+            "rme": 0.8,
+            "samples": 64
           },
           {
             "name": "@amigo-labs/commonmark (napi) per-call loop",
-            "hz": 60.8251,
-            "rme": 0.25,
-            "samples": 31
+            "hz": 75.83,
+            "rme": 0.34,
+            "samples": 76
           },
           {
             "name": "marked per-call loop",
-            "hz": 6.6021,
-            "rme": 1.96,
-            "samples": 10
+            "hz": 9.02,
+            "rme": 1.13,
+            "samples": 64
           },
           {
             "name": "markdown-it per-call loop",
-            "hz": 9.2797,
-            "rme": 2.86,
-            "samples": 10
+            "hz": 8.32,
+            "rme": 1.37,
+            "samples": 64
           }
         ]
       },
@@ -304,27 +376,39 @@
         "entries": [
           {
             "name": "@amigo-labs/csv (napi)",
-            "hz": 11945.66,
-            "rme": 0.89,
-            "samples": 5973
+            "hz": 17039.98,
+            "rme": 0.66,
+            "samples": 17040
+          },
+          {
+            "name": "@amigo-labs/csv (wasm)",
+            "hz": 11885.32,
+            "rme": 0.63,
+            "samples": 11886
           },
           {
             "name": "@amigo-labs/csv (napi) (parseToJson)",
-            "hz": 12162.43,
-            "rme": 0.28,
-            "samples": 6082
+            "hz": 17528.5,
+            "rme": 0.39,
+            "samples": 17529
+          },
+          {
+            "name": "@amigo-labs/csv (wasm) (parseToJson)",
+            "hz": 12528.06,
+            "rme": 0.46,
+            "samples": 12529
           },
           {
             "name": "csv-parse (sync)",
-            "hz": 4660.83,
-            "rme": 0.52,
-            "samples": 2331
+            "hz": 4336.44,
+            "rme": 0.55,
+            "samples": 4337
           },
           {
             "name": "papaparse",
-            "hz": 8036.57,
-            "rme": 11.04,
-            "samples": 4019
+            "hz": 9518.82,
+            "rme": 8.82,
+            "samples": 9519
           }
         ]
       },
@@ -334,27 +418,39 @@
         "entries": [
           {
             "name": "@amigo-labs/csv (napi)",
-            "hz": 180.04,
-            "rme": 1.63,
-            "samples": 91
+            "hz": 263.19,
+            "rme": 1.28,
+            "samples": 264
+          },
+          {
+            "name": "@amigo-labs/csv (wasm)",
+            "hz": 132.97,
+            "rme": 1.73,
+            "samples": 134
           },
           {
             "name": "@amigo-labs/csv (napi) (parseToJson)",
-            "hz": 178.83,
-            "rme": 1.74,
-            "samples": 90
+            "hz": 261.98,
+            "rme": 1.34,
+            "samples": 262
+          },
+          {
+            "name": "@amigo-labs/csv (wasm) (parseToJson)",
+            "hz": 188.65,
+            "rme": 1.21,
+            "samples": 189
           },
           {
             "name": "csv-parse (sync)",
-            "hz": 41.9527,
-            "rme": 0.73,
-            "samples": 21
+            "hz": 40.29,
+            "rme": 0.71,
+            "samples": 64
           },
           {
             "name": "papaparse",
-            "hz": 96.8855,
-            "rme": 12.96,
-            "samples": 49
+            "hz": 95.93,
+            "rme": 11.14,
+            "samples": 98
           }
         ]
       },
@@ -364,26 +460,26 @@
         "entries": [
           {
             "name": "@amigo-labs/csv (napi)",
-            "hz": 10.5286,
-            "rme": 1.61,
+            "hz": 10.54,
+            "rme": 2.76,
             "samples": 106
           },
           {
             "name": "@amigo-labs/csv (napi) (parseToJson)",
-            "hz": 10.5615,
-            "rme": 1.63,
-            "samples": 106
+            "hz": 10.47,
+            "rme": 2.84,
+            "samples": 105
           },
           {
             "name": "csv-parse (sync)",
-            "hz": 1.9307,
-            "rme": 0.76,
-            "samples": 20
+            "hz": 1.83,
+            "rme": 5.24,
+            "samples": 19
           },
           {
             "name": "papaparse",
-            "hz": 5.6035,
-            "rme": 0.98,
+            "hz": 5.68,
+            "rme": 2.33,
             "samples": 57
           }
         ]
@@ -393,16 +489,22 @@
         "name": "deepmerge — flat 4-key objects",
         "entries": [
           {
-            "name": "@amigo-labs/deepmerge",
-            "hz": 2945963.14,
-            "rme": 0.78,
-            "samples": 1472982
+            "name": "@amigo-labs/deepmerge (napi)",
+            "hz": 3994851.23,
+            "rme": 1.01,
+            "samples": 3994852
+          },
+          {
+            "name": "@amigo-labs/deepmerge (wasm)",
+            "hz": 267482.93,
+            "rme": 0.39,
+            "samples": 267483
           },
           {
             "name": "deepmerge",
-            "hz": 1007795.66,
-            "rme": 0.18,
-            "samples": 503898
+            "hz": 1332501.28,
+            "rme": 0.46,
+            "samples": 1332502
           }
         ]
       },
@@ -411,16 +513,22 @@
         "name": "deepmerge — deep (10 levels)",
         "entries": [
           {
-            "name": "@amigo-labs/deepmerge",
-            "hz": 224450.55,
-            "rme": 0.26,
-            "samples": 112226
+            "name": "@amigo-labs/deepmerge (napi)",
+            "hz": 228646.13,
+            "rme": 0.56,
+            "samples": 228647
+          },
+          {
+            "name": "@amigo-labs/deepmerge (wasm)",
+            "hz": 59665.82,
+            "rme": 1.01,
+            "samples": 59666
           },
           {
             "name": "deepmerge",
-            "hz": 35635.71,
-            "rme": 0.27,
-            "samples": 17818
+            "hz": 43278.88,
+            "rme": 0.71,
+            "samples": 43279
           }
         ]
       },
@@ -429,16 +537,22 @@
         "name": "deepmerge — 1000 items arrays",
         "entries": [
           {
-            "name": "@amigo-labs/deepmerge",
-            "hz": 3417.81,
-            "rme": 0.74,
-            "samples": 1709
+            "name": "@amigo-labs/deepmerge (napi)",
+            "hz": 3682.53,
+            "rme": 0.87,
+            "samples": 3683
+          },
+          {
+            "name": "@amigo-labs/deepmerge (wasm)",
+            "hz": 419.54,
+            "rme": 0.8,
+            "samples": 420
           },
           {
             "name": "deepmerge",
-            "hz": 673.04,
-            "rme": 0.33,
-            "samples": 337
+            "hz": 880.42,
+            "rme": 1.04,
+            "samples": 881
           }
         ]
       },
@@ -448,15 +562,21 @@
         "entries": [
           {
             "name": "@amigo-labs/diff (napi)",
-            "hz": 21001.61,
-            "rme": 0.4,
-            "samples": 10501
+            "hz": 30713.87,
+            "rme": 0.35,
+            "samples": 30714
+          },
+          {
+            "name": "@amigo-labs/diff (wasm)",
+            "hz": 21708.41,
+            "rme": 1.39,
+            "samples": 21709
           },
           {
             "name": "diff",
-            "hz": 2240.97,
-            "rme": 0.99,
-            "samples": 1121
+            "hz": 2595.62,
+            "rme": 1.05,
+            "samples": 2596
           }
         ]
       },
@@ -466,22 +586,47 @@
         "entries": [
           {
             "name": "@amigo-labs/diff (napi)",
-            "hz": 159.9,
-            "rme": 0.12,
-            "samples": 80
+            "hz": 193.29,
+            "rme": 0.23,
+            "samples": 194
+          },
+          {
+            "name": "@amigo-labs/diff (wasm)",
+            "hz": 121.55,
+            "rme": 0.34,
+            "samples": 122
           },
           {
             "name": "diff",
-            "hz": 6.2151,
-            "rme": 2.29,
-            "samples": 10
+            "hz": 7.41,
+            "rme": 2.03,
+            "samples": 64
           }
         ]
       },
       {
         "file": "crates/diff/__bench__/index.bench.ts",
         "name": "diff — diffLines 200 KB",
-        "entries": []
+        "entries": [
+          {
+            "name": "@amigo-labs/diff (napi)",
+            "hz": 2.05,
+            "rme": 8.73,
+            "samples": 2
+          },
+          {
+            "name": "@amigo-labs/diff (wasm)",
+            "hz": 1.28,
+            "rme": 5.36,
+            "samples": 2
+          },
+          {
+            "name": "diff",
+            "hz": 0.04,
+            "rme": 11.13,
+            "samples": 2
+          }
+        ]
       },
       {
         "file": "crates/diff/__bench__/index.bench.ts",
@@ -489,15 +634,27 @@
         "entries": [
           {
             "name": "@amigo-labs/diff (napi) (offsets)",
-            "hz": 162.03,
-            "rme": 0.29,
-            "samples": 82
+            "hz": 176.26,
+            "rme": 3.1,
+            "samples": 177
+          },
+          {
+            "name": "@amigo-labs/diff (wasm) (offsets)",
+            "hz": 122.28,
+            "rme": 0.87,
+            "samples": 123
           },
           {
             "name": "@amigo-labs/diff (napi) (hunks)",
-            "hz": 158.88,
-            "rme": 0.23,
-            "samples": 80
+            "hz": 192.06,
+            "rme": 0.25,
+            "samples": 193
+          },
+          {
+            "name": "@amigo-labs/diff (wasm) (hunks)",
+            "hz": 122.49,
+            "rme": 0.52,
+            "samples": 123
           }
         ]
       },
@@ -507,15 +664,21 @@
         "entries": [
           {
             "name": "@amigo-labs/diff (napi)",
-            "hz": 160.89,
-            "rme": 0.2,
-            "samples": 81
+            "hz": 194.23,
+            "rme": 0.56,
+            "samples": 195
+          },
+          {
+            "name": "@amigo-labs/diff (wasm)",
+            "hz": 121.61,
+            "rme": 0.24,
+            "samples": 122
           },
           {
             "name": "diff.createPatch",
-            "hz": 6.205,
-            "rme": 0.64,
-            "samples": 10
+            "hz": 7.27,
+            "rme": 1.72,
+            "samples": 64
           }
         ]
       },
@@ -525,15 +688,21 @@
         "entries": [
           {
             "name": "@amigo-labs/diff (napi)",
-            "hz": 1894.12,
-            "rme": 0.41,
-            "samples": 948
+            "hz": 2283.34,
+            "rme": 0.42,
+            "samples": 2284
+          },
+          {
+            "name": "@amigo-labs/diff (wasm)",
+            "hz": 2267.37,
+            "rme": 0.57,
+            "samples": 2268
           },
           {
             "name": "diff",
-            "hz": 5729.2,
-            "rme": 0.39,
-            "samples": 2865
+            "hz": 4392.36,
+            "rme": 0.87,
+            "samples": 4393
           }
         ]
       },
@@ -657,15 +826,21 @@
         "entries": [
           {
             "name": "@amigo-labs/file-type (napi) (sync)",
-            "hz": 1316065.61,
-            "rme": 0.2,
-            "samples": 658033
+            "hz": 1840929.1,
+            "rme": 1.14,
+            "samples": 1840930
+          },
+          {
+            "name": "@amigo-labs/file-type (wasm) (sync)",
+            "hz": 1455629.94,
+            "rme": 0.27,
+            "samples": 1455630
           },
           {
             "name": "file-type (upstream async)",
-            "hz": 57065.86,
-            "rme": 0.65,
-            "samples": 28533
+            "hz": 58362.55,
+            "rme": 1.04,
+            "samples": 58363
           }
         ]
       },
@@ -675,15 +850,21 @@
         "entries": [
           {
             "name": "@amigo-labs/file-type (napi) (sync)",
-            "hz": 1337039.15,
-            "rme": 0.17,
-            "samples": 668520
+            "hz": 1755906.98,
+            "rme": 0.2,
+            "samples": 1755907
+          },
+          {
+            "name": "@amigo-labs/file-type (wasm) (sync)",
+            "hz": 336974.75,
+            "rme": 0.29,
+            "samples": 336975
           },
           {
             "name": "file-type (upstream async)",
-            "hz": 62007.26,
-            "rme": 3.04,
-            "samples": 31004
+            "hz": 46038.14,
+            "rme": 3.9,
+            "samples": 46039
           }
         ]
       },
@@ -693,21 +874,27 @@
         "entries": [
           {
             "name": "@amigo-labs/file-type (napi) (sync)",
-            "hz": 1215771.46,
-            "rme": 0.15,
-            "samples": 607886
+            "hz": 1704928.79,
+            "rme": 0.19,
+            "samples": 1704929
+          },
+          {
+            "name": "@amigo-labs/file-type (wasm) (sync)",
+            "hz": 1190.78,
+            "rme": 0.29,
+            "samples": 1191
           },
           {
             "name": "@amigo-labs/file-type (napi) (async)",
-            "hz": 25217.52,
-            "rme": 0.21,
-            "samples": 12609
+            "hz": 29159.52,
+            "rme": 0.41,
+            "samples": 29160
           },
           {
             "name": "file-type (upstream async)",
-            "hz": 1031.44,
-            "rme": 5.5,
-            "samples": 517
+            "hz": 451.15,
+            "rme": 6.91,
+            "samples": 453
           }
         ]
       },
@@ -717,15 +904,21 @@
         "entries": [
           {
             "name": "@amigo-labs/force-layout (napi)",
-            "hz": 1221.01,
-            "rme": 0.37,
-            "samples": 611
+            "hz": 1497.93,
+            "rme": 0.46,
+            "samples": 1498
+          },
+          {
+            "name": "@amigo-labs/force-layout (wasm)",
+            "hz": 1198.95,
+            "rme": 0.28,
+            "samples": 1199
           },
           {
             "name": "d3-force",
-            "hz": 170.16,
-            "rme": 2.54,
-            "samples": 86
+            "hz": 126.85,
+            "rme": 2.87,
+            "samples": 127
           }
         ]
       },
@@ -735,15 +928,117 @@
         "entries": [
           {
             "name": "@amigo-labs/force-layout (napi)",
-            "hz": 56.6139,
-            "rme": 0.74,
-            "samples": 29
+            "hz": 69.62,
+            "rme": 0.71,
+            "samples": 70
+          },
+          {
+            "name": "@amigo-labs/force-layout (wasm)",
+            "hz": 54.21,
+            "rme": 0.8,
+            "samples": 64
           },
           {
             "name": "d3-force",
-            "hz": 15.8253,
-            "rme": 0.75,
-            "samples": 10
+            "hz": 13.98,
+            "rme": 0.76,
+            "samples": 64
+          }
+        ]
+      },
+      {
+        "file": "crates/fuse/__bench__/index.bench.ts",
+        "name": "index build (1000 docs)",
+        "entries": [
+          {
+            "name": "@amigo-labs/fuse (napi)",
+            "hz": 1073.55,
+            "rme": 0.95,
+            "samples": 1074
+          },
+          {
+            "name": "@amigo-labs/fuse (wasm)",
+            "hz": 848.08,
+            "rme": 0.7,
+            "samples": 849
+          },
+          {
+            "name": "fuse.js",
+            "hz": 2734.26,
+            "rme": 1.38,
+            "samples": 2735
+          }
+        ]
+      },
+      {
+        "file": "crates/fuse/__bench__/index.bench.ts",
+        "name": "query, 1000 docs — exact word",
+        "entries": [
+          {
+            "name": "@amigo-labs/fuse (napi)",
+            "hz": 2189.33,
+            "rme": 0.22,
+            "samples": 2190
+          },
+          {
+            "name": "@amigo-labs/fuse (wasm)",
+            "hz": 1257.06,
+            "rme": 0.28,
+            "samples": 1258
+          },
+          {
+            "name": "fuse.js",
+            "hz": 276.72,
+            "rme": 0.6,
+            "samples": 277
+          }
+        ]
+      },
+      {
+        "file": "crates/fuse/__bench__/index.bench.ts",
+        "name": "query, 1000 docs — typo",
+        "entries": [
+          {
+            "name": "@amigo-labs/fuse (napi)",
+            "hz": 2010.63,
+            "rme": 0.27,
+            "samples": 2011
+          },
+          {
+            "name": "@amigo-labs/fuse (wasm)",
+            "hz": 1166.74,
+            "rme": 0.86,
+            "samples": 1167
+          },
+          {
+            "name": "fuse.js",
+            "hz": 255.5,
+            "rme": 0.72,
+            "samples": 256
+          }
+        ]
+      },
+      {
+        "file": "crates/fuse/__bench__/index.bench.ts",
+        "name": "query, 1000 docs — two words",
+        "entries": [
+          {
+            "name": "@amigo-labs/fuse (napi)",
+            "hz": 830.44,
+            "rme": 0.54,
+            "samples": 831
+          },
+          {
+            "name": "@amigo-labs/fuse (wasm)",
+            "hz": 507.18,
+            "rme": 0.42,
+            "samples": 508
+          },
+          {
+            "name": "fuse.js",
+            "hz": 106.77,
+            "rme": 0.5,
+            "samples": 107
           }
         ]
       },
@@ -753,15 +1048,21 @@
         "entries": [
           {
             "name": "@amigo-labs/graph-layout (napi)",
-            "hz": 8936.36,
-            "rme": 1.41,
-            "samples": 4469
+            "hz": 12645.49,
+            "rme": 0.51,
+            "samples": 12646
+          },
+          {
+            "name": "@amigo-labs/graph-layout (wasm)",
+            "hz": 16752.65,
+            "rme": 0.59,
+            "samples": 16753
           },
           {
             "name": "@dagrejs/dagre",
-            "hz": 143.54,
-            "rme": 3.57,
-            "samples": 72
+            "hz": 239.22,
+            "rme": 1.65,
+            "samples": 240
           }
         ]
       },
@@ -771,15 +1072,21 @@
         "entries": [
           {
             "name": "@amigo-labs/graph-layout (napi)",
-            "hz": 1708.74,
-            "rme": 1.52,
-            "samples": 855
+            "hz": 2304.97,
+            "rme": 0.44,
+            "samples": 2305
+          },
+          {
+            "name": "@amigo-labs/graph-layout (wasm)",
+            "hz": 3295.95,
+            "rme": 0.53,
+            "samples": 3296
           },
           {
             "name": "@dagrejs/dagre",
-            "hz": 22.7935,
-            "rme": 3.3,
-            "samples": 12
+            "hz": 28.62,
+            "rme": 1.12,
+            "samples": 64
           }
         ]
       },
@@ -952,20 +1259,92 @@
         ]
       },
       {
+        "file": "crates/jimp/__bench__/index.bench.ts",
+        "name": "JPEG thumbnail (1024×768 → 256×192, PNG out)",
+        "entries": [
+          {
+            "name": "@amigo-labs/jimp (napi)",
+            "hz": 57.52,
+            "rme": 1.13,
+            "samples": 64
+          },
+          {
+            "name": "@amigo-labs/jimp (wasm)",
+            "hz": 33.09,
+            "rme": 0.52,
+            "samples": 64
+          },
+          {
+            "name": "jimp",
+            "hz": 6.25,
+            "rme": 6.17,
+            "samples": 64
+          }
+        ]
+      },
+      {
+        "file": "crates/jimp/__bench__/index.bench.ts",
+        "name": "PNG thumbnail (1024×768 → 256×192, PNG out)",
+        "entries": [
+          {
+            "name": "@amigo-labs/jimp (napi)",
+            "hz": 68.33,
+            "rme": 0.68,
+            "samples": 69
+          },
+          {
+            "name": "@amigo-labs/jimp (wasm)",
+            "hz": 48.2,
+            "rme": 0.54,
+            "samples": 64
+          },
+          {
+            "name": "jimp",
+            "hz": 12.61,
+            "rme": 3.2,
+            "samples": 64
+          }
+        ]
+      },
+      {
+        "file": "crates/jimp/__bench__/index.bench.ts",
+        "name": "filters on a decoded 1024×768 image (greyscale + invert)",
+        "entries": [
+          {
+            "name": "@amigo-labs/jimp (napi)",
+            "hz": 425.08,
+            "rme": 0.69,
+            "samples": 426
+          },
+          {
+            "name": "@amigo-labs/jimp (wasm)",
+            "hz": 252.42,
+            "rme": 1.22,
+            "samples": 253
+          },
+          {
+            "name": "jimp",
+            "hz": 14.88,
+            "rme": 0.72,
+            "samples": 64
+          }
+        ]
+      },
+      {
         "file": "crates/jose/__bench__/index.bench.ts",
         "name": "jwkThumbprint - Ed25519",
         "entries": [
           {
             "name": "@amigo-labs/jose",
-            "hz": 460479.12,
-            "rme": 0.16,
-            "samples": 1381438
+            "hz": 700130.43,
+            "rme": 0.27,
+            "samples": 2100392
           },
           {
             "name": "jose (panva, pure JS)",
-            "hz": 300211.51,
-            "rme": 5.11,
-            "samples": 900635
+            "hz": 300282.9,
+            "rme": 3.94,
+            "samples": 900849
           }
         ]
       },
@@ -975,15 +1354,15 @@
         "entries": [
           {
             "name": "@amigo-labs/jose",
-            "hz": 390356.18,
-            "rme": 0.28,
-            "samples": 1171069
+            "hz": 594980.41,
+            "rme": 0.16,
+            "samples": 1784942
           },
           {
             "name": "jose (panva, pure JS)",
-            "hz": 244145.19,
-            "rme": 4.35,
-            "samples": 732436
+            "hz": 196836.65,
+            "rme": 5.23,
+            "samples": 590518
           }
         ]
       },
@@ -993,15 +1372,111 @@
         "entries": [
           {
             "name": "@amigo-labs/jose",
-            "hz": 45382.02,
-            "rme": 0.05,
-            "samples": 136147
+            "hz": 56169.14,
+            "rme": 0.11,
+            "samples": 168508
           },
           {
             "name": "jose (panva, pure JS) — generateKeyPair Ed25519 + exportJWK",
-            "hz": 10752.32,
-            "rme": 0.81,
-            "samples": 32257
+            "hz": 10318.77,
+            "rme": 1.37,
+            "samples": 30957
+          }
+        ]
+      },
+      {
+        "file": "crates/jpeg-js/__bench__/index.bench.ts",
+        "name": "decode 128×128",
+        "entries": [
+          {
+            "name": "@amigo-labs/jpeg-js (napi)",
+            "hz": 4485.58,
+            "rme": 1.86,
+            "samples": 4486
+          },
+          {
+            "name": "@amigo-labs/jpeg-js (wasm)",
+            "hz": 3473.73,
+            "rme": 0.84,
+            "samples": 3474
+          },
+          {
+            "name": "jpeg-js",
+            "hz": 569.13,
+            "rme": 6.77,
+            "samples": 570
+          }
+        ]
+      },
+      {
+        "file": "crates/jpeg-js/__bench__/index.bench.ts",
+        "name": "encode 128×128, quality 80",
+        "entries": [
+          {
+            "name": "@amigo-labs/jpeg-js (napi)",
+            "hz": 6010.13,
+            "rme": 0.26,
+            "samples": 6011
+          },
+          {
+            "name": "@amigo-labs/jpeg-js (wasm)",
+            "hz": 4489.86,
+            "rme": 0.46,
+            "samples": 4490
+          },
+          {
+            "name": "jpeg-js",
+            "hz": 72.25,
+            "rme": 20.53,
+            "samples": 75
+          }
+        ]
+      },
+      {
+        "file": "crates/jpeg-js/__bench__/index.bench.ts",
+        "name": "decode 1024×768",
+        "entries": [
+          {
+            "name": "@amigo-labs/jpeg-js (napi)",
+            "hz": 112.75,
+            "rme": 6.93,
+            "samples": 114
+          },
+          {
+            "name": "@amigo-labs/jpeg-js (wasm)",
+            "hz": 78.96,
+            "rme": 3.55,
+            "samples": 80
+          },
+          {
+            "name": "jpeg-js",
+            "hz": 16.48,
+            "rme": 13.13,
+            "samples": 64
+          }
+        ]
+      },
+      {
+        "file": "crates/jpeg-js/__bench__/index.bench.ts",
+        "name": "encode 1024×768, quality 80",
+        "entries": [
+          {
+            "name": "@amigo-labs/jpeg-js (napi)",
+            "hz": 126.99,
+            "rme": 0.96,
+            "samples": 127
+          },
+          {
+            "name": "@amigo-labs/jpeg-js (wasm)",
+            "hz": 91.86,
+            "rme": 1.7,
+            "samples": 92
+          },
+          {
+            "name": "jpeg-js",
+            "hz": 18.82,
+            "rme": 6.25,
+            "samples": 64
           }
         ]
       },
@@ -1118,16 +1593,22 @@
         "name": "language-detect — tweet (50 B)",
         "entries": [
           {
-            "name": "@amigo-labs/language-detect",
-            "hz": 12137.51,
-            "rme": 0.74,
-            "samples": 6069
+            "name": "@amigo-labs/language-detect (napi)",
+            "hz": 12177.87,
+            "rme": 0.53,
+            "samples": 12178
+          },
+          {
+            "name": "@amigo-labs/language-detect (wasm)",
+            "hz": 9681.92,
+            "rme": 0.24,
+            "samples": 9682
           },
           {
             "name": "franc",
-            "hz": 7019.62,
-            "rme": 0.26,
-            "samples": 3510
+            "hz": 6600.86,
+            "rme": 0.6,
+            "samples": 6601
           }
         ]
       },
@@ -1136,16 +1617,22 @@
         "name": "language-detect — paragraph (~300 B)",
         "entries": [
           {
-            "name": "@amigo-labs/language-detect",
-            "hz": 8835.18,
-            "rme": 0.52,
-            "samples": 4418
+            "name": "@amigo-labs/language-detect (napi)",
+            "hz": 9104.69,
+            "rme": 0.35,
+            "samples": 9105
+          },
+          {
+            "name": "@amigo-labs/language-detect (wasm)",
+            "hz": 6528.53,
+            "rme": 0.25,
+            "samples": 6529
           },
           {
             "name": "franc",
-            "hz": 1096.13,
-            "rme": 0.22,
-            "samples": 549
+            "hz": 955.95,
+            "rme": 0.39,
+            "samples": 956
           }
         ]
       },
@@ -1154,16 +1641,22 @@
         "name": "language-detect — article (~11 KB)",
         "entries": [
           {
-            "name": "@amigo-labs/language-detect",
-            "hz": 4946.72,
-            "rme": 0.4,
-            "samples": 2474
+            "name": "@amigo-labs/language-detect (napi)",
+            "hz": 5541.37,
+            "rme": 0.28,
+            "samples": 5542
+          },
+          {
+            "name": "@amigo-labs/language-detect (wasm)",
+            "hz": 3568.39,
+            "rme": 0.15,
+            "samples": 3569
           },
           {
             "name": "franc",
-            "hz": 835.62,
-            "rme": 0.33,
-            "samples": 418
+            "hz": 744.22,
+            "rme": 0.6,
+            "samples": 745
           }
         ]
       },
@@ -1173,15 +1666,21 @@
         "entries": [
           {
             "name": "@amigo-labs/minisearch (napi)",
-            "hz": 336.78,
-            "rme": 0.75,
-            "samples": 169
+            "hz": 392.53,
+            "rme": 0.5,
+            "samples": 393
+          },
+          {
+            "name": "@amigo-labs/minisearch (wasm)",
+            "hz": 344.06,
+            "rme": 0.31,
+            "samples": 345
           },
           {
             "name": "minisearch",
-            "hz": 279.54,
-            "rme": 2.11,
-            "samples": 140
+            "hz": 276.24,
+            "rme": 1.76,
+            "samples": 277
           }
         ]
       },
@@ -1191,15 +1690,21 @@
         "entries": [
           {
             "name": "@amigo-labs/minisearch (napi) search",
-            "hz": 18030.21,
-            "rme": 0.12,
-            "samples": 9016
+            "hz": 21293.36,
+            "rme": 0.17,
+            "samples": 21294
+          },
+          {
+            "name": "@amigo-labs/minisearch (wasm) search",
+            "hz": 18818.45,
+            "rme": 0.25,
+            "samples": 18819
           },
           {
             "name": "minisearch search",
-            "hz": 4851.09,
-            "rme": 0.84,
-            "samples": 2426
+            "hz": 4967.89,
+            "rme": 1.02,
+            "samples": 4968
           }
         ]
       },
@@ -1209,15 +1714,21 @@
         "entries": [
           {
             "name": "@amigo-labs/minisearch (napi) autoSuggest",
-            "hz": 127304.1,
-            "rme": 0.13,
-            "samples": 63653
+            "hz": 191681.35,
+            "rme": 0.29,
+            "samples": 191682
+          },
+          {
+            "name": "@amigo-labs/minisearch (wasm) autoSuggest",
+            "hz": 154473.82,
+            "rme": 1.14,
+            "samples": 154474
           },
           {
             "name": "minisearch autoSuggest",
-            "hz": 2520.53,
-            "rme": 0.62,
-            "samples": 1261
+            "hz": 2649.92,
+            "rme": 1.51,
+            "samples": 2650
           }
         ]
       },
@@ -1311,9 +1822,21 @@
         "entries": [
           {
             "name": "@amigo-labs/pdf (napi) generate",
-            "hz": 41241.1,
-            "rme": 0.32,
-            "samples": 20621
+            "hz": 37460.74,
+            "rme": 1.05,
+            "samples": 37462
+          },
+          {
+            "name": "@amigo-labs/pdf (wasm) generate",
+            "hz": 38927.53,
+            "rme": 0.47,
+            "samples": 38928
+          },
+          {
+            "name": "pdfkit",
+            "hz": 9059.04,
+            "rme": 5.06,
+            "samples": 9060
           }
         ]
       },
@@ -1323,9 +1846,21 @@
         "entries": [
           {
             "name": "@amigo-labs/pdf (napi) generate",
-            "hz": 2026.83,
-            "rme": 0.38,
-            "samples": 1014
+            "hz": 2940.44,
+            "rme": 0.5,
+            "samples": 2941
+          },
+          {
+            "name": "@amigo-labs/pdf (wasm) generate",
+            "hz": 2520.95,
+            "rme": 0.89,
+            "samples": 2521
+          },
+          {
+            "name": "pdfkit",
+            "hz": 285.75,
+            "rme": 2.89,
+            "samples": 286
           }
         ]
       },
@@ -1335,9 +1870,21 @@
         "entries": [
           {
             "name": "@amigo-labs/pdf (napi) generateMany",
-            "hz": 457.47,
-            "rme": 0.7,
-            "samples": 229
+            "hz": 493.88,
+            "rme": 2.94,
+            "samples": 495
+          },
+          {
+            "name": "@amigo-labs/pdf (wasm) generateMany",
+            "hz": 163.75,
+            "rme": 1.43,
+            "samples": 164
+          },
+          {
+            "name": "pdfkit (loop)",
+            "hz": 90.79,
+            "rme": 10.31,
+            "samples": 91
           }
         ]
       },
@@ -1347,141 +1894,141 @@
         "entries": [
           {
             "name": "@amigo-labs/pdf-parse (napi) parseSync",
-            "hz": 8543.48,
-            "rme": 0.31,
-            "samples": 4272
+            "hz": 3063.88,
+            "rme": 3.86,
+            "samples": 3064
+          },
+          {
+            "name": "@amigo-labs/pdf-parse (wasm) parseSync",
+            "hz": 14732.13,
+            "rme": 0.63,
+            "samples": 14733
           },
           {
             "name": "pdf-parse",
-            "hz": 129689.91,
-            "rme": 0.29,
-            "samples": 64845
+            "hz": 2160.47,
+            "rme": 3.11,
+            "samples": 2161
           }
         ]
       },
       {
         "file": "crates/pdf-parse/__bench__/index.bench.ts",
-        "name": "unicode.pdf (~3.9 KB)",
+        "name": "20-page text report",
         "entries": [
           {
             "name": "@amigo-labs/pdf-parse (napi) parseSync",
-            "hz": 3085.42,
-            "rme": 0.33,
-            "samples": 1543
+            "hz": 103.02,
+            "rme": 4.57,
+            "samples": 104
+          },
+          {
+            "name": "@amigo-labs/pdf-parse (wasm) parseSync",
+            "hz": 72.95,
+            "rme": 1.41,
+            "samples": 73
           },
           {
             "name": "pdf-parse",
-            "hz": 127609.18,
+            "hz": 41.14,
+            "rme": 3.59,
+            "samples": 64
+          }
+        ]
+      },
+      {
+        "file": "crates/pngjs/__bench__/index.bench.ts",
+        "name": "decode 128×128",
+        "entries": [
+          {
+            "name": "@amigo-labs/pngjs (napi)",
+            "hz": 5721.66,
+            "rme": 1.24,
+            "samples": 5722
+          },
+          {
+            "name": "@amigo-labs/pngjs (wasm)",
+            "hz": 3971.72,
+            "rme": 0.9,
+            "samples": 3972
+          },
+          {
+            "name": "pngjs",
+            "hz": 987.93,
+            "rme": 3.84,
+            "samples": 989
+          }
+        ]
+      },
+      {
+        "file": "crates/pngjs/__bench__/index.bench.ts",
+        "name": "encode 128×128",
+        "entries": [
+          {
+            "name": "@amigo-labs/pngjs (napi)",
+            "hz": 194.6,
+            "rme": 0.32,
+            "samples": 195
+          },
+          {
+            "name": "@amigo-labs/pngjs (wasm)",
+            "hz": 146.22,
+            "rme": 0.48,
+            "samples": 147
+          },
+          {
+            "name": "pngjs",
+            "hz": 466.89,
+            "rme": 1.59,
+            "samples": 467
+          }
+        ]
+      },
+      {
+        "file": "crates/pngjs/__bench__/index.bench.ts",
+        "name": "decode 1024×768",
+        "entries": [
+          {
+            "name": "@amigo-labs/pngjs (napi)",
+            "hz": 125.04,
+            "rme": 1.76,
+            "samples": 126
+          },
+          {
+            "name": "@amigo-labs/pngjs (wasm)",
+            "hz": 83.13,
+            "rme": 1.33,
+            "samples": 84
+          },
+          {
+            "name": "pngjs",
+            "hz": 30.69,
+            "rme": 2.31,
+            "samples": 64
+          }
+        ]
+      },
+      {
+        "file": "crates/pngjs/__bench__/index.bench.ts",
+        "name": "encode 1024×768",
+        "entries": [
+          {
+            "name": "@amigo-labs/pngjs (napi)",
+            "hz": 4.09,
             "rme": 0.27,
-            "samples": 63805
-          }
-        ]
-      },
-      {
-        "file": "crates/sanitize-html/__bench__/transforms.bench.ts",
-        "name": "transform ol→ul (simple rename) - small (~80B)",
-        "entries": [
-          {
-            "name": "sanitize-html (npm)",
-            "hz": 48921.91,
-            "rme": 7.05,
-            "samples": 24461
+            "samples": 64
           },
           {
-            "name": "regex-wrapper + amigo",
-            "hz": 30758.35,
-            "rme": 0.12,
-            "samples": 15380
+            "name": "@amigo-labs/pngjs (wasm)",
+            "hz": 3.05,
+            "rme": 0.26,
+            "samples": 64
           },
           {
-            "name": "tokenizer-wrapper + amigo",
-            "hz": 29997.37,
-            "rme": 0.13,
-            "samples": 14999
-          },
-          {
-            "name": "amigo (baseline, no transform)",
-            "hz": 32626.53,
-            "rme": 0.09,
-            "samples": 16314
-          }
-        ]
-      },
-      {
-        "file": "crates/sanitize-html/__bench__/transforms.bench.ts",
-        "name": "transform ol→ul - medium (~6KB, 100 lists)",
-        "entries": [
-          {
-            "name": "sanitize-html (npm)",
-            "hz": 2309.65,
-            "rme": 7.03,
-            "samples": 1155
-          },
-          {
-            "name": "regex-wrapper + amigo",
-            "hz": 5808.26,
-            "rme": 0.7,
-            "samples": 2905
-          },
-          {
-            "name": "tokenizer-wrapper + amigo",
-            "hz": 3663.3,
-            "rme": 0.27,
-            "samples": 1832
-          },
-          {
-            "name": "amigo (baseline, no transform)",
-            "hz": 7366.92,
-            "rme": 0.09,
-            "samples": 3684
-          }
-        ]
-      },
-      {
-        "file": "crates/sanitize-html/__bench__/transforms.bench.ts",
-        "name": "transform ol→ul - heavy (~40KB, 1000 transforms)",
-        "entries": [
-          {
-            "name": "sanitize-html (npm)",
-            "hz": 355.11,
-            "rme": 6.76,
-            "samples": 178
-          },
-          {
-            "name": "regex-wrapper + amigo",
-            "hz": 749.95,
-            "rme": 1.03,
-            "samples": 375
-          },
-          {
-            "name": "tokenizer-wrapper + amigo",
-            "hz": 269.41,
-            "rme": 0.38,
-            "samples": 135
-          },
-          {
-            "name": "amigo (baseline, no transform)",
-            "hz": 988.8,
-            "rme": 0.09,
-            "samples": 495
-          }
-        ]
-      },
-      {
-        "file": "crates/sanitize-html/__bench__/transforms.bench.ts",
-        "name": "transform rewrite ol→ul + add class (attribute mutation) - 1000 tags",
-        "entries": [
-          {
-            "name": "sanitize-html (npm)",
-            "hz": 257.59,
-            "rme": 7.43,
-            "samples": 129
-          },
-          {
-            "name": "tokenizer-wrapper + amigo",
-            "hz": 260.47,
-            "rme": 1.99,
-            "samples": 131
+            "name": "pngjs",
+            "hz": 11.61,
+            "rme": 0.48,
+            "samples": 64
           }
         ]
       },
@@ -1491,21 +2038,27 @@
         "entries": [
           {
             "name": "@amigo-labs/sanitize-html (napi)",
-            "hz": 54582.42,
-            "rme": 0.16,
-            "samples": 27292
+            "hz": 50830.18,
+            "rme": 0.45,
+            "samples": 50831
+          },
+          {
+            "name": "@amigo-labs/sanitize-html (wasm)",
+            "hz": 49752.95,
+            "rme": 0.23,
+            "samples": 49753
           },
           {
             "name": "sanitize-html (npm)",
-            "hz": 40290.92,
-            "rme": 8.82,
-            "samples": 20146
+            "hz": 29952.91,
+            "rme": 6.63,
+            "samples": 29953
           },
           {
             "name": "isomorphic-dompurify",
-            "hz": 4356.57,
-            "rme": 7.36,
-            "samples": 2179
+            "hz": 5315.88,
+            "rme": 5.98,
+            "samples": 5316
           }
         ]
       },
@@ -1515,21 +2068,27 @@
         "entries": [
           {
             "name": "@amigo-labs/sanitize-html (napi)",
-            "hz": 12405.24,
-            "rme": 0.11,
-            "samples": 6203
+            "hz": 12032.69,
+            "rme": 0.54,
+            "samples": 12033
+          },
+          {
+            "name": "@amigo-labs/sanitize-html (wasm)",
+            "hz": 8484.26,
+            "rme": 0.2,
+            "samples": 8485
           },
           {
             "name": "sanitize-html (npm)",
-            "hz": 4805.14,
-            "rme": 6.17,
-            "samples": 2403
+            "hz": 4014.89,
+            "rme": 4.51,
+            "samples": 4015
           },
           {
             "name": "isomorphic-dompurify",
-            "hz": 363.92,
-            "rme": 7.07,
-            "samples": 182
+            "hz": 461.73,
+            "rme": 4.2,
+            "samples": 462
           }
         ]
       },
@@ -1539,21 +2098,135 @@
         "entries": [
           {
             "name": "@amigo-labs/sanitize-html (napi)",
-            "hz": 460.76,
-            "rme": 0.49,
-            "samples": 231
+            "hz": 446.29,
+            "rme": 2.56,
+            "samples": 447
+          },
+          {
+            "name": "@amigo-labs/sanitize-html (wasm)",
+            "hz": 328.95,
+            "rme": 1.58,
+            "samples": 329
           },
           {
             "name": "sanitize-html (npm)",
-            "hz": 127.44,
-            "rme": 11.66,
-            "samples": 65
+            "hz": 93.97,
+            "rme": 9.33,
+            "samples": 95
           },
           {
             "name": "isomorphic-dompurify",
-            "hz": 15.0585,
-            "rme": 3.44,
-            "samples": 10
+            "hz": 13.09,
+            "rme": 2.82,
+            "samples": 64
+          }
+        ]
+      },
+      {
+        "file": "crates/sanitize-html/__bench__/transforms.bench.ts",
+        "name": "transform ol→ul (simple rename) - small (~80B)",
+        "entries": [
+          {
+            "name": "sanitize-html (npm)",
+            "hz": 37584.18,
+            "rme": 7.75,
+            "samples": 37731
+          },
+          {
+            "name": "regex-wrapper + amigo",
+            "hz": 29495.25,
+            "rme": 0.23,
+            "samples": 29496
+          },
+          {
+            "name": "tokenizer-wrapper + amigo",
+            "hz": 27505.34,
+            "rme": 0.32,
+            "samples": 27506
+          },
+          {
+            "name": "amigo (baseline, no transform)",
+            "hz": 30633.14,
+            "rme": 0.52,
+            "samples": 30634
+          }
+        ]
+      },
+      {
+        "file": "crates/sanitize-html/__bench__/transforms.bench.ts",
+        "name": "transform ol→ul - medium (~6KB, 100 lists)",
+        "entries": [
+          {
+            "name": "sanitize-html (npm)",
+            "hz": 1863.22,
+            "rme": 5.14,
+            "samples": 1864
+          },
+          {
+            "name": "regex-wrapper + amigo",
+            "hz": 5151.42,
+            "rme": 0.53,
+            "samples": 5152
+          },
+          {
+            "name": "tokenizer-wrapper + amigo",
+            "hz": 3418.66,
+            "rme": 0.65,
+            "samples": 3419
+          },
+          {
+            "name": "amigo (baseline, no transform)",
+            "hz": 7073.25,
+            "rme": 0.22,
+            "samples": 7074
+          }
+        ]
+      },
+      {
+        "file": "crates/sanitize-html/__bench__/transforms.bench.ts",
+        "name": "transform ol→ul - heavy (~40KB, 1000 transforms)",
+        "entries": [
+          {
+            "name": "sanitize-html (npm)",
+            "hz": 285.19,
+            "rme": 5.8,
+            "samples": 286
+          },
+          {
+            "name": "regex-wrapper + amigo",
+            "hz": 678.8,
+            "rme": 0.76,
+            "samples": 679
+          },
+          {
+            "name": "tokenizer-wrapper + amigo",
+            "hz": 246.53,
+            "rme": 0.76,
+            "samples": 247
+          },
+          {
+            "name": "amigo (baseline, no transform)",
+            "hz": 966.16,
+            "rme": 0.26,
+            "samples": 967
+          }
+        ]
+      },
+      {
+        "file": "crates/sanitize-html/__bench__/transforms.bench.ts",
+        "name": "transform rewrite ol→ul + add class (attribute mutation) - 1000 tags",
+        "entries": [
+          {
+            "name": "sanitize-html (npm)",
+            "hz": 185.24,
+            "rme": 7.79,
+            "samples": 186
+          },
+          {
+            "name": "tokenizer-wrapper + amigo",
+            "hz": 244.35,
+            "rme": 0.95,
+            "samples": 245
           }
         ]
       },
@@ -1563,21 +2236,33 @@
         "entries": [
           {
             "name": "@amigo-labs/sentences (napi) split()",
-            "hz": 119995,
-            "rme": 0.15,
-            "samples": 59998
+            "hz": 152337.45,
+            "rme": 0.34,
+            "samples": 152338
+          },
+          {
+            "name": "@amigo-labs/sentences (wasm) split()",
+            "hz": 194486.76,
+            "rme": 0.31,
+            "samples": 194487
           },
           {
             "name": "@amigo-labs/sentences (napi) splitToOffsets()",
-            "hz": 93564.6,
-            "rme": 0.27,
-            "samples": 46783
+            "hz": 62485.67,
+            "rme": 1.02,
+            "samples": 62486
+          },
+          {
+            "name": "@amigo-labs/sentences (wasm) splitToOffsets()",
+            "hz": 233835.74,
+            "rme": 0.21,
+            "samples": 233836
           },
           {
             "name": "sbd",
-            "hz": 366318.52,
-            "rme": 0.37,
-            "samples": 183160
+            "hz": 420650.51,
+            "rme": 0.72,
+            "samples": 420651
           }
         ]
       },
@@ -1587,21 +2272,33 @@
         "entries": [
           {
             "name": "@amigo-labs/sentences (napi) split()",
-            "hz": 29051.35,
-            "rme": 0.31,
-            "samples": 14526
+            "hz": 37235.2,
+            "rme": 0.33,
+            "samples": 37236
+          },
+          {
+            "name": "@amigo-labs/sentences (wasm) split()",
+            "hz": 22554.25,
+            "rme": 0.44,
+            "samples": 22555
           },
           {
             "name": "@amigo-labs/sentences (napi) splitToOffsets()",
-            "hz": 31698.38,
-            "rme": 0.6,
-            "samples": 15850
+            "hz": 49906.8,
+            "rme": 0.41,
+            "samples": 49907
+          },
+          {
+            "name": "@amigo-labs/sentences (wasm) splitToOffsets()",
+            "hz": 32393.56,
+            "rme": 0.19,
+            "samples": 32394
           },
           {
             "name": "sbd",
-            "hz": 9237.02,
-            "rme": 1.06,
-            "samples": 4619
+            "hz": 10847.21,
+            "rme": 0.71,
+            "samples": 10848
           }
         ]
       },
@@ -1611,15 +2308,21 @@
         "entries": [
           {
             "name": "@amigo-labs/slugify (napi)",
-            "hz": 1371186.37,
-            "rme": 0.66,
-            "samples": 685594
+            "hz": 1815654.59,
+            "rme": 0.17,
+            "samples": 1815655
+          },
+          {
+            "name": "@amigo-labs/slugify (wasm)",
+            "hz": 997369.97,
+            "rme": 0.29,
+            "samples": 997370
           },
           {
             "name": "slugify (npm)",
-            "hz": 483117.73,
-            "rme": 1.06,
-            "samples": 241559
+            "hz": 604947.91,
+            "rme": 0.65,
+            "samples": 604948
           }
         ]
       },
@@ -1629,15 +2332,21 @@
         "entries": [
           {
             "name": "@amigo-labs/slugify (napi)",
-            "hz": 120542.11,
-            "rme": 0.18,
-            "samples": 60272
+            "hz": 165143.61,
+            "rme": 0.25,
+            "samples": 165149
+          },
+          {
+            "name": "@amigo-labs/slugify (wasm)",
+            "hz": 95108.78,
+            "rme": 0.29,
+            "samples": 95109
           },
           {
             "name": "slugify (npm)",
-            "hz": 21907.81,
-            "rme": 0.34,
-            "samples": 10954
+            "hz": 28018.89,
+            "rme": 0.63,
+            "samples": 28019
           }
         ]
       },
@@ -1647,15 +2356,21 @@
         "entries": [
           {
             "name": "@amigo-labs/slugify (napi)",
-            "hz": 275090.22,
-            "rme": 0.19,
-            "samples": 137546
+            "hz": 372320.83,
+            "rme": 0.18,
+            "samples": 372321
+          },
+          {
+            "name": "@amigo-labs/slugify (wasm)",
+            "hz": 227636.25,
+            "rme": 0.21,
+            "samples": 227637
           },
           {
             "name": "slugify (npm)",
-            "hz": 105420.15,
-            "rme": 0.33,
-            "samples": 52711
+            "hz": 128891.5,
+            "rme": 0.52,
+            "samples": 128892
           }
         ]
       },
@@ -1665,15 +2380,21 @@
         "entries": [
           {
             "name": "@amigo-labs/stemmer (napi)",
-            "hz": 1832.05,
-            "rme": 3.97,
-            "samples": 917
+            "hz": 2321.95,
+            "rme": 0.4,
+            "samples": 2322
+          },
+          {
+            "name": "@amigo-labs/stemmer (wasm)",
+            "hz": 1628.39,
+            "rme": 0.3,
+            "samples": 1629
           },
           {
             "name": "natural.PorterStemmer (loop)",
-            "hz": 260.73,
-            "rme": 1.86,
-            "samples": 131
+            "hz": 389.59,
+            "rme": 0.69,
+            "samples": 390
           }
         ]
       },
@@ -1683,15 +2404,21 @@
         "entries": [
           {
             "name": "@amigo-labs/stemmer (napi)",
-            "hz": 190.15,
-            "rme": 0.16,
-            "samples": 96
+            "hz": 240.28,
+            "rme": 0.3,
+            "samples": 241
+          },
+          {
+            "name": "@amigo-labs/stemmer (wasm)",
+            "hz": 165.64,
+            "rme": 0.43,
+            "samples": 166
           },
           {
             "name": "natural.PorterStemmer (loop)",
-            "hz": 26.669,
-            "rme": 0.28,
-            "samples": 14
+            "hz": 38.38,
+            "rme": 1.24,
+            "samples": 64
           }
         ]
       },
@@ -1701,15 +2428,21 @@
         "entries": [
           {
             "name": "@amigo-labs/stemmer (napi)",
-            "hz": 1312.69,
-            "rme": 0.18,
-            "samples": 657
+            "hz": 1643.44,
+            "rme": 0.24,
+            "samples": 1644
+          },
+          {
+            "name": "@amigo-labs/stemmer (wasm)",
+            "hz": 1330.39,
+            "rme": 0.38,
+            "samples": 1331
           },
           {
             "name": "natural.PorterStemmer.tokenizeAndStem",
-            "hz": 172.22,
-            "rme": 0.4,
-            "samples": 87
+            "hz": 246.31,
+            "rme": 0.77,
+            "samples": 247
           }
         ]
       },
@@ -1719,15 +2452,21 @@
         "entries": [
           {
             "name": "@amigo-labs/stemmer (napi)",
-            "hz": 133.1,
-            "rme": 0.21,
-            "samples": 67
+            "hz": 174.26,
+            "rme": 0.44,
+            "samples": 175
+          },
+          {
+            "name": "@amigo-labs/stemmer (wasm)",
+            "hz": 135.05,
+            "rme": 0.45,
+            "samples": 136
           },
           {
             "name": "natural.PorterStemmer.tokenizeAndStem",
-            "hz": 16.945,
-            "rme": 0.22,
-            "samples": 10
+            "hz": 23.22,
+            "rme": 0.85,
+            "samples": 64
           }
         ]
       },
@@ -1736,16 +2475,22 @@
         "name": "icon (~200 bytes)",
         "entries": [
           {
-            "name": "@amigo-labs/svgo",
-            "hz": 151598.33,
-            "rme": 0.24,
-            "samples": 75800
+            "name": "@amigo-labs/svgo (napi)",
+            "hz": 204906.17,
+            "rme": 0.22,
+            "samples": 204907
+          },
+          {
+            "name": "@amigo-labs/svgo (wasm)",
+            "hz": 139853,
+            "rme": 0.23,
+            "samples": 139854
           },
           {
             "name": "svgo",
-            "hz": 5868.56,
-            "rme": 2.18,
-            "samples": 2935
+            "hz": 11820.77,
+            "rme": 2.46,
+            "samples": 11821
           }
         ]
       },
@@ -1754,16 +2499,22 @@
         "name": "medium (~5 KB, 50 paths)",
         "entries": [
           {
-            "name": "@amigo-labs/svgo",
-            "hz": 6338.35,
-            "rme": 0.11,
-            "samples": 3170
+            "name": "@amigo-labs/svgo (napi)",
+            "hz": 7727.6,
+            "rme": 0.21,
+            "samples": 7728
+          },
+          {
+            "name": "@amigo-labs/svgo (wasm)",
+            "hz": 5607.8,
+            "rme": 0.15,
+            "samples": 5608
           },
           {
             "name": "svgo",
-            "hz": 447.64,
-            "rme": 3.66,
-            "samples": 224
+            "hz": 486.94,
+            "rme": 1.45,
+            "samples": 487
           }
         ]
       },
@@ -1970,16 +2721,22 @@
         "name": "small (~100 bytes)",
         "entries": [
           {
-            "name": "@amigo-labs/turndown",
-            "hz": 169788.54,
-            "rme": 0.19,
-            "samples": 84895
+            "name": "@amigo-labs/turndown (napi)",
+            "hz": 226509.28,
+            "rme": 0.18,
+            "samples": 226510
+          },
+          {
+            "name": "@amigo-labs/turndown (wasm)",
+            "hz": 157125.25,
+            "rme": 0.15,
+            "samples": 157126
           },
           {
             "name": "turndown",
-            "hz": 10344.96,
-            "rme": 12.59,
-            "samples": 5173
+            "hz": 17154.28,
+            "rme": 7.46,
+            "samples": 17227
           }
         ]
       },
@@ -1988,16 +2745,22 @@
         "name": "medium (~5 KB)",
         "entries": [
           {
-            "name": "@amigo-labs/turndown",
-            "hz": 7079.21,
-            "rme": 0.15,
-            "samples": 3540
+            "name": "@amigo-labs/turndown (napi)",
+            "hz": 8762.72,
+            "rme": 0.22,
+            "samples": 8764
+          },
+          {
+            "name": "@amigo-labs/turndown (wasm)",
+            "hz": 7822.37,
+            "rme": 0.63,
+            "samples": 7823
           },
           {
             "name": "turndown",
-            "hz": 750.73,
-            "rme": 6.36,
-            "samples": 379
+            "hz": 916.58,
+            "rme": 4.11,
+            "samples": 917
           }
         ]
       },
@@ -2031,15 +2794,21 @@
         "entries": [
           {
             "name": "@amigo-labs/xlsx (napi) readWorkbook",
-            "hz": 1954.85,
-            "rme": 0.68,
-            "samples": 978
+            "hz": 2362.4,
+            "rme": 0.67,
+            "samples": 2363
+          },
+          {
+            "name": "@amigo-labs/xlsx (wasm) readWorkbook",
+            "hz": 2207.45,
+            "rme": 0.81,
+            "samples": 2208
           },
           {
             "name": "xlsx (SheetJS)",
-            "hz": 590.4,
-            "rme": 0.94,
-            "samples": 296
+            "hz": 533.44,
+            "rme": 3.43,
+            "samples": 534
           }
         ]
       },
@@ -2049,15 +2818,21 @@
         "entries": [
           {
             "name": "@amigo-labs/xlsx (napi) readWorkbook",
-            "hz": 43.5093,
-            "rme": 0.74,
-            "samples": 22
+            "hz": 59.33,
+            "rme": 1.04,
+            "samples": 64
+          },
+          {
+            "name": "@amigo-labs/xlsx (wasm) readWorkbook",
+            "hz": 58.87,
+            "rme": 0.88,
+            "samples": 64
           },
           {
             "name": "xlsx (SheetJS)",
-            "hz": 17.0418,
-            "rme": 8.02,
-            "samples": 10
+            "hz": 19.32,
+            "rme": 2.09,
+            "samples": 64
           }
         ]
       },
@@ -2067,9 +2842,21 @@
         "entries": [
           {
             "name": "@amigo-labs/xlsx (napi) writeWorkbook",
-            "hz": 967.62,
-            "rme": 2.11,
-            "samples": 484
+            "hz": 887.88,
+            "rme": 2.39,
+            "samples": 888
+          },
+          {
+            "name": "@amigo-labs/xlsx (wasm) writeWorkbook",
+            "hz": 1009.84,
+            "rme": 1.47,
+            "samples": 1010
+          },
+          {
+            "name": "xlsx (SheetJS)",
+            "hz": 663.85,
+            "rme": 3.14,
+            "samples": 664
           }
         ]
       },
@@ -2079,9 +2866,21 @@
         "entries": [
           {
             "name": "@amigo-labs/xlsx (napi) writeWorkbook",
-            "hz": 28.6308,
-            "rme": 0.87,
-            "samples": 15
+            "hz": 33.68,
+            "rme": 0.53,
+            "samples": 64
+          },
+          {
+            "name": "@amigo-labs/xlsx (wasm) writeWorkbook",
+            "hz": 30.89,
+            "rme": 0.6,
+            "samples": 64
+          },
+          {
+            "name": "xlsx (SheetJS)",
+            "hz": 26.15,
+            "rme": 3.43,
+            "samples": 64
           }
         ]
       },
@@ -2241,15 +3040,21 @@
         "entries": [
           {
             "name": "@amigo-labs/zip (napi)",
-            "hz": 798.67,
-            "rme": 0.65,
-            "samples": 400
+            "hz": 943.44,
+            "rme": 2.89,
+            "samples": 944
+          },
+          {
+            "name": "@amigo-labs/zip (wasm)",
+            "hz": 730.92,
+            "rme": 1,
+            "samples": 731
           },
           {
             "name": "adm-zip",
-            "hz": 223.1,
-            "rme": 23.45,
-            "samples": 112
+            "hz": 240.87,
+            "rme": 12.03,
+            "samples": 243
           }
         ]
       },
@@ -2259,15 +3064,21 @@
         "entries": [
           {
             "name": "@amigo-labs/zip (napi)",
-            "hz": 204.51,
-            "rme": 5.39,
-            "samples": 103
+            "hz": 112.22,
+            "rme": 3.38,
+            "samples": 113
+          },
+          {
+            "name": "@amigo-labs/zip (wasm)",
+            "hz": 31.95,
+            "rme": 1.41,
+            "samples": 64
           },
           {
             "name": "adm-zip",
-            "hz": 16.7141,
-            "rme": 1.51,
-            "samples": 10
+            "hz": 19.97,
+            "rme": 1.53,
+            "samples": 64
           }
         ]
       },
@@ -2277,15 +3088,21 @@
         "entries": [
           {
             "name": "@amigo-labs/zip (napi)",
-            "hz": 4970.65,
-            "rme": 0.62,
-            "samples": 2486
+            "hz": 7590.4,
+            "rme": 1.17,
+            "samples": 7591
+          },
+          {
+            "name": "@amigo-labs/zip (wasm)",
+            "hz": 12762.51,
+            "rme": 1.77,
+            "samples": 12763
           },
           {
             "name": "adm-zip",
-            "hz": 929.48,
-            "rme": 21.3,
-            "samples": 465
+            "hz": 710.63,
+            "rme": 13.23,
+            "samples": 711
           }
         ]
       },
@@ -2295,21 +3112,33 @@
         "entries": [
           {
             "name": "@amigo-labs/zip (napi) (extractAll)",
-            "hz": 2862.18,
-            "rme": 3.19,
-            "samples": 1432
+            "hz": 2379.72,
+            "rme": 5.71,
+            "samples": 2380
           },
           {
             "name": "@amigo-labs/zip (napi) (entries + read loop)",
-            "hz": 245.91,
-            "rme": 5.53,
-            "samples": 123
+            "hz": 480.67,
+            "rme": 4.99,
+            "samples": 482
+          },
+          {
+            "name": "@amigo-labs/zip (wasm) (extractAll)",
+            "hz": 2638.93,
+            "rme": 14.49,
+            "samples": 2639
+          },
+          {
+            "name": "@amigo-labs/zip (wasm) (entries + read loop)",
+            "hz": 628.73,
+            "rme": 2.31,
+            "samples": 629
           },
           {
             "name": "adm-zip",
-            "hz": 551.18,
-            "rme": 11.48,
-            "samples": 276
+            "hz": 396.95,
+            "rme": 12.9,
+            "samples": 397
           }
         ]
       },
@@ -2319,15 +3148,21 @@
         "entries": [
           {
             "name": "@amigo-labs/zip (napi)",
-            "hz": 334.77,
-            "rme": 3,
-            "samples": 168
+            "hz": 119.09,
+            "rme": 5.1,
+            "samples": 120
+          },
+          {
+            "name": "@amigo-labs/zip (wasm)",
+            "hz": 103.63,
+            "rme": 3.51,
+            "samples": 104
           },
           {
             "name": "adm-zip",
-            "hz": 31.0825,
-            "rme": 4.5,
-            "samples": 16
+            "hz": 30.46,
+            "rme": 2.63,
+            "samples": 64
           }
         ]
       }

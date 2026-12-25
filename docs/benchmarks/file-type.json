@@ -1,9 +1,9 @@
 {
   "crate": "file-type",
-  "generatedAt": "2026-05-28T21:42:41.414Z",
-  "commit": "45d29b4",
+  "generatedAt": "2026-12-25T22:58:07.204Z",
+  "commit": "9495462",
   "runner": "linux-x64",
-  "nodeVersion": "v24.16.0",
+  "nodeVersion": "v26.15.1",
   "suites": [
     {
       "file": "crates/file-type/__bench__/index.bench.ts",
@@ -11,15 +11,21 @@
       "entries": [
         {
           "name": "@amigo-labs/file-type (napi) (sync)",
-          "hz": 1316065.61,
-          "rme": 0.2,
-          "samples": 658033
+          "hz": 1840929.1,
+          "rme": 1.14,
+          "samples": 1840930
+        },
+        {
+          "name": "@amigo-labs/file-type (wasm) (sync)",
+          "hz": 1455629.94,
+          "rme": 0.27,
+          "samples": 1455630
         },
         {
           "name": "file-type (upstream async)",
-          "hz": 57065.86,
-          "rme": 0.65,
-          "samples": 28533
+          "hz": 58362.55,
+          "rme": 1.04,
+          "samples": 58363
         }
       ]
     },
@@ -29,15 +35,21 @@
       "entries": [
         {
           "name": "@amigo-labs/file-type (napi) (sync)",
-          "hz": 1337039.15,
-          "rme": 0.17,
-          "samples": 668520
+          "hz": 1755906.98,
+          "rme": 0.2,
+          "samples": 1755907
+        },
+        {
+          "name": "@amigo-labs/file-type (wasm) (sync)",
+          "hz": 336974.75,
+          "rme": 0.29,
+          "samples": 336975
         },
         {
           "name": "file-type (upstream async)",
-          "hz": 62007.26,
-          "rme": 3.04,
-          "samples": 31004
+          "hz": 46038.14,
+          "rme": 3.9,
+          "samples": 46039
         }
       ]
     },
@@ -47,21 +59,27 @@
       "entries": [
         {
           "name": "@amigo-labs/file-type (napi) (sync)",
-          "hz": 1215771.46,
-          "rme": 0.15,
-          "samples": 607886
+          "hz": 1704928.79,
+          "rme": 0.19,
+          "samples": 1704929
+        },
+        {
+          "name": "@amigo-labs/file-type (wasm) (sync)",
+          "hz": 1190.78,
+          "rme": 0.29,
+          "samples": 1191
         },
         {
           "name": "@amigo-labs/file-type (napi) (async)",
-          "hz": 25217.52,
-          "rme": 0.21,
-          "samples": 12609
+          "hz": 29159.52,
+          "rme": 0.41,
+          "samples": 29160
         },
         {
           "name": "file-type (upstream async)",
-          "hz": 1031.44,
-          "rme": 5.5,
-          "samples": 517
+          "hz": 451.15,
+          "rme": 6.91,
+          "samples": 453
         }
       ]
     }
