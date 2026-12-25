@@ -1,6 +1,14 @@
 import { test } from 'vitest'
 import FuseJs from 'fuse.js'
 import { Fuse } from '../index.js'
+// WASM is build output, not committed: run `pnpm build:wasm` to include it.
+let wasm: any = null
+try {
+  // @ts-expect-error — generated artifact path; not in source tree
+  wasm = await import('../wasm/pkg/amigo_fuse_wasm.js')
+} catch {
+  console.warn('[bench] WASM artifact missing — run `pnpm build:wasm` to include WASM comparator')
+}
 
 const WORDS = 'alpha river stone market engine garden silver window planet orange bridge castle winter summer coffee ticket'.split(' ')
 const DOCS = Array.from({ length: 1000 }, (_, i) => ({
@@ -10,6 +18,7 @@ const DOCS = Array.from({ length: 1000 }, (_, i) => ({
 const KEYS = [{ name: 'title' }, { name: 'author' }]
 const JSON_DOCS = DOCS.map((d) => JSON.stringify(d))
 const ours = new Fuse(JSON_DOCS, { keys: KEYS })
+const oursWasm = wasm && new wasm.Fuse(JSON_DOCS, { keys: KEYS })
 const upstream = new FuseJs(DOCS, { keys: KEYS, includeScore: true })
 
 test('index build (1000 docs)', async ({ bench }) => {
@@ -17,6 +26,11 @@ test('index build (1000 docs)', async ({ bench }) => {
   await bench('@amigo-labs/fuse (napi)', () => {
     new Fuse(DOCS.map((d) => JSON.stringify(d)), { keys: KEYS })
   }).run()
+  if (wasm) {
+    await bench('@amigo-labs/fuse (wasm)', () => {
+      new wasm.Fuse(DOCS.map((d) => JSON.stringify(d)), { keys: KEYS }).free()
+    }).run()
+  }
   await bench('fuse.js', () => {
     new FuseJs(DOCS, { keys: KEYS, includeScore: true })
   }).run()
@@ -29,6 +43,11 @@ for (const [name, query] of [['exact word', 'garden'], ['typo', 'gardne']]) {
     await bench('@amigo-labs/fuse (napi)', () => {
       ours.search(query, 10)
     }).run()
+    if (wasm) {
+      await bench('@amigo-labs/fuse (wasm)', () => {
+        oursWasm.search(query, 10)
+      }).run()
+    }
     await bench('fuse.js', () => {
       upstream.search(query, { limit: 10 })
     }).run()

@@ -1,6 +1,14 @@
 import { test } from 'vitest'
 import { LinkifyIt } from 'linkify-it'
 import { matches } from '../index.js'
+// WASM is build output, not committed: run `pnpm build:wasm` to include it.
+let wasm: any = null
+try {
+  // @ts-expect-error — generated artifact path; not in source tree
+  wasm = await import('../wasm/pkg/amigo_linkify_it_wasm.js')
+} catch {
+  console.warn('[bench] WASM artifact missing — run `pnpm build:wasm` to include WASM comparator')
+}
 
 const upstream = new LinkifyIt()
 const SENTENCE =
@@ -17,6 +25,11 @@ for (const [name, text] of CASES) {
     await bench('@amigo-labs/linkify-it (napi)', () => {
       matches(text)
     }).run()
+    if (wasm) {
+      await bench('@amigo-labs/linkify-it (wasm)', () => {
+        wasm.matches(text)
+      }).run()
+    }
     await bench('linkify-it', () => {
       upstream.match(text)
     }).run()

@@ -1,6 +1,14 @@
 import { test } from 'vitest'
 import upstream from 'jpeg-js'
 import { decode, encode } from '../index.js'
+// WASM is build output, not committed: run `pnpm build:wasm` to include it.
+let wasm: any = null
+try {
+  // @ts-expect-error — generated artifact path; not in source tree
+  wasm = await import('../wasm/pkg/amigo_jpeg_js_wasm.js')
+} catch {
+  console.warn('[bench] WASM artifact missing — run `pnpm build:wasm` to include WASM comparator')
+}
 
 // Photo-like RGBA: smooth gradients plus a little noise.
 function photo(w: number, h: number): Buffer {
@@ -26,6 +34,11 @@ for (const [name, width, height] of [['128×128', 128, 128], ['1024×768', 1024,
     await bench('@amigo-labs/jpeg-js (napi)', () => {
       decode(encoded)
     }).run()
+    if (wasm) {
+      await bench('@amigo-labs/jpeg-js (wasm)', () => {
+        wasm.decode(encoded)
+      }).run()
+    }
     await bench('jpeg-js', () => {
       upstream.decode(encoded)
     }).run()
@@ -34,6 +47,11 @@ for (const [name, width, height] of [['128×128', 128, 128], ['1024×768', 1024,
     await bench('@amigo-labs/jpeg-js (napi)', () => {
       encode(image, 80)
     }).run()
+    if (wasm) {
+      await bench('@amigo-labs/jpeg-js (wasm)', () => {
+        wasm.encodeRgba(image.data, width, height, 80)
+      }).run()
+    }
     await bench('jpeg-js', () => {
       upstream.encode(image, 80)
     }).run()

@@ -2,6 +2,14 @@ import * as zlib from 'node:zlib'
 import { test } from 'vitest'
 import { decompress as fzstdDecompress } from 'fzstd'
 import { compress, decompress } from '../index.js'
+// WASM is build output, not committed: run `pnpm build:wasm` to include it.
+let wasm: any = null
+try {
+  // @ts-expect-error — generated artifact path; not in source tree
+  wasm = await import('../wasm/pkg/amigo_zstd_wasm.js')
+} catch {
+  console.warn('[bench] WASM artifact missing — run `pnpm build:wasm` to include WASM comparator')
+}
 
 // node:zlib ships zstd since Node 22.15 and is the alternative every user
 // already has. @types/node may lag behind, hence the cast.
@@ -38,6 +46,11 @@ for (const [name, size] of [['1 KB', 1024], ['100 KB', 100 * 1024], ['1 MB', 102
     await bench('@amigo-labs/zstd (napi)', () => {
       decompress(packed)
     }).run()
+    if (wasm) {
+      await bench('@amigo-labs/zstd (wasm)', () => {
+        wasm.decompress(packed)
+      }).run()
+    }
     await bench('node:zlib (zstd)', () => {
       node.zstdDecompressSync(packed)
     }).run()

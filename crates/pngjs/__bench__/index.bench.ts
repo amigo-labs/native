@@ -1,6 +1,14 @@
 import { test } from 'vitest'
 import { PNG } from 'pngjs'
 import { read, write } from '../index.js'
+// WASM is build output, not committed: run `pnpm build:wasm` to include it.
+let wasm: any = null
+try {
+  // @ts-expect-error — generated artifact path; not in source tree
+  wasm = await import('../wasm/pkg/amigo_pngjs_wasm.js')
+} catch {
+  console.warn('[bench] WASM artifact missing — run `pnpm build:wasm` to include WASM comparator')
+}
 
 // Photo-like RGBA: smooth gradients plus a little noise.
 function photo(w: number, h: number): Buffer {
@@ -29,6 +37,11 @@ for (const [name, width, height] of [['128×128', 128, 128], ['1024×768', 1024,
     await bench('@amigo-labs/pngjs (napi)', () => {
       read(encoded)
     }).run()
+    if (wasm) {
+      await bench('@amigo-labs/pngjs (wasm)', () => {
+        wasm.decodeRgba(encoded)
+      }).run()
+    }
     await bench('pngjs', () => {
       PNG.sync.read(encoded)
     }).run()
@@ -37,6 +50,11 @@ for (const [name, width, height] of [['128×128', 128, 128], ['1024×768', 1024,
     await bench('@amigo-labs/pngjs (napi)', () => {
       write(image)
     }).run()
+    if (wasm) {
+      await bench('@amigo-labs/pngjs (wasm)', () => {
+        wasm.encodeRgba(image.data, width, height)
+      }).run()
+    }
     await bench('pngjs', () => {
       PNG.sync.write(png)
     }).run()
