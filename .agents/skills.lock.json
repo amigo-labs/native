@@ -2,7 +2,7 @@
   "$comment": "Written by .agents/sync.mjs. Do not edit.",
   "source": "https://github.com/amigo-labs/skills.git",
   "ref": "main",
-  "commit": "23bf90f8c31d802c64b0f9c2fa6a6238ac84ed0a",
+  "commit": "3c9d9c9b50d7f3b727425d0d96dbb60a235d191c",
   "files": {
     ".agents/sync.mjs": "bb7db4330b1ec67cd2adcf67650c66afeee446989c3636049f9ca07b9e957a70"
   },
