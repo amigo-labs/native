@@ -56,9 +56,9 @@ test('diff — diffLines 20 KB', async ({ bench }) => {
   }).run()
 })
 
-// Upstream is quadratic here (~11 s per call), and tinybench's default minimum
+// Upstream is quadratic here (10-20 s per call), and tinybench's default minimum
 // of 64 iterations would take a quarter of an hour.
-const LARGE_RUN = { time: 0, iterations: 3, warmupTime: 0, warmupIterations: 1 }
+const LARGE_RUN = { time: 0, iterations: 2, warmupTime: 0, warmupIterations: 0 }
 
 test('diff — diffLines 200 KB', async ({ bench }) => {
   await bench('@amigo-labs/diff (napi)', () => {
@@ -68,7 +68,7 @@ test('diff — diffLines 200 KB', async ({ bench }) => {
   await bench('diff', () => {
     jsdiff.diffLines(A_LARGE, B_LARGE)
   }).run(LARGE_RUN)
-})
+}, 180_000)
 
 test('diff — diffLinesToOffsets 20 KB (packed hot-path)', async ({ bench }) => {
   await bench('@amigo-labs/diff (napi) (offsets)', () => {
