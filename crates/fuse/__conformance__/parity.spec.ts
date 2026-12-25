@@ -13,8 +13,8 @@ const KEYS = [{ name: 'title' }, { name: 'author' }]
 describe('fuse — invariants', () => {
   it('searches every key, ignoring case', () => {
     const fuse = new Fuse(RECORDS, { keys: KEYS })
-    expect(fuse.search('JEEVES').map((r) => r.refIndex)).toEqual([2])
-    expect(fuse.search('scalzi').map((r) => r.refIndex)).toEqual([0])
+    expect(fuse.search('JEEVES')[0]?.refIndex).toBe(2)
+    expect(fuse.search('scalzi')[0]?.refIndex).toBe(0)
     expect(new Set(fuse.search('woodhouse').map((r) => r.refIndex))).toEqual(new Set([2, 3]))
   })
 
@@ -29,8 +29,9 @@ describe('fuse — invariants', () => {
     const fuse = new Fuse(RECORDS, { keys: KEYS, defaultLimit: 1 })
     expect(fuse.search('woodhouse')).toHaveLength(1)
     expect(fuse.search('woodhouse', 2)).toHaveLength(2)
-    const strict = new Fuse(RECORDS, { keys: KEYS, threshold: 0.1 }).search('the')
-    for (const r of strict) expect(r.score).toBeLessThanOrEqual(0.1)
+    const strict = new Fuse(RECORDS, { keys: KEYS, threshold: 0 })
+    expect(strict.search('jeevez')).toEqual([])
+    expect(strict.search('right ho jeeves').map((r) => r.refIndex)).toEqual([2])
   })
 
   it('accepts plain string records', () => {

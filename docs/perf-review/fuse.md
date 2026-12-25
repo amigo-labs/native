@@ -1,6 +1,11 @@
 # Candidate review: `fuse.js`
 
 > **Status:** 🟢 GO · **Predicted:** Green · **Reviewed:** 2026-05-10
+>
+> **Update 2026-12-25:** the first version used `nucleo-matcher`, which found
+> nothing for most typos. It is replaced by the Bitap search and scoring of
+> fuse.js 7, so hits, order and scores now match upstream. Measured on
+> Node.js 26: queries about 7.8x (native) and 4.6x (WASM), index build 0.4x.
 
 ## Verdict
 

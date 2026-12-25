@@ -206,7 +206,7 @@
       "name": "fuse",
       "title": "fuse",
       "category": "search",
-      "description": "Fuzzy text search index over JSON records, with weighted fields. SIMD-accelerated via nucleo-matcher.",
+      "description": "Fuzzy text search index over JSON records, with weighted fields. Same hits, order and scores as fuse.js.",
       "speedup": "5–20× expected vs fuse.js",
       "targets": [
         "node",

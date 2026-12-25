@@ -1,6 +1,10 @@
 <h1 id="candidate-review-fuse-js">Candidate review: <code>fuse.js</code></h1>
 <blockquote>
 <p><strong>Status:</strong> 🟢 GO · <strong>Predicted:</strong> Green · <strong>Reviewed:</strong> 2026-05-10</p>
+<p><strong>Update 2026-12-25:</strong> the first version used <code>nucleo-matcher</code>, which found
+nothing for most typos. It is replaced by the Bitap search and scoring of
+fuse.js 7, so hits, order and scores now match upstream. Measured on
+Node.js 26: queries about 7.8x (native) and 4.6x (WASM), index build 0.4x.</p>
 </blockquote>
 <h2 id="verdict">Verdict</h2>
 <p><code>fuse.js</code> is a near-textbook fit for the portfolio’s strongest

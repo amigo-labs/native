@@ -36,9 +36,7 @@ test('index build (1000 docs)', async ({ bench }) => {
   }).run()
 })
 
-// Single-term queries only: the matchers treat multi-word queries differently
-// (ours returns no hits where fuse.js does), so timing those says nothing.
-for (const [name, query] of [['exact word', 'garden'], ['typo', 'gardne']]) {
+for (const [name, query] of [['exact word', 'garden'], ['typo', 'gardne'], ['two words', 'garden silver']]) {
   test(`query, 1000 docs — ${name}`, async ({ bench }) => {
     await bench('@amigo-labs/fuse (napi)', () => {
       ours.search(query, 10)

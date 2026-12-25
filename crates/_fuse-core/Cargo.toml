@@ -10,5 +10,4 @@ workspace = true
 [lib]
 
 [dependencies]
-nucleo-matcher = "0.3"
 serde_json = "1"
