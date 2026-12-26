@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/amigo-labs/native/compare/zip@0.4.0...zip@0.4.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **jwt:** reject tokens without the expected aud, iss or sub; xlsx column order; dependencies ([bf246db](https://github.com/amigo-labs/native/commit/bf246db131bf86ee50d4180b970f53b60388baef))
+* **zip:** use the Node.js field names and byte arrays in the browser ([338234c](https://github.com/amigo-labs/native/commit/338234c6d08eb8d7cbe5c1e7e1ec970049be11f8))
+
 ## [0.4.0](https://github.com/amigo-labs/amigo-native/compare/zip@0.3.0...zip@0.4.0) (2026-10-02)
 
 
