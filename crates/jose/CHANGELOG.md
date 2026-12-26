@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.3.2](https://github.com/amigo-labs/native/compare/jose@0.3.1...jose@0.3.2) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* move the documentation site to amigo-labs.dev/native
+* archive the eleven packages below a 1.5x native speed-up
+
+### Bug Fixes
+
+* **jose:** update ed25519-dalek to 3 (RUSTSEC-2026-0620) ([26f378c](https://github.com/amigo-labs/native/commit/26f378c7f2777b68a187bebe11efdf11d7bf70a6))
+* **jwt:** reject tokens without the expected aud, iss or sub; xlsx column order; dependencies ([bf246db](https://github.com/amigo-labs/native/commit/bf246db131bf86ee50d4180b970f53b60388baef))
+
+
+### Documentation
+
+* move the documentation site to amigo-labs.dev/native ([0abb6bf](https://github.com/amigo-labs/native/commit/0abb6bf767e808b12e81e6fcbfa252fa2ba30ff8))
+* **web:** make native.amigo-labs.dev the package documentation ([6407ec2](https://github.com/amigo-labs/native/commit/6407ec2e4761da9a973f44d3e49950ac3bdd9c08))
+
+
+### Miscellaneous
+
+* archive the eleven packages below a 1.5x native speed-up ([77ce441](https://github.com/amigo-labs/native/commit/77ce44132df35ca7f23f7e7c3437f6a287c1de46))
+
 ## [0.3.1](https://github.com/amigo-labs/amigo-native/compare/jose@0.3.0...jose@0.3.1) (2026-10-04)
 
 
