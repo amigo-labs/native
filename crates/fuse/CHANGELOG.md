@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.5.0](https://github.com/amigo-labs/native/compare/fuse@0.4.0...fuse@0.5.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* **fuse:** scores and the effect of threshold follow fuse.js; a key weight must be positive.
+
+### Bug Fixes
+
+* **fuse:** return the same hits, order and scores as fuse.js ([2f6bcbe](https://github.com/amigo-labs/native/commit/2f6bcbef462ad0955db08e38b4407af1879936e0))
+* **jwt:** reject tokens without the expected aud, iss or sub; xlsx column order; dependencies ([bf246db](https://github.com/amigo-labs/native/commit/bf246db131bf86ee50d4180b970f53b60388baef))
+
+
+### Documentation
+
+* migration notes for fuse and jimp ([9495462](https://github.com/amigo-labs/native/commit/949546242997140a86a5a29b14d9aafc76a8eedf))
+
 ## [0.4.0](https://github.com/amigo-labs/amigo-native/compare/fuse@0.3.0...fuse@0.4.0) (2026-10-02)
 
 
