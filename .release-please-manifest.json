@@ -20,7 +20,7 @@
   "crates/sentences": "0.3.0",
   "crates/slugify": "0.4.0",
   "crates/stemmer": "0.3.0",
-  "crates/svgo": "0.4.0",
+  "crates/svgo": "0.4.1",
   "crates/turndown": "0.3.0",
   "crates/xlsx": "0.3.0",
   "crates/zip": "0.4.0"
