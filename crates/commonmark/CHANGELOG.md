@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.4.1](https://github.com/amigo-labs/native/compare/commonmark@0.4.0...commonmark@0.4.1) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* move the documentation site to amigo-labs.dev/native
+
+### Bug Fixes
+
+* **jwt:** reject tokens without the expected aud, iss or sub; xlsx column order; dependencies ([bf246db](https://github.com/amigo-labs/native/commit/bf246db131bf86ee50d4180b970f53b60388baef))
+
+
+### Documentation
+
+* move the documentation site to amigo-labs.dev/native ([0abb6bf](https://github.com/amigo-labs/native/commit/0abb6bf767e808b12e81e6fcbfa252fa2ba30ff8))
+* **web:** make native.amigo-labs.dev the package documentation ([6407ec2](https://github.com/amigo-labs/native/commit/6407ec2e4761da9a973f44d3e49950ac3bdd9c08))
+
 ## [0.4.0](https://github.com/amigo-labs/amigo-native/compare/commonmark@0.3.0...commonmark@0.4.0) (2026-10-02)
 
 
