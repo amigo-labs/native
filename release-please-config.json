@@ -5,6 +5,7 @@
   "include-component-in-tag": true,
   "include-v-in-tag": false,
   "separate-pull-requests": true,
+  "bump-minor-pre-major": true,
   "pull-request-header": "Automated release proposed by release-please. Merging this PR creates the per-crate tag and triggers the npm publish workflow.",
   "bootstrap-sha": "e8478c226c1c9bc5731d890e937625495f0e3e19",
   "changelog-sections": [
@@ -36,6 +37,7 @@
     "crates/commonmark": {
       "package-name": "@amigo-labs/commonmark",
       "component": "commonmark",
+      "release-as": "0.4.1",
       "extra-files": [
         {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
         {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},
@@ -153,6 +155,7 @@
     "crates/jose": {
       "package-name": "@amigo-labs/jose",
       "component": "jose",
+      "release-as": "0.3.2",
       "extra-files": [
         {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
         {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},
@@ -244,6 +247,7 @@
     "crates/sanitize-html": {
       "package-name": "@amigo-labs/sanitize-html",
       "component": "sanitize-html",
+      "release-as": "0.5.1",
       "extra-files": [
         {"type":"toml","path":"Cargo.toml","jsonpath":"$.package.version"},
         {"type":"json","path":"npm/darwin-arm64/package.json","jsonpath":"$.version"},
