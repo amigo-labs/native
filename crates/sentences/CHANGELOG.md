@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/amigo-labs/native/compare/sentences@0.3.0...sentences@0.3.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **jwt:** reject tokens without the expected aud, iss or sub; xlsx column order; dependencies ([bf246db](https://github.com/amigo-labs/native/commit/bf246db131bf86ee50d4180b970f53b60388baef))
+
 ## [0.3.0](https://github.com/amigo-labs/amigo-native/compare/sentences@0.2.0...sentences@0.3.0) (2026-07-21)
 
 
