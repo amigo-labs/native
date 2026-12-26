@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/amigo-labs/native/compare/pngjs@0.4.0...pngjs@0.4.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **jwt:** reject tokens without the expected aud, iss or sub; xlsx column order; dependencies ([bf246db](https://github.com/amigo-labs/native/commit/bf246db131bf86ee50d4180b970f53b60388baef))
+* **pngjs:** decode palette, 16-bit and tRNS images, honour deflateLevel ([4a93b5b](https://github.com/amigo-labs/native/commit/4a93b5bda35f076f6cfed5f340ef626b1a325e0d))
+
 ## [0.4.0](https://github.com/amigo-labs/amigo-native/compare/pngjs@0.3.0...pngjs@0.4.0) (2026-10-02)
 
 
