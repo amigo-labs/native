@@ -9,7 +9,7 @@
   "crates/graph-layout": "0.4.0",
   "crates/fuse": "0.4.0",
   "crates/jimp": "0.2.0",
-  "crates/jose": "0.3.1",
+  "crates/jose": "0.3.2",
   "crates/jpeg-js": "0.4.0",
   "crates/language-detect": "0.4.0",
   "crates/minisearch": "0.4.0",
