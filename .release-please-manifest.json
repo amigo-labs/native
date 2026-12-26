@@ -7,7 +7,7 @@
   "crates/file-type": "0.3.0",
   "crates/force-layout": "0.4.0",
   "crates/graph-layout": "0.4.0",
-  "crates/fuse": "0.4.0",
+  "crates/fuse": "0.5.0",
   "crates/jimp": "0.2.0",
   "crates/jose": "0.3.1",
   "crates/jpeg-js": "0.4.0",
