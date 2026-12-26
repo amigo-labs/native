@@ -567,7 +567,7 @@
       "title": "Slugify",
       "category": "text",
       "description": "Unicode-aware slugification. Wraps deunicode + unicode-normalization.",
-      "speedup": "2.9–5.9× faster",
+      "speedup": "2.6–5.8× faster",
       "targets": [
         "node",
         "browser"
@@ -578,14 +578,9 @@
       "perfReviewUrl": "https://github.com/amigo-labs/native/blob/main/docs/perf-review/slugify.md",
       "speedupDetails": {
         "napi": {
-          "label": "2.9–5.9× faster",
-          "hz": 481509,
-          "vsJs": 3
-        },
-        "wasm": {
-          "label": "1.65–3.4× faster",
-          "hz": 278466,
-          "vsJs": 1.77
+          "label": "2.6–5.8× faster",
+          "hz": 632943,
+          "vsJs": 2.75
         }
       }
     },

@@ -1,9 +1,9 @@
 {
   "crate": "slugify",
-  "generatedAt": "2026-12-25T22:58:07.204Z",
-  "commit": "9495462",
+  "generatedAt": "2026-12-26T19:03:39.349Z",
+  "commit": "3ea8a6a",
   "runner": "linux-x64",
-  "nodeVersion": "v26.15.1",
+  "nodeVersion": "v24.24.0",
   "suites": [
     {
       "file": "crates/slugify/__bench__/index.bench.ts",
@@ -11,21 +11,15 @@
       "entries": [
         {
           "name": "@amigo-labs/slugify (napi)",
-          "hz": 1815654.59,
-          "rme": 0.17,
-          "samples": 1815655
-        },
-        {
-          "name": "@amigo-labs/slugify (wasm)",
-          "hz": 997369.97,
-          "rme": 0.29,
-          "samples": 997370
+          "hz": 2370363.29,
+          "rme": 0.1,
+          "samples": 2370364
         },
         {
           "name": "slugify (npm)",
-          "hz": 604947.91,
-          "rme": 0.65,
-          "samples": 604948
+          "hz": 862162.22,
+          "rme": 0.06,
+          "samples": 862163
         }
       ]
     },
@@ -35,21 +29,15 @@
       "entries": [
         {
           "name": "@amigo-labs/slugify (napi)",
-          "hz": 165143.61,
-          "rme": 0.25,
-          "samples": 165149
-        },
-        {
-          "name": "@amigo-labs/slugify (wasm)",
-          "hz": 95108.78,
-          "rme": 0.29,
-          "samples": 95109
+          "hz": 226670.04,
+          "rme": 0.1,
+          "samples": 226671
         },
         {
           "name": "slugify (npm)",
-          "hz": 28018.89,
-          "rme": 0.63,
-          "samples": 28019
+          "hz": 39053.07,
+          "rme": 0.27,
+          "samples": 39054
         }
       ]
     },
@@ -59,21 +47,15 @@
       "entries": [
         {
           "name": "@amigo-labs/slugify (napi)",
-          "hz": 372320.83,
-          "rme": 0.18,
-          "samples": 372321
-        },
-        {
-          "name": "@amigo-labs/slugify (wasm)",
-          "hz": 227636.25,
-          "rme": 0.21,
-          "samples": 227637
+          "hz": 471936.82,
+          "rme": 0.07,
+          "samples": 471937
         },
         {
           "name": "slugify (npm)",
-          "hz": 128891.5,
-          "rme": 0.52,
-          "samples": 128892
+          "hz": 180532.65,
+          "rme": 0.63,
+          "samples": 180533
         }
       ]
     }

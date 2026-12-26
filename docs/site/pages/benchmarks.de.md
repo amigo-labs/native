@@ -310,19 +310,19 @@ Gemessen mit Node.js 26.15.1 am 25.12.2026.
 
 ## slugify
 
-**Median:** Nativ 3 ×, WASM 1,77 × · [npm](https://www.npmjs.com/package/@amigo-labs/slugify) · [README](https://github.com/amigo-labs/native/blob/main/crates/slugify/README.md) · [Perf-Review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/slugify.md)
+**Median:** Nativ 2,75 × · [npm](https://www.npmjs.com/package/@amigo-labs/slugify) · [README](https://github.com/amigo-labs/native/blob/main/crates/slugify/README.md) · [Perf-Review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/slugify.md)
 
 <div style="overflow-x: auto; contain: inline-size">
 
 | Szenario | Nativ | WASM | Schnellste Alternative |
 |:---|---:|---:|:---|
-| slugify - short ASCII (20 chars) | 1.820.000 (3 ×) | 997.000 (1,65 ×) | slugify (npm): 605.000 |
-| slugify - long ASCII (500 chars) | 165.000 (5,89 ×) | 95.100 (3,39 ×) | slugify (npm): 28.000 |
-| slugify - unicode heavy | 372.000 (2,89 ×) | 228.000 (1,77 ×) | slugify (npm): 129.000 |
+| slugify - short ASCII (20 chars) | 2.370.000 (2,75 ×) | – | slugify (npm): 862.000 |
+| slugify - long ASCII (500 chars) | 227.000 (5,8 ×) | – | slugify (npm): 39.100 |
+| slugify - unicode heavy | 472.000 (2,61 ×) | – | slugify (npm): 181.000 |
 
 </div>
 
-Gemessen mit Node.js 26.15.1 am 25.12.2026.
+Gemessen mit Node.js 24.24.0 am 26.12.2026.
 
 ## stemmer
 

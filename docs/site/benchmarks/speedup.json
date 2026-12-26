@@ -110,7 +110,7 @@
         },
         {
           "name": "slugify",
-          "value": 3,
+          "value": 2.75,
           "own": true
         },
         {
@@ -244,11 +244,6 @@
         {
           "name": "bm25",
           "value": 2.01,
-          "own": true
-        },
-        {
-          "name": "slugify",
-          "value": 1.77,
           "own": true
         },
         {

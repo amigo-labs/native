@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-25",
-  "nodeVersion": "v26.15.1",
+  "generatedAt": "2026-12-26",
+  "nodeVersion": "v24.24.0",
   "platform": "linux x64",
   "benchmarks": {
     "suites": [
@@ -2308,21 +2308,15 @@
         "entries": [
           {
             "name": "@amigo-labs/slugify (napi)",
-            "hz": 1815654.59,
-            "rme": 0.17,
-            "samples": 1815655
-          },
-          {
-            "name": "@amigo-labs/slugify (wasm)",
-            "hz": 997369.97,
-            "rme": 0.29,
-            "samples": 997370
+            "hz": 2370363.29,
+            "rme": 0.1,
+            "samples": 2370364
           },
           {
             "name": "slugify (npm)",
-            "hz": 604947.91,
-            "rme": 0.65,
-            "samples": 604948
+            "hz": 862162.22,
+            "rme": 0.06,
+            "samples": 862163
           }
         ]
       },
@@ -2332,21 +2326,15 @@
         "entries": [
           {
             "name": "@amigo-labs/slugify (napi)",
-            "hz": 165143.61,
-            "rme": 0.25,
-            "samples": 165149
-          },
-          {
-            "name": "@amigo-labs/slugify (wasm)",
-            "hz": 95108.78,
-            "rme": 0.29,
-            "samples": 95109
+            "hz": 226670.04,
+            "rme": 0.1,
+            "samples": 226671
           },
           {
             "name": "slugify (npm)",
-            "hz": 28018.89,
-            "rme": 0.63,
-            "samples": 28019
+            "hz": 39053.07,
+            "rme": 0.27,
+            "samples": 39054
           }
         ]
       },
@@ -2356,21 +2344,15 @@
         "entries": [
           {
             "name": "@amigo-labs/slugify (napi)",
-            "hz": 372320.83,
-            "rme": 0.18,
-            "samples": 372321
-          },
-          {
-            "name": "@amigo-labs/slugify (wasm)",
-            "hz": 227636.25,
-            "rme": 0.21,
-            "samples": 227637
+            "hz": 471936.82,
+            "rme": 0.07,
+            "samples": 471937
           },
           {
             "name": "slugify (npm)",
-            "hz": 128891.5,
-            "rme": 0.52,
-            "samples": 128892
+            "hz": 180532.65,
+            "rme": 0.63,
+            "samples": 180533
           }
         ]
       },
@@ -3169,21 +3151,6 @@
     ]
   },
   "sizes": {
-    "argon2": {
-      "@amigo-labs/argon2": {
-        "installSize": 491839,
-        "type": "binary+shim",
-        "napi": 491839
-      },
-      "argon2": {
-        "installSize": 1318230,
-        "type": "node_modules"
-      },
-      "hash-wasm": {
-        "installSize": 1800356,
-        "type": "node_modules"
-      }
-    },
     "bm25": {
       "@amigo-labs/bm25": {
         "installSize": 25017,
@@ -3195,7 +3162,7 @@
         "type": "node_modules"
       },
       "okapibm25": {
-        "installSize": 70524,
+        "installSize": 82655,
         "type": "node_modules"
       }
     },
@@ -3210,7 +3177,7 @@
         "type": "node_modules"
       },
       "markdown-it": {
-        "installSize": 1495818,
+        "installSize": 1495923,
         "type": "node_modules"
       }
     },
@@ -3251,17 +3218,6 @@
         "type": "node_modules"
       }
     },
-    "encoding": {
-      "@amigo-labs/encoding": {
-        "installSize": 3852,
-        "type": "binary+shim",
-        "napi": 3852
-      },
-      "iconv-lite": {
-        "installSize": 391630,
-        "type": "node_modules"
-      }
-    },
     "file-type": {
       "@amigo-labs/file-type": {
         "installSize": 25017,
@@ -3269,7 +3225,7 @@
         "napi": 25017
       },
       "file-type": {
-        "installSize": 311979,
+        "installSize": 328907,
         "type": "node_modules"
       }
     },
@@ -3280,7 +3236,7 @@
         "napi": 25658
       },
       "d3-force": {
-        "installSize": 168528,
+        "installSize": 118230,
         "type": "node_modules"
       }
     },
@@ -3310,18 +3266,7 @@
         "type": "node_modules"
       },
       "@dagrejs/dagre": {
-        "installSize": 1886329,
-        "type": "node_modules"
-      }
-    },
-    "inflate": {
-      "@amigo-labs/inflate": {
-        "installSize": 25518,
-        "type": "binary+shim",
-        "napi": 25518
-      },
-      "pako": {
-        "installSize": 1641188,
+        "installSize": 1945236,
         "type": "node_modules"
       }
     },
@@ -3332,7 +3277,7 @@
         "napi": 24772
       },
       "jimp": {
-        "installSize": 28499783,
+        "installSize": 29209314,
         "type": "node_modules"
       }
     },
@@ -3358,17 +3303,6 @@
         "type": "node_modules"
       }
     },
-    "jwt": {
-      "@amigo-labs/jwt": {
-        "installSize": 25740,
-        "type": "binary+shim",
-        "napi": 25740
-      },
-      "jsonwebtoken": {
-        "installSize": 309089,
-        "type": "node_modules"
-      }
-    },
     "language-detect": {
       "@amigo-labs/language-detect": {
         "installSize": 26668,
@@ -3380,17 +3314,6 @@
         "type": "node_modules"
       }
     },
-    "linkify-it": {
-      "@amigo-labs/linkify-it": {
-        "installSize": 25183,
-        "type": "binary+shim",
-        "napi": 25183
-      },
-      "linkify-it": {
-        "installSize": 69380,
-        "type": "node_modules"
-      }
-    },
     "minisearch": {
       "@amigo-labs/minisearch": {
         "installSize": 25857,
@@ -3398,7 +3321,7 @@
         "napi": 25857
       },
       "minisearch": {
-        "installSize": 826900,
+        "installSize": 857636,
         "type": "node_modules"
       }
     },
@@ -3409,7 +3332,7 @@
         "napi": 24833
       },
       "pdfkit": {
-        "installSize": 22303137,
+        "installSize": 11129440,
         "type": "node_modules"
       }
     },
@@ -3424,22 +3347,11 @@
         "type": "node_modules"
       }
     },
-    "pixelmatch": {
-      "@amigo-labs/pixelmatch": {
-        "installSize": 25222,
-        "type": "binary+shim",
-        "napi": 25222
-      },
-      "pixelmatch": {
-        "installSize": 670368,
-        "type": "node_modules"
-      }
-    },
     "pngjs": {
       "@amigo-labs/pngjs": {
-        "installSize": 24926,
+        "installSize": 24908,
         "type": "binary+shim",
-        "napi": 24926
+        "napi": 24908
       },
       "pngjs": {
         "installSize": 650529,
@@ -3457,11 +3369,11 @@
         "napi": 25648
       },
       "sanitize-html": {
-        "installSize": 1599361,
+        "installSize": 1621754,
         "type": "node_modules"
       },
       "isomorphic-dompurify": {
-        "installSize": 15511702,
+        "installSize": 14767483,
         "type": "node_modules"
       }
     },
@@ -3472,15 +3384,15 @@
         "napi": 25756
       },
       "sbd": {
-        "installSize": 2241187,
+        "installSize": 2530098,
         "type": "node_modules"
       }
     },
     "slugify": {
       "@amigo-labs/slugify": {
-        "installSize": 24553,
+        "installSize": 1059549,
         "type": "binary+shim",
-        "napi": 24553
+        "napi": 1059549
       },
       "slugify": {
         "installSize": 21283,
@@ -3494,7 +3406,7 @@
         "napi": 25618
       },
       "natural": {
-        "installSize": 65346619,
+        "installSize": 65568195,
         "type": "node_modules"
       }
     },
@@ -3505,33 +3417,7 @@
         "napi": 25049
       },
       "svgo": {
-        "installSize": 6891869,
-        "type": "node_modules"
-      }
-    },
-    "text-splitters": {
-      "@amigo-labs/text-splitters": {
-        "installSize": 25947,
-        "type": "binary+shim",
-        "napi": 25947
-      },
-      "@langchain/textsplitters": {
-        "installSize": 40178791,
-        "type": "node_modules"
-      }
-    },
-    "tldts": {
-      "@amigo-labs/tldts": {
-        "installSize": 25507,
-        "type": "binary+shim",
-        "napi": 25507
-      },
-      "tldts": {
-        "installSize": 3350518,
-        "type": "node_modules"
-      },
-      "psl": {
-        "installSize": 461812,
+        "installSize": 6917426,
         "type": "node_modules"
       }
     },
@@ -3542,26 +3428,7 @@
         "napi": 24983
       },
       "turndown": {
-        "installSize": 7929217,
-        "type": "node_modules"
-      }
-    },
-    "typst": {
-      "@amigo-labs/typst": {
-        "installSize": 24836,
-        "type": "binary+shim",
-        "napi": 24836
-      },
-      "typst (CLI)": {
-        "installSize": null,
-        "type": "node_modules"
-      },
-      "puppeteer": {
-        "installSize": 24386495,
-        "type": "node_modules"
-      },
-      "pdfmake": {
-        "installSize": 35924358,
+        "installSize": 775097,
         "type": "node_modules"
       }
     },
@@ -3576,22 +3443,7 @@
         "type": "node_modules"
       },
       "exceljs": {
-        "installSize": 34861211,
-        "type": "node_modules"
-      }
-    },
-    "xxhash": {
-      "@amigo-labs/xxhash": {
-        "installSize": 25963,
-        "type": "binary+shim",
-        "napi": 25963
-      },
-      "xxhash-wasm": {
-        "installSize": 139021,
-        "type": "node_modules"
-      },
-      "xxhashjs": {
-        "installSize": 307881,
+        "installSize": 34866748,
         "type": "node_modules"
       }
     },
@@ -3607,21 +3459,6 @@
       },
       "adm-zip": {
         "installSize": 121920,
-        "type": "node_modules"
-      }
-    },
-    "zstd": {
-      "@amigo-labs/zstd": {
-        "installSize": 25026,
-        "type": "binary+shim",
-        "napi": 25026
-      },
-      "@mongodb-js/zstd": {
-        "installSize": 1248737,
-        "type": "node_modules"
-      },
-      "fzstd": {
-        "installSize": 65481,
         "type": "node_modules"
       }
     }
