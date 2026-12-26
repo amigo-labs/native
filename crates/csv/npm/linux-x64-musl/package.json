@@ -1,6 +1,6 @@
 {
   "name": "@amigo-labs/csv-linux-x64-musl",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "os": [
     "linux"
   ],
