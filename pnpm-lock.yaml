@@ -114,8 +114,8 @@ importers:
         specifier: ^4.11.1
         version: 4.11.1
       okapibm25:
-        specifier: ^1.4.1
-        version: 1.4.1
+        specifier: ^2.2.0
+        version: 2.2.0
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.5.1))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -2962,8 +2962,8 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
-  okapibm25@1.4.1:
-    resolution: {integrity: sha512-UHmeH4MAtZXGFVncwbY7pfFvDVNxpsyM3W66aGPU0SHj1+ld59ty+9lJ0ifcrcnPUl1XdYoDgb06ObyCnpTs3g==}
+  okapibm25@2.2.0:
+    resolution: {integrity: sha512-9nA8cUY05+BETwo2nt82gGJLOJqBieRP52haTUClpNVbEzQ64LGN2a6BVv2B+w++dn34XYed7BmHNyw2vqqBGg==}
 
   omggif@1.0.10:
     resolution: {integrity: sha512-LMJTtvgc/nugXj0Vcrrs68Mn2D1r0zf630VNtqtpI1FEO7e+O9FP4gqs9AcnBaSEeoHIPm28u6qgPR0oyEpGSw==}
@@ -6057,7 +6057,7 @@ snapshots:
 
   obug@3.0.0: {}
 
-  okapibm25@1.4.1: {}
+  okapibm25@2.2.0: {}
 
   omggif@1.0.10: {}
 
