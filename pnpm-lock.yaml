@@ -282,8 +282,8 @@ importers:
         specifier: ^4.11.1
         version: 4.11.1
       jose:
-        specifier: ^5.10.0
-        version: 5.10.0
+        specifier: ^6.3.1
+        version: 6.3.1
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@2.5.1))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -2560,8 +2560,8 @@ packages:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
 
-  jose@5.10.0:
-    resolution: {integrity: sha512-s+3Al/p9g32Iq+oqXxkW//7jk2Vig6FF1CFqzVXoTUXt2qz89YWbL+OwS17NFYEvxC35n0FKeGO2LGYSxeM2Gg==}
+  jose@6.3.1:
+    resolution: {integrity: sha512-mk93iX+xGxYGLrE4ClUZQ7ejfBIr6BO8ZZJ0/sFHlMAA1lJJRkVTN1eOOf+OWHvX6d0yEAixxyPOE7P6oZhOEg==}
 
   jpeg-js@0.4.4:
     resolution: {integrity: sha512-WZzeDOEtTOBK4Mdsar0IqEU5sMr3vSV2RqkAIzUEV2BHnUfKGyswWFPFwK5EeDo93K3FohSHbLAjj0s1Wzd+dg==}
@@ -5614,7 +5614,7 @@ snapshots:
   jiti@2.7.0:
     optional: true
 
-  jose@5.10.0: {}
+  jose@6.3.1: {}
 
   jpeg-js@0.4.4: {}
 
