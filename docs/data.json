@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26",
+  "generatedAt": "2026-12-29",
   "nodeVersion": "v24.24.0",
   "platform": "linux x64",
   "benchmarks": {
@@ -1336,15 +1336,15 @@
         "entries": [
           {
             "name": "@amigo-labs/jose",
-            "hz": 700130.43,
-            "rme": 0.27,
-            "samples": 2100392
+            "hz": 641917.48,
+            "rme": 0.1,
+            "samples": 1925753
           },
           {
             "name": "jose (panva, pure JS)",
-            "hz": 300282.9,
-            "rme": 3.94,
-            "samples": 900849
+            "hz": 27952.98,
+            "rme": 0.34,
+            "samples": 83859
           }
         ]
       },
@@ -1354,15 +1354,15 @@
         "entries": [
           {
             "name": "@amigo-labs/jose",
-            "hz": 594980.41,
-            "rme": 0.16,
-            "samples": 1784942
+            "hz": 525105.31,
+            "rme": 0.08,
+            "samples": 1575316
           },
           {
             "name": "jose (panva, pure JS)",
-            "hz": 196836.65,
-            "rme": 5.23,
-            "samples": 590518
+            "hz": 29158.68,
+            "rme": 0.18,
+            "samples": 87477
           }
         ]
       },
@@ -1372,15 +1372,15 @@
         "entries": [
           {
             "name": "@amigo-labs/jose",
-            "hz": 56169.14,
-            "rme": 0.11,
-            "samples": 168508
+            "hz": 54827.89,
+            "rme": 0.07,
+            "samples": 164484
           },
           {
             "name": "jose (panva, pure JS) — generateKeyPair Ed25519 + exportJWK",
-            "hz": 10318.77,
-            "rme": 1.37,
-            "samples": 30957
+            "hz": 12681.24,
+            "rme": 0.59,
+            "samples": 38044
           }
         ]
       },
@@ -3177,7 +3177,7 @@
         "type": "node_modules"
       },
       "markdown-it": {
-        "installSize": 1495923,
+        "installSize": 1496538,
         "type": "node_modules"
       }
     },
@@ -3277,15 +3277,15 @@
         "napi": 24772
       },
       "jimp": {
-        "installSize": 29209314,
+        "installSize": 29051261,
         "type": "node_modules"
       }
     },
     "jose": {
       "@amigo-labs/jose": {
-        "installSize": 24878,
+        "installSize": 570514,
         "type": "binary+shim",
-        "napi": 24878
+        "napi": 570514
       },
       "jose": {
         "installSize": 550530,
@@ -3373,7 +3373,7 @@
         "type": "node_modules"
       },
       "isomorphic-dompurify": {
-        "installSize": 14767483,
+        "installSize": 14801774,
         "type": "node_modules"
       }
     },
@@ -3390,9 +3390,9 @@
     },
     "slugify": {
       "@amigo-labs/slugify": {
-        "installSize": 1059549,
+        "installSize": 24553,
         "type": "binary+shim",
-        "napi": 1059549
+        "napi": 24553
       },
       "slugify": {
         "installSize": 21283,
@@ -3406,7 +3406,7 @@
         "napi": 25618
       },
       "natural": {
-        "installSize": 65568195,
+        "installSize": 65576927,
         "type": "node_modules"
       }
     },
@@ -3443,7 +3443,7 @@
         "type": "node_modules"
       },
       "exceljs": {
-        "installSize": 34866748,
+        "installSize": 34880606,
         "type": "node_modules"
       }
     },

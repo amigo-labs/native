@@ -34,6 +34,11 @@
           "own": true
         },
         {
+          "name": "jose",
+          "value": 18.01,
+          "own": true
+        },
+        {
           "name": "svgo",
           "value": 16.6,
           "own": true
@@ -96,11 +101,6 @@
         {
           "name": "deepmerge",
           "value": 4.18,
-          "own": true
-        },
-        {
-          "name": "jose",
-          "value": 3.02,
           "own": true
         },
         {

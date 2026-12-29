@@ -1,9 +1,9 @@
 {
   "crate": "jose",
-  "generatedAt": "2026-12-25T22:58:07.204Z",
-  "commit": "9495462",
+  "generatedAt": "2026-12-29T00:01:45.901Z",
+  "commit": "ed86f66",
   "runner": "linux-x64",
-  "nodeVersion": "v26.15.1",
+  "nodeVersion": "v24.24.0",
   "suites": [
     {
       "file": "crates/jose/__bench__/index.bench.ts",
@@ -11,15 +11,15 @@
       "entries": [
         {
           "name": "@amigo-labs/jose",
-          "hz": 700130.43,
-          "rme": 0.27,
-          "samples": 2100392
+          "hz": 641917.48,
+          "rme": 0.1,
+          "samples": 1925753
         },
         {
           "name": "jose (panva, pure JS)",
-          "hz": 300282.9,
-          "rme": 3.94,
-          "samples": 900849
+          "hz": 27952.98,
+          "rme": 0.34,
+          "samples": 83859
         }
       ]
     },
@@ -29,15 +29,15 @@
       "entries": [
         {
           "name": "@amigo-labs/jose",
-          "hz": 594980.41,
-          "rme": 0.16,
-          "samples": 1784942
+          "hz": 525105.31,
+          "rme": 0.08,
+          "samples": 1575316
         },
         {
           "name": "jose (panva, pure JS)",
-          "hz": 196836.65,
-          "rme": 5.23,
-          "samples": 590518
+          "hz": 29158.68,
+          "rme": 0.18,
+          "samples": 87477
         }
       ]
     },
@@ -47,15 +47,15 @@
       "entries": [
         {
           "name": "@amigo-labs/jose",
-          "hz": 56169.14,
-          "rme": 0.11,
-          "samples": 168508
+          "hz": 54827.89,
+          "rme": 0.07,
+          "samples": 164484
         },
         {
           "name": "jose (panva, pure JS) — generateKeyPair Ed25519 + exportJWK",
-          "hz": 10318.77,
-          "rme": 1.37,
-          "samples": 30957
+          "hz": 12681.24,
+          "rme": 0.59,
+          "samples": 38044
         }
       ]
     }

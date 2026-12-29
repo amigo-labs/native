@@ -330,7 +330,7 @@
       "title": "JOSE",
       "category": "crypto",
       "description": "Ed25519 JWK generation and RFC 7638 thumbprints. JWE roadmap.",
-      "speedup": "2.3–5.4× faster",
+      "speedup": "4.3–23× faster",
       "targets": [
         "node"
       ],
@@ -340,9 +340,9 @@
       "perfReviewUrl": "https://github.com/amigo-labs/native/blob/main/docs/perf-review/jose.md",
       "speedupDetails": {
         "napi": {
-          "label": "2.3–5.4× faster",
-          "hz": 286018,
-          "vsJs": 3.02
+          "label": "4.3–23× faster",
+          "hz": 264388,
+          "vsJs": 18.01
         }
       }
     },

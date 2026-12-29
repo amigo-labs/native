@@ -166,19 +166,19 @@ Measured with Node.js 26.15.1 on 25 Dec 2026.
 
 ## jose
 
-**Median:** Native 3.02 × · [npm](https://www.npmjs.com/package/@amigo-labs/jose) · [README](https://github.com/amigo-labs/native/blob/main/crates/jose/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/jose.md)
+**Median:** Native 18 × · [npm](https://www.npmjs.com/package/@amigo-labs/jose) · [README](https://github.com/amigo-labs/native/blob/main/crates/jose/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/jose.md)
 
 <div style="overflow-x: auto; contain: inline-size">
 
 | Scenario | Native | WASM | Fastest alternative |
 |:---|---:|---:|:---|
-| jwkThumbprint - Ed25519 | 700,000 (2.33 ×) | – | jose (panva, pure JS): 300,000 |
-| jwkThumbprint - RSA-2048 | 595,000 (3.02 ×) | – | jose (panva, pure JS): 197,000 |
-| generateEd25519KeyPair | 56,200 (5.44 ×) | – | jose (panva, pure JS) — generateKeyPair Ed25519 + exportJWK: 10,300 |
+| jwkThumbprint - Ed25519 | 642,000 (23 ×) | – | jose (panva, pure JS): 28,000 |
+| jwkThumbprint - RSA-2048 | 525,000 (18 ×) | – | jose (panva, pure JS): 29,200 |
+| generateEd25519KeyPair | 54,800 (4.32 ×) | – | jose (panva, pure JS) — generateKeyPair Ed25519 + exportJWK: 12,700 |
 
 </div>
 
-Measured with Node.js 26.15.1 on 25 Dec 2026.
+Measured with Node.js 24.24.0 on 29 Dec 2026.
 
 ## jpeg-js
 
