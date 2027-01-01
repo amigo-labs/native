@@ -80,7 +80,7 @@ interface CellValue {
 
 ## Scope
 
-- Read `.xlsx` and `.xls`.
+- Read `.xlsx` (not the older `.xls`).
 - Write `.xlsx`.
 - String / number / boolean / date / empty cells.
 - Multi-sheet workbooks.

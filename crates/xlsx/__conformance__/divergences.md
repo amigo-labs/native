@@ -9,7 +9,8 @@ writing. Neither implements the full SpreadsheetML (Ecma-376) spec
 ## Scope
 
 **Covered**:
-- Read: .xlsx, .xls (calamine supports both).
+- Read: .xlsx only. calamine could read .xls too, but the crate opens every
+  buffer as .xlsx and returns an error for anything else.
 - Write: .xlsx only.
 - Cell types: string, number, boolean, date, empty.
 - Multi-sheet workbooks.

@@ -9,40 +9,61 @@ use serde_json::{Map as JsonMap, Value};
 
 const FORBIDDEN: &[&str] = &["__proto__", "constructor", "prototype"];
 
+/// Merges `source` into `target`. Keys that reach a prototype are left out at
+/// every depth, of both: setting `__proto__` on the result object changes its
+/// prototype.
 pub fn merge(target: Value, source: Value, array_merge: &str) -> Value {
+    merge_clean(without_forbidden(target), source, array_merge)
+}
+
+fn without_forbidden(value: Value) -> Value {
+    match value {
+        Value::Object(map) => Value::Object(
+            map.into_iter()
+                .filter(|(k, _)| !FORBIDDEN.contains(&k.as_str()))
+                .map(|(k, v)| (k, without_forbidden(v)))
+                .collect(),
+        ),
+        Value::Array(items) => Value::Array(items.into_iter().map(without_forbidden).collect()),
+        other => other,
+    }
+}
+
+/// `merge` for a target that is already free of the forbidden keys.
+fn merge_clean(target: Value, source: Value, array_merge: &str) -> Value {
     match (target, source) {
         (Value::Object(mut t), Value::Object(s)) => {
             for (k, sv) in s {
-                if FORBIDDEN.iter().any(|f| *f == k) {
+                if FORBIDDEN.contains(&k.as_str()) {
                     continue;
                 }
                 match t.remove(&k) {
                     Some(tv) => {
-                        t.insert(k, merge(tv, sv, array_merge));
+                        t.insert(k, merge_clean(tv, sv, array_merge));
                     }
                     None => {
-                        t.insert(k, sv);
+                        t.insert(k, without_forbidden(sv));
                     }
                 }
             }
             Value::Object(t)
         }
         (Value::Array(mut t), Value::Array(s)) => match array_merge {
-            "overwrite" => Value::Array(s),
+            "overwrite" => without_forbidden(Value::Array(s)),
             _ => {
-                t.extend(s);
+                t.extend(s.into_iter().map(without_forbidden));
                 Value::Array(t)
             }
         },
-        (_, s) => s,
+        (_, s) => without_forbidden(s),
     }
 }
 
 pub fn merge_all(values: Vec<Value>, array_merge: &str) -> Value {
     let mut iter = values.into_iter();
-    let mut acc = iter.next().unwrap_or(Value::Object(JsonMap::new()));
+    let mut acc = without_forbidden(iter.next().unwrap_or(Value::Object(JsonMap::new())));
     for v in iter {
-        acc = merge(acc, v, array_merge);
+        acc = merge_clean(acc, v, array_merge);
     }
     acc
 }

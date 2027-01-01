@@ -1,7 +1,7 @@
 //! Hierarchical (Sugiyama-style) graph layout — pure-Rust core.
 //! Internal-only; see `crates/graph-layout/` for the napi/WASM bindings.
 
-use std::collections::{HashMap, VecDeque};
+use std::collections::{BTreeMap, HashMap, VecDeque};
 
 #[derive(Clone, Debug)]
 pub struct NodeSpec {
@@ -128,7 +128,7 @@ fn assign_ranks(g: &Graph) -> Vec<u32> {
     while let Some(u) = queue.pop_front() {
         for &v in &g.adj[u] {
             let minlen = *g.minlen.get(&(u, v)).unwrap_or(&1);
-            ranks[v] = ranks[v].max(ranks[u] + minlen);
+            ranks[v] = ranks[v].max(ranks[u].saturating_add(minlen));
             indeg[v] -= 1;
             if indeg[v] == 0 {
                 queue.push_back(v);
@@ -145,56 +145,51 @@ fn assign_ranks(g: &Graph) -> Vec<u32> {
     ranks
 }
 
-fn bucket_by_rank(ranks: &[u32]) -> Vec<Vec<usize>> {
-    let max_rank = ranks.iter().copied().max().unwrap_or(0);
-    let mut buckets = vec![Vec::new(); (max_rank + 1) as usize];
+/// The nodes of one rank. Only ranks with nodes have a bucket: the highest rank
+/// comes from the input (`rank`, `minlen`), and a list up to it could fill the
+/// memory.
+struct Bucket {
+    rank: u32,
+    nodes: Vec<usize>,
+}
+
+fn bucket_by_rank(ranks: &[u32]) -> Vec<Bucket> {
+    let mut by_rank: BTreeMap<u32, Vec<usize>> = BTreeMap::new();
     for (i, &r) in ranks.iter().enumerate() {
-        buckets[r as usize].push(i);
+        by_rank.entry(r).or_default().push(i);
     }
-    buckets
+    by_rank
+        .into_iter()
+        .map(|(rank, nodes)| Bucket { rank, nodes })
+        .collect()
 }
 
-fn reduce_crossings(g: &Graph, buckets: &mut [Vec<usize>]) {
+fn reduce_crossings(g: &Graph, buckets: &mut [Bucket]) {
     for _ in 0..4 {
-        for rank in 1..buckets.len() {
-            sort_by_barycenter(g, buckets, rank, true);
+        for i in 0..buckets.len() {
+            if buckets[i].rank > 0 {
+                sort_by_barycenter(g, buckets, i, true);
+            }
         }
-        for rank in (0..buckets.len().saturating_sub(1)).rev() {
-            sort_by_barycenter(g, buckets, rank, false);
+        for i in (0..buckets.len().saturating_sub(1)).rev() {
+            sort_by_barycenter(g, buckets, i, false);
         }
     }
 }
 
-fn sort_by_barycenter(g: &Graph, buckets: &mut [Vec<usize>], rank: usize, use_predecessors: bool) {
+fn sort_by_barycenter(g: &Graph, buckets: &mut [Bucket], index: usize, use_predecessors: bool) {
     let mut pos = vec![0usize; g.n];
-    for (r_idx, bucket) in buckets.iter().enumerate() {
-        for (i, &n) in bucket.iter().enumerate() {
-            pos[n] = if r_idx == rank { 0 } else { i };
+    for (b_idx, bucket) in buckets.iter().enumerate() {
+        for (i, &n) in bucket.nodes.iter().enumerate() {
+            pos[n] = if b_idx == index { 0 } else { i };
         }
     }
 
-    let ref_rank = if use_predecessors {
-        if rank == 0 {
-            return;
-        }
-        rank - 1
-    } else {
-        if rank + 1 >= buckets.len() {
-            return;
-        }
-        rank + 1
-    };
-    for (i, &n) in buckets[ref_rank].iter().enumerate() {
-        pos[n] = i;
-    }
-
-    let mut current = buckets[rank].clone();
-    current.sort_by(|&a, &b| {
+    buckets[index].nodes.sort_by(|&a, &b| {
         let bca = barycentre(g, a, use_predecessors, &pos);
         let bcb = barycentre(g, b, use_predecessors, &pos);
         bca.partial_cmp(&bcb).unwrap_or(std::cmp::Ordering::Equal)
     });
-    buckets[rank] = current;
 }
 
 fn barycentre(g: &Graph, node: usize, use_predecessors: bool, pos: &[usize]) -> f64 {
@@ -233,7 +228,7 @@ impl Resolved {
 
 fn assign_coordinates(
     g: &Graph,
-    buckets: &[Vec<usize>],
+    buckets: &[Bucket],
     opts: &Resolved,
 ) -> (Vec<f64>, Vec<f64>, f64, f64) {
     let n = g.n;
@@ -242,10 +237,13 @@ fn assign_coordinates(
 
     let mut cur_y = opts.marginy;
     let mut max_width = 0.0f64;
-    for bucket in buckets.iter() {
-        let row_h = bucket.iter().map(|&i| g.heights[i]).fold(0.0f64, f64::max);
+    let mut next_rank = 0u32;
+    for Bucket { rank, nodes } in buckets {
+        cur_y += f64::from(rank - next_rank) * opts.ranksep;
+        next_rank = rank.saturating_add(1);
+        let row_h = nodes.iter().map(|&i| g.heights[i]).fold(0.0f64, f64::max);
         let mut cur_x = opts.marginx;
-        for &i in bucket.iter() {
+        for &i in nodes {
             x[i] = cur_x + g.widths[i] / 2.0;
             y[i] = cur_y + row_h / 2.0;
             cur_x += g.widths[i] + opts.nodesep;

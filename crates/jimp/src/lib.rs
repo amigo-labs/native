@@ -21,7 +21,7 @@ impl Jimp {
     #[napi(factory)]
     pub fn create(width: u32, height: u32, color: Option<u32>) -> Result<Self> {
         Ok(Self {
-            img: core::create(width, height, color.unwrap_or(0)),
+            img: core::create(width, height, color.unwrap_or(0)).map_err(Error::from_reason)?,
         })
     }
 
@@ -37,7 +37,7 @@ impl Jimp {
 
     #[napi]
     pub fn resize(&mut self, w: u32, h: u32) -> Result<()> {
-        self.img = core::resize(&self.img, w, h);
+        self.img = core::resize(&self.img, w, h).map_err(Error::from_reason)?;
         Ok(())
     }
 

@@ -125,7 +125,8 @@ impl Default for Bm25Params {
     }
 }
 
-/// BM25 scoring. Returns (doc_idx, score) sorted descending.
+/// BM25 scoring. Returns (doc_idx, score) sorted descending; documents with the
+/// same score keep the order in which they were added.
 pub fn bm25_scores<Id: Clone>(
     index: &Index<Id>,
     query_tokens: &[String],
@@ -154,13 +155,13 @@ pub fn bm25_scores<Id: Clone>(
     }
 
     let mut out: Vec<(usize, f64)> = scores.into_iter().collect();
-    out.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+    out.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
     out
 }
 
 /// Prefix match: all tokens that start with `prefix`, sorted alphabetically.
 pub fn prefix_match<Id: Clone>(index: &Index<Id>, prefix: &str) -> Vec<String> {
-    let prefix_lower = prefix.to_ascii_lowercase();
+    let prefix_lower = prefix.to_lowercase();
     let mut out: Vec<String> = index
         .postings
         .keys()

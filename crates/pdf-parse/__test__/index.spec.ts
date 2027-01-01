@@ -58,3 +58,38 @@ describe('parse (async)', () => {
     expect(async_.numpages).toBe(sync.numpages)
   })
 })
+
+/** One page with one line of text in a font that carries `encoding`. */
+function pdfWithEncoding(encoding: string): Buffer {
+  const content = 'BT /F1 12 Tf 10 10 Td (Hi) Tj ET'
+  const objects = [
+    '<</Type/Catalog/Pages 2 0 R>>',
+    '<</Type/Pages/Kids[3 0 R]/Count 1>>',
+    '<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>',
+    `<</Length ${content.length}>>\nstream\n${content}\nendstream`,
+    `<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/${encoding}>>`,
+  ]
+  let pdf = '%PDF-1.4\n'
+  const offsets = objects.map((object, i) => {
+    const offset = pdf.length
+    pdf += `${i + 1} 0 obj\n${object}\nendobj\n`
+    return offset
+  })
+  const xref = pdf.length
+  pdf += `xref\n0 6\n0000000000 65535 f \n`
+  for (const offset of offsets) pdf += `${String(offset).padStart(10, '0')} 00000 n \n`
+  pdf += `trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xref}\n%%EOF\n`
+  return Buffer.from(pdf, 'latin1')
+}
+
+describe('a PDF that pdf-extract gives up on', () => {
+  // pdf-extract panics on an encoding it does not know. With `panic = "abort"`
+  // in the build that ends the Node process, so this only shows in a build
+  // made by `pnpm build`.
+  it('comes back without text instead of ending the process', async () => {
+    expect(parseSync(pdfWithEncoding('WinAnsiEncoding')).text).toContain('Hi')
+    const broken = pdfWithEncoding('NoSuchEncoding')
+    expect(parseSync(broken)).toMatchObject({ text: '', numpages: 1 })
+    expect(await parse(broken)).toMatchObject({ text: '', numpages: 1 })
+  })
+})

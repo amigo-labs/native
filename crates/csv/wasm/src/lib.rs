@@ -1,5 +1,5 @@
 use amigo_csv_core as core;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use wasm_bindgen::prelude::*;
 
@@ -38,6 +38,13 @@ fn parse_opts(options: JsValue) -> Result<core::CsvOptions, JsError> {
     Ok(v.into())
 }
 
+/// Rust maps become plain objects as in Node, not JS `Map`s.
+fn to_js<T: Serialize>(value: &T) -> Result<JsValue, JsError> {
+    value
+        .serialize(&serde_wasm_bindgen::Serializer::new().serialize_maps_as_objects(true))
+        .map_err(|e| JsError::new(&e.to_string()))
+}
+
 #[wasm_bindgen]
 pub fn parse(input: &[u8], options: JsValue) -> Result<JsValue, JsError> {
     let rows = core::parse(input, &parse_opts(options)?).map_err(|e| JsError::new(&e))?;
@@ -53,7 +60,7 @@ pub fn parse_str(input: &str, options: JsValue) -> Result<JsValue, JsError> {
 pub fn parse_with_headers(input: &[u8], options: JsValue) -> Result<JsValue, JsError> {
     let rows =
         core::parse_with_headers(input, &parse_opts(options)?).map_err(|e| JsError::new(&e))?;
-    serde_wasm_bindgen::to_value(&rows).map_err(|e| JsError::new(&e.to_string()))
+    to_js(&rows)
 }
 
 #[wasm_bindgen]

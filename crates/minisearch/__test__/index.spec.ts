@@ -91,4 +91,29 @@ describe('MiniSearch', () => {
     m.add({ id: 'a', text: 'Größe Straße' })
     expect(m.search('größe')).toHaveLength(1)
   })
+
+  it('ties keep the order in which the documents were added', () => {
+    const m = new MiniSearch()
+    const ids = Array.from({ length: 30 }, (_, i) => `d${i}`)
+    m.addAll(ids.map((id) => ({ id, text: 'same words' })))
+    expect(m.search('same', { limit: 30 }).map((h) => h.id)).toEqual(ids)
+  })
+
+  it('a prefix search ignores the case of every letter', () => {
+    const m = new MiniSearch()
+    m.add({ id: 'a', text: 'Übung' })
+    expect(m.autoSuggest('ÜB')).toEqual([{ suggestion: 'übung', score: 1 }])
+  })
+
+  it('AND with a prefix needs one completion, not all of them', () => {
+    const m = new MiniSearch()
+    m.addAll([
+      { id: 'a', text: 'programming rust' },
+      { id: 'b', text: 'programming rustic' },
+      { id: 'c', text: 'programming python' },
+    ])
+    const ids = (q: string) => m.search(q, { prefix: true, operator: 'AND' }).map((h) => h.id).sort()
+    expect(ids('programming rus')).toEqual(['a', 'b'])
+    expect(ids('programming xyz')).toEqual([])
+  })
 })

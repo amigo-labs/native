@@ -34,6 +34,13 @@ fn parse_opts(options: JsValue) -> Result<core::PdfParseOptions, JsError> {
     })
 }
 
+/// Rust maps become plain objects as in Node, not JS `Map`s.
+fn to_js<T: Serialize>(value: &T) -> Result<JsValue, JsError> {
+    value
+        .serialize(&serde_wasm_bindgen::Serializer::new().serialize_maps_as_objects(true))
+        .map_err(|e| JsError::new(&e.to_string()))
+}
+
 #[wasm_bindgen(js_name = "parseSync")]
 pub fn parse_sync(buf: &[u8], options: JsValue) -> Result<JsValue, JsError> {
     let opts = parse_opts(options)?;
@@ -45,5 +52,5 @@ pub fn parse_sync(buf: &[u8], options: JsValue) -> Result<JsValue, JsError> {
         metadata: r.metadata,
         version: r.version,
     };
-    serde_wasm_bindgen::to_value(&js).map_err(|e| JsError::new(&e.to_string()))
+    to_js(&js)
 }

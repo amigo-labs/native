@@ -59,10 +59,18 @@ impl Inner {
         }
     }
 
-    fn contains_all_tokens(&self, doc_idx: usize, tokens: &[String]) -> bool {
+    /// `words` must all be in the document; of `completions`, the words a prefix
+    /// stands for, one is enough.
+    fn matches_all(
+        &self,
+        doc_idx: usize,
+        words: &[String],
+        completions: Option<&[String]>,
+    ) -> bool {
         let doc_tokens: std::collections::HashSet<&String> =
             self.index.docs[doc_idx].tokens.iter().collect();
-        tokens.iter().all(|t| doc_tokens.contains(t))
+        words.iter().all(|t| doc_tokens.contains(t))
+            && completions.is_none_or(|c| c.iter().any(|t| doc_tokens.contains(t)))
     }
 }
 
@@ -135,11 +143,12 @@ impl MiniSearch {
                 .map_err(|e| JsError::new(&e.to_string()));
         }
 
-        if opts.prefix.unwrap_or(false)
-            && let Some(last) = query_tokens.last().cloned()
-        {
+        let is_prefix = opts.prefix.unwrap_or(false);
+        let mut word_count = query_tokens.len();
+        if is_prefix && let Some(last) = query_tokens.last().cloned() {
             let expansions = prefix_match(&inner.index, &last);
             query_tokens.pop();
+            word_count = query_tokens.len();
             query_tokens.extend(expansions);
             if query_tokens.is_empty() {
                 return serde_wasm_bindgen::to_value::<Vec<MiniHitJs>>(&Vec::new())
@@ -153,11 +162,13 @@ impl MiniSearch {
             .map(|s| s.eq_ignore_ascii_case("AND"))
             .unwrap_or(inner.default_and);
 
+        let (words, completions) = query_tokens.split_at(word_count);
+        let completions = is_prefix.then_some(completions);
         let scores = bm25_scores(&inner.index, &query_tokens, inner.params);
         let limit = opts.limit.unwrap_or(10) as usize;
         let hits: Vec<MiniHitJs> = scores
             .into_iter()
-            .filter(|(doc_idx, _)| !and_mode || inner.contains_all_tokens(*doc_idx, &query_tokens))
+            .filter(|(doc_idx, _)| !and_mode || inner.matches_all(*doc_idx, words, completions))
             .take(limit)
             .map(|(doc_idx, score)| MiniHitJs {
                 id: inner.index.docs[doc_idx].id.clone(),

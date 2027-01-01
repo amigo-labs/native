@@ -43,3 +43,8 @@ strip = "symbols"
 codegen-units = 1
 panic = "abort"
 
+# For crates that call a library known to panic on bad input and answer with
+# `catch_unwind`: with `panic = "abort"` the panic ends the Node process first.
+[profile.release-unwind]
+inherits = "release"
+panic = "unwind"

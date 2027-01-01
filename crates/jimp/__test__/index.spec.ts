@@ -46,4 +46,12 @@ describe('jimp — smoke', () => {
     const img = Jimp.create(4, 4)
     expect(() => img.rotate(45)).toThrow()
   })
+
+  it('throws for sizes that do not fit in memory', () => {
+    expect(() => Jimp.create(4294967295, 4294967295)).toThrow(/too large/)
+    expect(() => Jimp.create(200000, 200000)).toThrow(/too large/)
+    const img = Jimp.create(2, 2, 0xff0000ff)
+    expect(() => img.resize(200000, 200000)).toThrow(/too large/)
+    expect(img.width).toBe(2)
+  })
 })

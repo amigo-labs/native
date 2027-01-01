@@ -79,4 +79,11 @@ describe('Bm25Index', () => {
     expect(idx.search('hello')).toHaveLength(1)
     expect(idx.search('HELLO')).toHaveLength(1)
   })
+
+  it('ties keep the order in which the documents were added', () => {
+    const idx = new Bm25Index()
+    const ids = Array.from({ length: 30 }, (_, i) => `d${i}`)
+    for (const id of ids) idx.addDoc(id, 'same words')
+    expect(idx.search('same', { limit: 30 }).map((h) => h.id)).toEqual(ids)
+  })
 })

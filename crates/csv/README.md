@@ -17,8 +17,8 @@ npm install @amigo-labs/csv
 ```ts
 import { parse, parseWithHeaders, stringify } from "@amigo-labs/csv";
 
-// Parse CSV to arrays
-const rows = parse(Buffer.from("name,age\nAlice,30\nBob,25"));
+// Parse CSV to arrays; without `hasHeaders: false` the first row is skipped
+const rows = parse(Buffer.from("name,age\nAlice,30\nBob,25"), { hasHeaders: false });
 // [["name", "age"], ["Alice", "30"], ["Bob", "25"]]
 
 // Parse CSV to objects (using first row as headers)

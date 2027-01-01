@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { sanitize, isClean } from '../index.js'
+import { sanitize, sanitizeStrict, isClean } from '../index.js'
 
 describe('sanitize-html', () => {
   it('removes script tags', () => {
@@ -72,4 +72,39 @@ describe('sanitize-html', () => {
     expect(sanitize(small, { maxInputBytes: 5 })).toBe('') // input larger than 5 bytes
     expect(sanitize(small, { maxInputBytes: 0 })).toBe('<p>hello world</p>') // disabled
   })
+
+  it('drops a javascript: URL that is split by tabs or newlines', () => {
+    // Browsers remove both from a URL before they read its scheme.
+    for (const href of ['java\nscript:alert(1)', 'java&#9;script:alert(1)', '&#13;javascript&#10;:alert(1)']) {
+      expect(sanitize(`<a href="${href}">x</a>`)).toBe('<a>x</a>')
+      expect(sanitizeStrict(`<a href="${href}">x</a>`)).toBe('<a>x</a>')
+    }
+    expect(sanitize('<a href="/a\n/b">x</a>')).toContain('href')
+  })
+
+  it('checks the URL scheme on every tag the caller allows', () => {
+    const options = {
+      allowedTags: ['iframe', 'form', 'button'],
+      allowedAttributes: { iframe: ['src'], form: ['action'], button: ['formaction'] },
+    }
+    const html =
+      '<iframe src="javascript:a()"></iframe><form action="javascript:b()"><button formaction="javascript:c()"></button></form>'
+    expect(sanitize(html, options)).toBe('<iframe></iframe><form><button></button></form>')
+    expect(sanitizeStrict(html, options)).toBe('<iframe></iframe><form><button></button></form>')
+    expect(sanitize('<iframe src="https://a.example/"></iframe>', options)).toBe(
+      '<iframe src="https://a.example/"></iframe>',
+    )
+  })
+
+  it('keeps the text after a script or style with a < in it', () => {
+    expect(sanitize('<p>a</p><script>for(i=0;i<n;i++){}</script><p>b</p>')).toBe('<p>a</p><p>b</p>')
+    expect(sanitize('<style>a{content:"<b"}</style><p>b</p>')).toBe('<p>b</p>')
+  })
+
+  it('handles deep nesting without blocking or ending the process', () => {
+    const start = performance.now()
+    sanitize('<x>'.repeat(60000) + '</y>'.repeat(20000))
+    expect(performance.now() - start).toBeLessThan(2000)
+    expect(sanitizeStrict('<div>'.repeat(20000) + 'x')).toContain('x</div>')
+  }, 60_000)
 })

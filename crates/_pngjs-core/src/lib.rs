@@ -35,7 +35,16 @@ pub fn decode_rgba(input: &[u8]) -> Result<DecodedRgba, String> {
     let buf_size = reader
         .output_buffer_size()
         .ok_or_else(|| "png decode: image too large".to_string())?;
-    let mut buf = vec![0u8; buf_size];
+    // Deflate shrinks by at most 1:1032, so more pixel data than that is a lie
+    // in the header. Without the check a file of 100 bytes claims gigabytes,
+    // and a failed allocation ends the process.
+    if reader.info().raw_bytes() / 1032 > input.len() {
+        return Err("png decode: image too large for its data".to_string());
+    }
+    let mut buf = Vec::new();
+    buf.try_reserve_exact(buf_size)
+        .map_err(|_| "png decode: image too large".to_string())?;
+    buf.resize(buf_size, 0);
     let frame = reader
         .next_frame(&mut buf)
         .map_err(|e| format!("png next_frame: {e}"))?;

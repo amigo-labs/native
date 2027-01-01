@@ -25,3 +25,16 @@ fn rejects_prototype_pollution() {
     let v: serde_json::Value = serde_wasm_bindgen::from_value(out).unwrap();
     assert!(v.get("__proto__").is_none());
 }
+
+fn get(value: &JsValue, key: &str) -> JsValue {
+    js_sys::Reflect::get(value, &key.into()).unwrap()
+}
+
+#[wasm_bindgen_test]
+fn returns_plain_objects_and_null() {
+    let a = jv(serde_json::json!({"x": {"a": 1}}));
+    let out = js_sys::JSON::parse(r#"{"x": {"b": null}}"#).unwrap();
+    let out = amigo_deepmerge_wasm::merge_json(a, out, JsValue::UNDEFINED).unwrap();
+    assert_eq!(get(&get(&out, "x"), "a"), JsValue::from(1));
+    assert!(get(&get(&out, "x"), "b").is_null());
+}

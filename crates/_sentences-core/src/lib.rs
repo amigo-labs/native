@@ -128,8 +128,17 @@ pub fn find_spans(text: &str, cfg: &Resolved) -> Vec<Span> {
             continue;
         }
 
-        if cfg.newline_boundaries && b == b'\n' && i + 1 < bytes.len() && bytes[i + 1] == b'\n' {
-            let end = i + 2;
+        let blank_line = if b != b'\n' {
+            0
+        } else if bytes[i + 1..].starts_with(b"\n") {
+            2
+        } else if bytes[i + 1..].starts_with(b"\r\n") {
+            3
+        } else {
+            0
+        };
+        if cfg.newline_boundaries && blank_line > 0 {
+            let end = i + blank_line;
             emit(&mut spans, &mut sentence_start, end, text, cfg);
             i = end;
             continue;
@@ -183,7 +192,7 @@ fn ends_with_abbreviation(bytes: &[u8], dot_idx: usize, abbrevs: &[String]) -> b
 
 fn is_sentence_start_after(bytes: &[u8], from: usize) -> bool {
     let mut j = from;
-    while j < bytes.len() && (bytes[j] == b' ' || bytes[j] == b'\t' || bytes[j] == b'\n') {
+    while j < bytes.len() && matches!(bytes[j], b' ' | b'\t' | b'\n' | b'\r') {
         j += 1;
     }
     if j >= bytes.len() {

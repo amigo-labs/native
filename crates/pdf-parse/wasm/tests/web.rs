@@ -1,3 +1,4 @@
+use wasm_bindgen::JsCast;
 use wasm_bindgen::JsValue;
 use wasm_bindgen_test::*;
 
@@ -9,4 +10,14 @@ fn parse_sync_minimal_pdf_runs() {
     // The minimal fixture above may or may not parse cleanly, but the
     // call should at least not panic.
     let _ = amigo_pdf_parse_wasm::parse_sync(MIN_PDF, JsValue::UNDEFINED);
+}
+
+fn get(value: &JsValue, key: &str) -> JsValue {
+    js_sys::Reflect::get(value, &key.into()).unwrap()
+}
+
+#[wasm_bindgen_test]
+fn info_is_a_plain_object() {
+    let out = amigo_pdf_parse_wasm::parse_sync(MIN_PDF, JsValue::UNDEFINED).unwrap();
+    assert!(!get(&out, "info").is_instance_of::<js_sys::Map>());
 }

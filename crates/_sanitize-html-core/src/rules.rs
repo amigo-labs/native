@@ -160,15 +160,14 @@ pub const DEFAULT_URL_SCHEMES: &[&str] = &[
     "xmpp",
 ];
 
-pub const URL_ATTRS: &[(&str, &[&str])] = &[
-    ("a", &["href"]),
-    ("area", &["href"]),
-    ("blockquote", &["cite"]),
-    ("del", &["cite"]),
-    ("img", &["src"]),
-    ("ins", &["cite"]),
-    ("q", &["cite"]),
-];
+/// Attributes that hold a URL on every element. A caller may allow more tags
+/// than the defaults (`iframe[src]`, `embed[src]`, `svg a[xlink:href]`), so the
+/// scheme check must not depend on a list of tags.
+pub const URL_ATTRS: &[&str] = &["action", "cite", "formaction", "href", "src", "xlink:href"];
+
+/// Attributes that hold a URL only on certain elements.
+pub const TAG_URL_ATTRS: &[(&str, &str)] =
+    &[("a", "ping"), ("object", "data"), ("video", "poster")];
 
 pub fn is_void(name: &str) -> bool {
     VOID_ELEMENTS.binary_search(&name).is_ok()
@@ -220,7 +219,6 @@ pub struct Rules {
     pub tag_attrs: HashMap<String, HashSet<String>>,
     pub generic_attrs: HashSet<String>,
     pub allowed_classes: HashMap<String, HashSet<String>>,
-    pub url_attrs: HashMap<String, HashSet<String>>,
     pub url_schemes: HashSet<String>,
     pub strip_comments: bool,
     pub link_rel: Option<String>,
@@ -248,15 +246,6 @@ impl Rules {
         let generic_attrs: HashSet<String> = DEFAULT_GENERIC_ATTRS
             .iter()
             .map(|s| (*s).to_string())
-            .collect();
-        let url_attrs: HashMap<String, HashSet<String>> = URL_ATTRS
-            .iter()
-            .map(|(tag, attrs)| {
-                (
-                    (*tag).to_string(),
-                    attrs.iter().map(|s| (*s).to_string()).collect(),
-                )
-            })
             .collect();
         let mut url_schemes: HashSet<String> = DEFAULT_URL_SCHEMES
             .iter()
@@ -305,7 +294,6 @@ impl Rules {
             tag_attrs,
             generic_attrs,
             allowed_classes,
-            url_attrs,
             url_schemes,
             strip_comments,
             link_rel,
@@ -346,14 +334,17 @@ impl Rules {
     }
 
     pub fn is_url_attr(&self, tag: &str, attr: &str) -> bool {
-        self.url_attrs
-            .get(tag)
-            .is_some_and(|set| set.contains(attr))
+        URL_ATTRS.contains(&attr) || TAG_URL_ATTRS.contains(&(tag, attr))
     }
 
     pub fn scheme_allowed(&self, url: &str) -> bool {
-        // Trim leading whitespace + control chars — browsers ignore them when
-        // resolving the scheme, so `  javascript:alert(1)` must still fail.
+        // Browsers ignore leading whitespace and control chars when resolving
+        // the scheme, and remove tabs and newlines everywhere in the URL. Both
+        // `  javascript:alert(1)` and `java\nscript:alert(1)` must still fail.
+        let url: String = url
+            .chars()
+            .filter(|c| !matches!(c, '\t' | '\n' | '\r'))
+            .collect();
         let trimmed = url.trim_start_matches(|c: char| c.is_ascii_whitespace() || c.is_control());
         // A URL with no ':' before the first '/', '?', or '#' is relative and
         // therefore scheme-less; allow it.
