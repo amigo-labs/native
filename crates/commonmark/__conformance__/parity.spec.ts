@@ -79,12 +79,24 @@ describe('safe defaults', () => {
     })
   }
 
-  it('preserves javascript: URLs only inside escaped text, not as link href', () => {
-    // pulldown-cmark rejects unknown protocols in autolinks; explicit link keeps text but URL is kept as-is.
-    // The package's safe default is "drop raw HTML", not "rewrite link schemes" — document the boundary.
-    const out = render('[x](javascript:alert(1))')
-    // If users need scheme filtering they must chain @amigo-labs/sanitize-html. That's documented in README.
-    expect(out).toContain('<a href="javascript:alert(1)">x</a>')
+  it('empties link and image targets that could run script', () => {
+    for (const md of [
+      '[x](javascript:alert(1))',
+      '[x](java&#10;script:alert(1))',
+      '[x](vbscript:msgbox(1))',
+      '[x](data:text/html,hi)',
+      '<javascript:alert(1)>',
+    ]) {
+      expect(render(md)).toContain('<a href="">')
+      expect(render(md, { headingIds: false })).toContain('<a href="">')
+    }
+    expect(render('![x](javascript:alert(1))')).toContain('<img src="" alt="x"')
+  })
+
+  it('keeps other schemes, and every target with unsafeHtml: true', () => {
+    expect(render('[x](myapp:open)')).toContain('href="myapp:open"')
+    expect(render('[x](data:image/png;base64,AAAA)')).toContain('href="data:image/png;base64,AAAA"')
+    expect(render('[x](javascript:alert(1))', { unsafeHtml: true })).toContain('href="javascript:alert(1)"')
   })
 })
 

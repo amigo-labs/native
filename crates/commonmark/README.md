@@ -45,12 +45,16 @@ All options are optional.
 | `gfm` | `boolean` | `true` | Enable GFM extensions: tables, strikethrough, task lists, autolinks. |
 | `footnotes` | `boolean` | `false` | Enable footnote syntax (`[^1]`). |
 | `smartPunctuation` | `boolean` | `false` | Convert `--` → en-dash, `...` → ellipsis, straight quotes → curly. |
-| `unsafeHtml` | `boolean` | `false` | Allow raw HTML blocks in Markdown. **Disabled by default** — raw HTML is dropped silently. |
+| `unsafeHtml` | `boolean` | `false` | Allow raw HTML blocks in Markdown. **Disabled by default** — raw HTML is dropped silently, and links that could run script lose their target (see [Safety](#safety)). |
 | `headingIds` | `boolean` | `true` | Auto-generate ASCII slug IDs for headings (`# Hello World` → `<h1 id="hello-world">`). |
 
 ## Safety
 
-The default (`unsafeHtml: false`) drops raw HTML blocks and inline HTML. This is the right choice for **untrusted input** (user-submitted Markdown). It is **not** a full XSS sanitizer — link scheme filtering (`javascript:`, `data:`, etc.) is not applied. For fully-sanitized output, chain with [`@amigo-labs/sanitize-html`](../sanitize-html):
+The default (`unsafeHtml: false`) drops raw HTML blocks and inline HTML, and empties the target of links and images that use `javascript:`, `vbscript:`, `file:` or `data:` (`<a href="">`). Bitmap images as `data:` URLs (PNG, GIF, JPEG, WebP) and all other schemes stay. This is the rule of cmark's safe mode and the right choice for **untrusted input** (user-submitted Markdown).
+
+`unsafeHtml: true`, `renderFast` and `renderBytesFast` switch both protections off: use them only for Markdown you trust.
+
+It is **not** a full sanitizer: link targets on other sites, tracking images and the like remain. To restrict those as well, chain with [`@amigo-labs/sanitize-html`](../sanitize-html):
 
 ```ts
 import { render } from '@amigo-labs/commonmark'
@@ -70,7 +74,7 @@ import { render } from '@amigo-labs/commonmark'
 
 `pulldown-cmark` is ~150–200 KB gzipped — under the 500 KB browser budget. The napi-only `renderBytes` / `renderBytesFast` variants are dropped from the browser build (no `Buffer`); `renderMany` runs serially in WASM (no rayon).
 
-The XSS warning above applies doubly to browser usage — pair with [`@amigo-labs/sanitize-html`](../sanitize-html) when rendering untrusted Markdown into the DOM.
+The safety notes above matter most in the browser — pair with [`@amigo-labs/sanitize-html`](../sanitize-html) when rendering untrusted Markdown into the DOM.
 
 ## When to choose this package
 

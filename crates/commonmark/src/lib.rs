@@ -1,7 +1,8 @@
 //! CommonMark + GFM rendering — thin napi wrapper around
 //! `amigo-commonmark-core`. The parallel `renderMany` lives here
 //! (rayon doesn't run usefully under wasm32, so the wasm wrapper
-//! falls back to a serial loop).
+//! falls back to a serial loop). Raw HTML and dangerous link targets are
+//! removed in the core unless `unsafe_html` is set.
 
 use amigo_commonmark_core as core;
 use napi::bindgen_prelude::{Buffer, Error, Result, Status};
