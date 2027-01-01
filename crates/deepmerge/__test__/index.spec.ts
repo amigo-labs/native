@@ -44,4 +44,12 @@ describe('deepmerge', () => {
   it('merge.all throws for non-array input', () => {
     expect(() => (merge.all as unknown as (v: unknown) => unknown)({})).toThrow()
   })
+
+  it('strips __proto__ at every depth, in target and source', () => {
+    const evil = '{"u":{"__proto__":{"isAdmin":true},"l":[{"__proto__":{"isAdmin":true}}]}}'
+    for (const out of [merge.mergeJson({}, JSON.parse(evil)), merge.mergeJson(JSON.parse(evil), {})] as any[]) {
+      expect(out.u.isAdmin).toBeUndefined()
+      expect(out.u.l[0].isAdmin).toBeUndefined()
+    }
+  })
 })

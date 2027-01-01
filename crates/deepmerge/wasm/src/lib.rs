@@ -1,3 +1,4 @@
+use serde::Serialize;
 use serde_json::Value;
 use wasm_bindgen::prelude::*;
 
@@ -20,8 +21,10 @@ fn js_to_value(v: JsValue) -> Result<Value, JsError> {
     serde_wasm_bindgen::from_value(v).map_err(|e| JsError::new(&e.to_string()))
 }
 
+/// Objects become plain objects and `null` stays `null`, as in Node.
 fn value_to_js(v: Value) -> Result<JsValue, JsError> {
-    serde_wasm_bindgen::to_value(&v).map_err(|e| JsError::new(&e.to_string()))
+    v.serialize(&serde_wasm_bindgen::Serializer::json_compatible())
+        .map_err(|e| JsError::new(&e.to_string()))
 }
 
 #[wasm_bindgen(js_name = "mergeJson")]
