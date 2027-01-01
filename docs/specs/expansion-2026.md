@@ -393,10 +393,7 @@ After completion of the first wave:
 
 ## Status
 
-Current state of this work — what's in flight, what shipped, what's
-next — lives in [`/status.md`](../../status.md) at the repo root.
-This spec is the design and decision record; `status.md` is the
-operational dashboard.
+Shipped. This spec is the design and decision record.
 
 ## 2026-05-17 update — scope widened to all browser-eligible crates
 

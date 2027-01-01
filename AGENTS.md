@@ -61,7 +61,13 @@ node .agents/sync.mjs --check
   release-please assigns commits to packages by path (`crates/<name>`). Use
   `[full-build]` and touch the public crate in the same commit.
 - The release profile sets `panic = "abort"`: a panic ends the Node process
-  and `catch_unwind` does nothing. Return errors for bad input.
+  and `catch_unwind` does nothing. Return errors for bad input. The same goes
+  for what no `Result` catches: recursion over nested input and an allocation
+  sized by a number from the caller or a file header. `pdf-parse` is built
+  with the `release-unwind` profile, because `pdf-extract` panics on PDFs it
+  does not understand.
+- `napi build` rewrites the committed `index.js` / `index.d.ts`. After a build
+  for testing only, `git checkout` them.
 - The website is [amigo-labs.dev/native](https://amigo-labs.dev/native/), built in
   `amigo-labs/website` from `docs/site/` and `docs/packages.json`. Every text
   there is in English and German. `docs/site/benchmarks/` and
@@ -96,7 +102,9 @@ crates/<name>/              # the napi binding + npm package
 The pure-Rust core is the **single source of truth** for the algorithm.
 The napi crate translates `Buffer` / `BigInt` / option structs to/from
 the core types; the wasm crate does the same with `Uint8Array` /
-JS BigInt / serde-wasm-bindgen.
+JS BigInt / serde-wasm-bindgen. `serde_wasm_bindgen::to_value` turns a Rust
+map into a JS `Map`; where the napi side returns a plain object, serialize
+with `Serializer::new().serialize_maps_as_objects(true)`.
 
 Exceptions: `bm25` and `minisearch` share `_search-core`; `jose`
 has no core crate; `csv` has a hand-written

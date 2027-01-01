@@ -1,6 +1,6 @@
 ---
 name: rust-check
-description: Evaluate a single package against the amigo-native perf-review framework and decide keep-great-or-kill. Takes one package name (argument or prompted) and auto-detects the mode — an existing `crates/*` entry gets a measurement-based Green/Yellow/Red/Black classification with a Phase-C optimization plan or a Phase-D deprecation path, while an unknown npm name gets a candidate assessment with FFI-overhead heuristics, a BACKLOG check, a scan for a usable Rust crate, and a go/no-go prediction. Output is a single decision doc at `docs/perf-review/<pkg>.md`; the skill never touches crate source, benchmarks, docs/packages.json, or BACKLOG.md. Use when deciding whether to port a new npm package, when a released crate looks weak in docs/data.json, before deprecating or archiving a package, or for the quarterly re-review of already-shipped crates.
+description: Evaluate a single package against the amigo-native perf-review framework and decide keep-great-or-kill. Takes one package name (argument or prompted) and auto-detects the mode — an existing `crates/*` entry gets a measurement-based Green/Yellow/Red/Black classification with a Phase-C optimization plan or a Phase-D deprecation path, while an unknown npm name gets a candidate assessment with FFI-overhead heuristics, a BACKLOG check, a scan for a usable Rust crate, and a go/no-go prediction. Output is a single decision doc at `docs/perf-review/<pkg>.md`; the skill never touches crate source, benchmarks, docs/packages.json, or BACKLOG.md. Use when deciding whether to port a new npm package, when a released crate looks weak in docs/data.json, before deprecating or archiving a package, or to re-review a shipped crate after its Rust or JS counterpart moved.
 ---
 
 # rust-check
@@ -12,11 +12,9 @@ Evaluate **one** package against the amigo-native perf-review framework. Every `
 - Considering a new npm package to port (candidate mode)
 - A released crate under-performs vs. its docs/data.json promise (review mode)
 - Before deprecating or archiving a package (review mode → Phase-D plan)
-- Quarterly re-review cycle — V8 moves, Rust crates improve, the calculus changes
+- Re-review of a shipped crate — V8 moves, Rust crates improve, the calculus changes
 
 ## Two hard rules
-
-Keep these visible while writing the review. They are the whole point.
 
 1. **"Fast at all costs" does not count.** Synthetic-benchmark wins without a realistic median use-case are disqualifying. Always state the real use-case explicitly in the report — if the bench file only covers cherry-picked large inputs, flag it as a benchmark gap and downgrade one tier until the gap is closed.
 2. **No sunk-cost.** The classification thresholds do not care how long the crate took to build. A Red is a Red.
@@ -64,7 +62,7 @@ Collect evidence read-only (no edits, no bench runs):
 3. `benchmarkSuites` — copy verbatim into the report's Evidence section. **Do not invent numbers.** If a size is missing, list it under "Benchmark gaps".
 4. `cargoToml` — which Rust crate is wrapped, which features, release profile overrides.
 5. `packagesJsonEntry.speedup` — compare to the actual docs/data.json numbers. A mismatch is a red flag for the report.
-6. `baselineExists` — if `false`, note that FFI-overhead estimates for the optimization plan are qualitative, not quantitative. Recommend creating the `_ffi-bench` crate as a follow-up.
+6. `baselineExists` — if `false`, note that FFI-overhead estimates for the optimization plan are qualitative, not quantitative. The harness is `crates/_ffi-bench`.
 
 Ask the user one short question if the realistic median use-case isn't obvious from the README: "What's the real-world call pattern — size, frequency, batched or not?" Don't guess. The whole review turns on this.
 
