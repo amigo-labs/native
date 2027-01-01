@@ -13,3 +13,15 @@ fn parse_str_basic() {
         amigo_csv_wasm::parse_str("name,age\nAlice,30\nBob,25\n", JsValue::UNDEFINED).unwrap();
     assert!(!rows.is_undefined());
 }
+
+fn get(value: &JsValue, key: &str) -> JsValue {
+    js_sys::Reflect::get(value, &key.into()).unwrap()
+}
+
+#[wasm_bindgen_test]
+fn parse_with_headers_returns_plain_objects() {
+    let rows =
+        amigo_csv_wasm::parse_with_headers(b"name,age\nAlice,30\n", JsValue::UNDEFINED).unwrap();
+    let row = js_sys::Array::from(&rows).get(0);
+    assert_eq!(get(&row, "name"), JsValue::from("Alice"));
+}

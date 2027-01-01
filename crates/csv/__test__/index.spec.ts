@@ -85,4 +85,9 @@ describe('csv', () => {
     parse(Buffer.from(csv))
     expect(performance.now() - start).toBeLessThan(1000)
   })
+
+  it('reads fields with control characters', () => {
+    expect(parse(Buffer.from('a\nx\u0001y\u001fz'))).toEqual([['x\u0001y\u001fz']])
+    expect(JSON.parse(parseToJson(Buffer.from('a\n\b\f')))).toEqual([['\b\f']])
+  })
 })
