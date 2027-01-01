@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.5.1](https://github.com/amigo-labs/native/compare/sanitize-html@0.5.0...sanitize-html@0.5.1) (2027-01-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* move the documentation site to amigo-labs.dev/native
+
+### Bug Fixes
+
+* **jwt:** reject tokens without the expected aud, iss or sub; xlsx column order; dependencies ([bf246db](https://github.com/amigo-labs/native/commit/bf246db131bf86ee50d4180b970f53b60388baef))
+* **sanitize-html:** reject javascript: URLs split by tabs or newlines ([2c462c5](https://github.com/amigo-labs/native/commit/2c462c5e1fbb18300f218532b9d76d9c3163dd70))
+* unsafe URLs, process aborts and Node/browser differences in thirteen packages ([35decbb](https://github.com/amigo-labs/native/commit/35decbb7e651316bc5994f9b15fe12c7c1111888))
+
+
+### Documentation
+
+* move the documentation site to amigo-labs.dev/native ([0abb6bf](https://github.com/amigo-labs/native/commit/0abb6bf767e808b12e81e6fcbfa252fa2ba30ff8))
+* **web:** make native.amigo-labs.dev the package documentation ([6407ec2](https://github.com/amigo-labs/native/commit/6407ec2e4761da9a973f44d3e49950ac3bdd9c08))
+
 ## [0.5.0](https://github.com/amigo-labs/amigo-native/compare/sanitize-html@0.4.0...sanitize-html@0.5.0) (2026-10-02)
 
 
