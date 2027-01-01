@@ -99,6 +99,13 @@ struct WriteSheetJs {
     rows: Vec<Vec<WriteCellJs>>,
 }
 
+/// Rust maps become plain objects as in Node, not JS `Map`s.
+fn to_js<T: Serialize>(value: &T) -> Result<JsValue, JsError> {
+    value
+        .serialize(&serde_wasm_bindgen::Serializer::new().serialize_maps_as_objects(true))
+        .map_err(|e| JsError::new(&e.to_string()))
+}
+
 #[wasm_bindgen(js_name = "readWorkbook")]
 pub fn read_workbook(buf: &[u8]) -> Result<JsValue, JsError> {
     let wb = core::read_workbook(buf).map_err(|e| JsError::new(&e))?;
@@ -140,7 +147,7 @@ pub fn read_sheet_as_objects(buf: &[u8], sheet_name: &str) -> Result<JsValue, Js
         .into_iter()
         .map(|row| Entries(row.into_iter().map(|(k, v)| (k, v.into())).collect()))
         .collect();
-    serde_wasm_bindgen::to_value(&js).map_err(|e| JsError::new(&e.to_string()))
+    to_js(&js)
 }
 
 #[wasm_bindgen(js_name = "writeWorkbook")]

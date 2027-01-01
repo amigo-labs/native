@@ -17,6 +17,7 @@ serde-wasm-bindgen = { workspace = true }
 serde = { version = "1", features = ["derive"] }
 
 [dev-dependencies]
+js-sys = "0.3"
 wasm-bindgen-test = { workspace = true }
 
 [package.metadata.wasm-pack.profile.release]
