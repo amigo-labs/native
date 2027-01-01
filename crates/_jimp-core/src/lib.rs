@@ -16,7 +16,25 @@ pub fn from_buffer(input: &[u8]) -> Result<RgbaImage, String> {
     Ok(img.to_rgba8())
 }
 
-pub fn create(width: u32, height: u32, color: u32) -> RgbaImage {
+/// 1 GiB of RGBA pixels.
+const MAX_PIXELS: u64 = 1 << 28;
+
+/// Refuses an image that does not fit in memory: a failed allocation ends the
+/// process. `pixel_bytes` is what one pixel needs at the peak.
+fn check_size(width: u32, height: u32, pixel_bytes: u64) -> Result<(), String> {
+    let pixels = u64::from(width) * u64::from(height);
+    let fits = pixels <= MAX_PIXELS
+        && usize::try_from(pixels * pixel_bytes)
+            .is_ok_and(|bytes| Vec::<u8>::new().try_reserve_exact(bytes).is_ok());
+    if fits {
+        Ok(())
+    } else {
+        Err(format!("image too large: {width} x {height}"))
+    }
+}
+
+pub fn create(width: u32, height: u32, color: u32) -> Result<RgbaImage, String> {
+    check_size(width, height, 4)?;
     let r = ((color >> 24) & 0xff) as u8;
     let g = ((color >> 16) & 0xff) as u8;
     let b = ((color >> 8) & 0xff) as u8;
@@ -25,11 +43,19 @@ pub fn create(width: u32, height: u32, color: u32) -> RgbaImage {
     for px in img.pixels_mut() {
         *px = image::Rgba([r, g, b, a]);
     }
-    img
+    Ok(img)
 }
 
-pub fn resize(img: &RgbaImage, w: u32, h: u32) -> RgbaImage {
-    image::imageops::resize(img, w, h, image::imageops::FilterType::Triangle)
+pub fn resize(img: &RgbaImage, w: u32, h: u32) -> Result<RgbaImage, String> {
+    // image-rs scales the height first, into pixels of four f32.
+    check_size(img.width(), h, 16)?;
+    check_size(w, h, 4)?;
+    Ok(image::imageops::resize(
+        img,
+        w,
+        h,
+        image::imageops::FilterType::Triangle,
+    ))
 }
 
 pub fn crop(img: &RgbaImage, x: u32, y: u32, w: u32, h: u32) -> Result<RgbaImage, String> {

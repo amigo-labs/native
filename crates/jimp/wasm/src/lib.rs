@@ -25,10 +25,10 @@ impl Jimp {
     }
 
     #[wasm_bindgen]
-    pub fn create(width: u32, height: u32, color: Option<u32>) -> Jimp {
-        Jimp {
-            img: core::create(width, height, color.unwrap_or(0)),
-        }
+    pub fn create(width: u32, height: u32, color: Option<u32>) -> Result<Jimp, JsError> {
+        Ok(Jimp {
+            img: core::create(width, height, color.unwrap_or(0)).map_err(|e| JsError::new(&e))?,
+        })
     }
 
     #[wasm_bindgen(getter)]
@@ -42,8 +42,9 @@ impl Jimp {
     }
 
     #[wasm_bindgen]
-    pub fn resize(&mut self, w: u32, h: u32) {
-        self.img = core::resize(&self.img, w, h);
+    pub fn resize(&mut self, w: u32, h: u32) -> Result<(), JsError> {
+        self.img = core::resize(&self.img, w, h).map_err(|e| JsError::new(&e))?;
+        Ok(())
     }
 
     #[wasm_bindgen]
