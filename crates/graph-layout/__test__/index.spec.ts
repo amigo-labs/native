@@ -112,4 +112,29 @@ describe('layoutMany', () => {
     expect(out[0].nodes).toHaveLength(1)
     expect(out[1].nodes).toHaveLength(2)
   })
+
+  it('accepts any rank and minlen without ending the process', () => {
+    const nodes = [0, 4294967295, 4000000000].map((rank, i) => ({ id: `n${i}`, width: 10, height: 10, rank }))
+    const out = layout({ nodes, edges: [] })
+    expect(new Set(out.nodes.map((n) => n.y)).size).toBe(3)
+    const chain = layout({
+      nodes: ['a', 'b', 'c'].map((id) => ({ id, width: 10, height: 10 })),
+      edges: [
+        { source: 'a', target: 'b', minlen: 4294967295 },
+        { source: 'b', target: 'c', minlen: 4294967295 },
+      ],
+    })
+    expect(chain.nodes).toHaveLength(3)
+  })
+
+  it('keeps the distance of empty ranks', () => {
+    const at = (minlen: number) =>
+      layout({
+        nodes: ['a', 'b'].map((id) => ({ id, width: 10, height: 10 })),
+        edges: [{ source: 'a', target: 'b', minlen }],
+        options: { ranksep: 50 },
+      }).nodes[1].y
+    expect(at(1)).toBe(65)
+    expect(at(3)).toBe(165)
+  })
 })
