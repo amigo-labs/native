@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.1](https://github.com/amigo-labs/native/compare/turndown@0.3.0...turndown@0.3.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **jwt:** reject tokens without the expected aud, iss or sub; xlsx column order; dependencies ([bf246db](https://github.com/amigo-labs/native/commit/bf246db131bf86ee50d4180b970f53b60388baef))
+* **turndown:** deeply nested HTML no longer ends the process ([bd1208a](https://github.com/amigo-labs/native/commit/bd1208af05f696bc4cbde1ed3dd8cd2abc5778d9))
+* unsafe URLs, process aborts and Node/browser differences in thirteen packages ([35decbb](https://github.com/amigo-labs/native/commit/35decbb7e651316bc5994f9b15fe12c7c1111888))
+
 ## [0.3.0](https://github.com/amigo-labs/amigo-native/compare/turndown@0.2.0...turndown@0.3.0) (2026-07-21)
 
 
