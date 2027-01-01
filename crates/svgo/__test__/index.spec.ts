@@ -101,3 +101,68 @@ describe('optimizeMany', () => {
     expect(results[1].data).not.toContain('title')
   })
 })
+
+describe('optimize keeps the picture', () => {
+  const data = (svg: string, config = {}) => optimize(svg, config).data
+
+  it('removes the XML declaration instead of writing it as text', () => {
+    const svg = '<?xml version="1.0" encoding="UTF-8"?><svg><rect/></svg>'
+    expect(data(svg)).toBe('<svg><rect/></svg>')
+    expect(data(svg, { removeXmlProcInst: false })).toBe(svg)
+  })
+
+  it('does not escape entities a second time', () => {
+    const svg = '<svg><a href="?a=1&amp;b=2"><rect/></a></svg>'
+    expect(data(svg)).toBe(svg)
+    expect(data(`<svg><text font-family='"A B", serif'>x</text></svg>`)).toBe(
+      '<svg><text font-family="&quot;A B&quot;, serif">x</text></svg>',
+    )
+    const comment = '<svg><!-- a & "b" --><rect/></svg>'
+    expect(data(comment, { removeComments: false })).toBe(comment)
+  })
+
+  it('leaves numbers in names and links alone', () => {
+    const svg = '<svg><image href="logo-1.50.png"/><path id="a1.50" class="b1.50" d="M0 0"/><use href="#a1.50"/></svg>'
+    expect(data(svg)).toBe(svg)
+  })
+
+  it('does not join or misread numbers in path data', () => {
+    expect(data('<svg><path d="M1.0004.5"/></svg>')).toBe('<svg><path d="M1 .5"/></svg>')
+    // `01.5.5` is two flags followed by .5 .5
+    const arc = '<svg><path d="M0 0a5 5 0 01.5.5"/></svg>'
+    expect(data(arc)).toBe(arc)
+  })
+
+  it('does not round a small scale to zero', () => {
+    expect(data('<svg><g transform="scale(0.0004)"><rect/></g></svg>')).toContain('scale(0.0004)')
+  })
+
+  it('keeps the spaces between words in text', () => {
+    const svg = '<svg><text>Hello <tspan>big</tspan> world &amp; more</text></svg>'
+    expect(data(svg)).toBe(svg)
+    expect(data('<svg>\n  <rect/>\n</svg>')).toBe('<svg><rect/></svg>')
+  })
+
+  it('keeps a visible child of a hidden group', () => {
+    expect(data('<svg><g visibility="hidden"><rect visibility="visible"/></g></svg>')).toContain('<rect')
+    expect(data('<svg><g visibility="hidden"><rect/></g></svg>')).not.toContain('<rect')
+  })
+
+  it('clamps rgb() values like a browser', () => {
+    expect(data('<svg><rect fill="rgb(300, -5, 0)"/></svg>')).toContain('#f00')
+  })
+
+  it('returns malformed input unchanged instead of cutting it off', () => {
+    const svg = '<svg><rect/><g><circle/></svg>'
+    expect(data(svg)).toBe(svg)
+  })
+
+  it('accepts any floatPrecision', () => {
+    expect(data('<svg><rect width="1.25"/></svg>', { floatPrecision: 100000 })).toContain('1.25')
+  })
+
+  it('returns extremely deep input unchanged instead of ending the process', () => {
+    const svg = '<g>'.repeat(50000) + '</g>'.repeat(50000)
+    expect(data(svg)).toBe(svg)
+  })
+})

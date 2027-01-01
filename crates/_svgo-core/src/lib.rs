@@ -120,7 +120,8 @@ impl From<&SvgoConfig> for Resolved {
             collapse_groups: or_default(c.collapse_groups, true),
             convert_colors: or_default(c.convert_colors, true),
             collapse_whitespace: or_default(c.collapse_whitespace, true),
-            float_precision: c.float_precision.unwrap_or(3),
+            // An f64 has no more decimals, and `format!` panics above 65535.
+            float_precision: c.float_precision.unwrap_or(3).min(15),
         }
     }
 }
@@ -161,61 +162,140 @@ fn is_container(name: &[u8]) -> bool {
     CONTAINERS.contains(&name)
 }
 
-fn cleanup_number_str(s: &str, precision: u32) -> String {
-    let mut out = String::with_capacity(s.len());
-    let mut token = String::new();
-    let mut had_digit_in_token = false;
-    let mut had_dot_in_token = false;
-    for c in s.chars() {
-        let is_numeric_char = c.is_ascii_digit()
-            || (c == '.' && !had_dot_in_token)
-            || ((c == '-' || c == '+') && token.is_empty())
-            || ((c == 'e' || c == 'E') && had_digit_in_token);
-        if is_numeric_char {
-            if c.is_ascii_digit() {
-                had_digit_in_token = true;
-            }
-            if c == '.' {
-                had_dot_in_token = true;
-            }
-            token.push(c);
-        } else {
-            if !token.is_empty() {
-                out.push_str(&reformat_if_number(&token, precision));
-                token.clear();
-                had_digit_in_token = false;
-                had_dot_in_token = false;
-            }
-            out.push(c);
+/// Attributes that hold a name, a link or a version: `logo-1.50.png` and
+/// `1.10` are not numbers.
+const NOT_NUMERIC_ATTRS: &[&str] = &["id", "class", "href", "lang", "name", "style", "version"];
+
+fn cleanup_numbers_in_attr(name: &str, value: &str, precision: u32) -> String {
+    match name {
+        "d" => cleanup_path(value, precision),
+        "points" | "viewBox" => cleanup_number_str(value, |n| round(n, precision)),
+        "transform" | "gradientTransform" | "patternTransform" => {
+            cleanup_number_str(value, |n| round_significant(n, precision))
         }
+        _ if NOT_NUMERIC_ATTRS.contains(&name)
+            || name.contains(':')
+            || name.starts_with("data-")
+            || !is_number_list(value) =>
+        {
+            value.to_string()
+        }
+        _ => cleanup_number_str(value, |n| round(n, precision)),
     }
-    if !token.is_empty() {
-        out.push_str(&reformat_if_number(&token, precision));
+}
+
+/// Numbers with an optional unit, separated by spaces or commas.
+fn is_number_list(value: &str) -> bool {
+    value
+        .split(|c: char| c.is_ascii_whitespace() || c == ',')
+        .filter(|item| !item.is_empty())
+        .all(|item| {
+            let number = item.trim_end_matches(|c: char| c.is_ascii_alphabetic() || c == '%');
+            item.len() - number.len() <= 4 && number.parse::<f64>().is_ok()
+        })
+}
+
+/// Path data without its arcs: the two flags of an arc may be written without
+/// a separator (`a5 5 0 01.5.5`), so its digits are not simply numbers.
+fn cleanup_path(d: &str, precision: u32) -> String {
+    let mut out = String::with_capacity(d.len());
+    let is_command = |c: char| c.is_ascii_alphabetic() && !matches!(c, 'e' | 'E');
+    let mut rest = d;
+    while !rest.is_empty() {
+        let end = rest
+            .char_indices()
+            .skip(1)
+            .find(|&(_, c)| is_command(c))
+            .map_or(rest.len(), |(i, _)| i);
+        let (segment, tail) = rest.split_at(end);
+        if segment.starts_with(['a', 'A']) {
+            out.push_str(segment);
+        } else {
+            out.push_str(&cleanup_number_str(segment, |n| round(n, precision)));
+        }
+        rest = tail;
     }
     out
 }
 
-fn reformat_if_number(token: &str, precision: u32) -> String {
+fn cleanup_number_str(s: &str, format: impl Fn(f64) -> String) -> String {
+    let mut out = String::with_capacity(s.len());
+    let mut token = String::new();
+    // The last number in `out` when nothing separates it from `token`: in
+    // `1.5.5` the second dot starts the next number.
+    let mut previous: Option<String> = None;
+    let mut flush = |token: &mut String, out: &mut String, adjacent: bool| {
+        if token.is_empty() {
+            return;
+        }
+        let number = reformat_if_number(token, &format);
+        if let Some(previous) = previous.take()
+            && !(previous.contains('.') && number.starts_with('.'))
+        {
+            out.push(' ');
+        }
+        out.push_str(&number);
+        previous = adjacent.then_some(number);
+        token.clear();
+    };
+    for c in s.chars() {
+        let has_digit = token.contains(|c: char| c.is_ascii_digit());
+        if c == '.' && token.contains('.') {
+            flush(&mut token, &mut out, true);
+            token.push(c);
+        } else if c.is_ascii_digit()
+            || c == '.'
+            || (matches!(c, '-' | '+') && token.is_empty())
+            || (matches!(c, 'e' | 'E') && has_digit)
+        {
+            token.push(c);
+        } else {
+            flush(&mut token, &mut out, false);
+            out.push(c);
+        }
+    }
+    flush(&mut token, &mut out, false);
+    out
+}
+
+fn round(n: f64, precision: u32) -> String {
+    let factor = 10f64.powi(precision as i32);
+    let rounded = (n * factor).round() / factor;
+    let formatted = format!("{:.*}", precision as usize, rounded);
+    if !formatted.contains('.') {
+        return formatted;
+    }
+    let trimmed = formatted.trim_end_matches('0').trim_end_matches('.');
+    if trimmed.is_empty() || trimmed == "-" {
+        "0".to_string()
+    } else {
+        trimmed.to_string()
+    }
+}
+
+/// Keeps `precision` significant digits of a number below 1. A factor that is
+/// rounded to 0 makes the picture disappear.
+fn round_significant(n: f64, precision: u32) -> String {
+    let leading_zeros = if n != 0.0 && n.abs() < 1.0 {
+        (-n.abs().log10().floor() - 1.0) as u32
+    } else {
+        0
+    };
+    round(n, (precision + leading_zeros).min(15))
+}
+
+fn reformat_if_number(token: &str, format: impl Fn(f64) -> String) -> String {
     if !token.contains('.') {
         return token.to_string();
     }
-    match token.parse::<f64>() {
-        Ok(n) => {
-            let factor = 10f64.powi(precision as i32);
-            let rounded = (n * factor).round() / factor;
-            let formatted = format!("{:.*}", precision as usize, rounded);
-            if formatted.contains('.') {
-                let trimmed = formatted.trim_end_matches('0').trim_end_matches('.');
-                if trimmed.is_empty() || trimmed == "-" {
-                    "0".to_string()
-                } else {
-                    trimmed.to_string()
-                }
-            } else {
-                formatted
-            }
-        }
-        _ => token.to_string(),
+    let Ok(n) = token.parse::<f64>() else {
+        return token.to_string();
+    };
+    let number = format(n);
+    match number.strip_prefix('0') {
+        // `.5` does not get longer.
+        Some(short) if token.starts_with('.') && short.starts_with('.') => short.to_string(),
+        _ => number,
     }
 }
 
@@ -257,7 +337,8 @@ fn convert_color(v: &str) -> String {
                 parts[2].parse::<i32>(),
             )
         {
-            let hex = format!("#{:02x}{:02x}{:02x}", r & 0xff, g & 0xff, b & 0xff);
+            let [r, g, b] = [r, g, b].map(|c| c.clamp(0, 255));
+            let hex = format!("#{r:02x}{g:02x}{b:02x}");
             return shorten_hex(&hex);
         }
     }
@@ -282,18 +363,33 @@ fn shorten_hex(hex: &str) -> String {
 
 const COLOR_ATTRS: &[&str] = &["fill", "stroke", "stop-color", "color", "flood-color"];
 
-fn is_hidden(attrs: &[(Vec<u8>, Vec<u8>)]) -> bool {
+fn is_hidden(attrs: &[(Vec<u8>, Vec<u8>)], children: &[Node]) -> bool {
     for (k, v) in attrs {
         let kn = std::str::from_utf8(k).unwrap_or("");
         let vn = std::str::from_utf8(v).unwrap_or("").trim();
         if kn == "display" && vn == "none" {
             return true;
         }
-        if kn == "visibility" && vn == "hidden" {
+        if kn == "visibility" && vn == "hidden" && !has_visible_descendant(children) {
             return true;
         }
     }
     false
+}
+
+/// A child can turn the inherited `visibility: hidden` off again.
+fn has_visible_descendant(nodes: &[Node]) -> bool {
+    nodes.iter().any(|n| match n {
+        Node::Element {
+            attrs, children, ..
+        } => {
+            attrs.iter().any(|(k, v)| {
+                (k == b"visibility" && v != b"hidden" && v != b"inherit")
+                    || (k == b"style" && v.windows(10).any(|w| w == b"visibility"))
+            }) || has_visible_descendant(children)
+        }
+        _ => false,
+    })
 }
 
 fn collect_attrs(e: &BytesStart<'_>) -> Vec<(Vec<u8>, Vec<u8>)> {
@@ -322,9 +418,10 @@ fn transform_attrs(attrs: Vec<(Vec<u8>, Vec<u8>)>, cfg: &Resolved) -> Vec<(Vec<u
                 return None;
             }
             if cfg.cleanup_numeric_values
+                && let Ok(kn) = std::str::from_utf8(&k)
                 && let Ok(s) = std::str::from_utf8(&val)
             {
-                val = cleanup_number_str(s, cfg.float_precision).into_bytes();
+                val = cleanup_numbers_in_attr(kn, s, cfg.float_precision).into_bytes();
             }
             if cfg.convert_colors
                 && let Ok(kn) = std::str::from_utf8(&k)
@@ -355,26 +452,15 @@ fn collapse_whitespace_in_attr(s: &str) -> String {
     out
 }
 
-fn write_start(w: &mut Writer<Cursor<Vec<u8>>>, name: &[u8], attrs: &[(Vec<u8>, Vec<u8>)]) {
+/// The values are still escaped as in the source; only a `"` from a value in
+/// single quotes needs escaping now.
+fn start_tag<'a>(name: &'a [u8], attrs: &[(Vec<u8>, Vec<u8>)]) -> BytesStart<'a> {
     let mut el = BytesStart::new(std::str::from_utf8(name).unwrap_or(""));
     for (k, v) in attrs {
-        el.push_attribute((
-            std::str::from_utf8(k).unwrap_or(""),
-            std::str::from_utf8(v).unwrap_or(""),
-        ));
+        let value = String::from_utf8_lossy(v).replace('"', "&quot;");
+        el.push_attribute((k.as_slice(), value.as_bytes()));
     }
-    w.write_event(Event::Start(el)).ok();
-}
-
-fn write_empty(w: &mut Writer<Cursor<Vec<u8>>>, name: &[u8], attrs: &[(Vec<u8>, Vec<u8>)]) {
-    let mut el = BytesStart::new(std::str::from_utf8(name).unwrap_or(""));
-    for (k, v) in attrs {
-        el.push_attribute((
-            std::str::from_utf8(k).unwrap_or(""),
-            std::str::from_utf8(v).unwrap_or(""),
-        ));
-    }
-    w.write_event(Event::Empty(el)).ok();
+    el
 }
 
 // Intermediate node tree — we need a tree to do containment-aware
@@ -396,83 +482,134 @@ enum Node {
     GeneralRef(Vec<u8>),
 }
 
-fn parse(svg: &str, cfg: &Resolved) -> Vec<Node> {
-    let mut reader = Reader::from_str(svg);
-    reader.config_mut().trim_text(cfg.collapse_whitespace);
-    parse_until_end(&mut reader, None)
-}
+/// The passes below are recursive, and an overflow of the call stack ends the
+/// whole process.
+const MAX_DEPTH: usize = 512;
 
-fn parse_until_end(reader: &mut Reader<&[u8]>, close: Option<&[u8]>) -> Vec<Node> {
+/// `None` when the input is not well-formed or nested too deep.
+fn parse(svg: &str) -> Option<Vec<Node>> {
+    struct Open {
+        name: Vec<u8>,
+        attrs: Vec<(Vec<u8>, Vec<u8>)>,
+        children: Vec<Node>,
+    }
+    fn push(open: &mut [Open], out: &mut Vec<Node>, node: Node) {
+        open.last_mut()
+            .map_or(out, |parent| &mut parent.children)
+            .push(node);
+    }
+
+    let mut reader = Reader::from_str(svg);
     let mut out = Vec::new();
-    while let Ok(ev) = reader.read_event() {
-        match ev {
+    let mut open: Vec<Open> = Vec::new();
+    loop {
+        match reader.read_event().ok()? {
             Event::Eof => break,
             Event::Start(e) => {
-                let name = e.name().as_ref().to_vec();
-                let attrs = collect_attrs(&e);
-                let children = parse_until_end(reader, Some(&name));
-                out.push(Node::Element {
+                if open.len() == MAX_DEPTH {
+                    return None;
+                }
+                open.push(Open {
+                    name: e.name().as_ref().to_vec(),
+                    attrs: collect_attrs(&e),
+                    children: Vec::new(),
+                });
+            }
+            Event::End(_) => {
+                let Open {
+                    name,
+                    attrs,
+                    children,
+                } = open.pop()?;
+                let node = Node::Element {
                     name,
                     attrs,
                     children,
                     empty: false,
-                });
-            }
-            Event::End(e) => {
-                if let Some(c) = close
-                    && e.name().as_ref() == c
-                {
-                    return out;
-                }
+                };
+                push(&mut open, &mut out, node);
             }
             Event::Empty(e) => {
                 let name = e.name().as_ref().to_vec();
                 let attrs = collect_attrs(&e);
-                out.push(Node::Element {
-                    name,
-                    attrs,
-                    children: Vec::new(),
-                    empty: true,
-                });
+                push(
+                    &mut open,
+                    &mut out,
+                    Node::Element {
+                        name,
+                        attrs,
+                        children: Vec::new(),
+                        empty: true,
+                    },
+                );
             }
             Event::Text(t) => {
-                out.push(Node::Text(
-                    std::str::from_utf8(t.as_ref()).unwrap_or("").to_string(),
-                ));
+                push(
+                    &mut open,
+                    &mut out,
+                    Node::Text(std::str::from_utf8(t.as_ref()).unwrap_or("").to_string()),
+                );
             }
             Event::CData(c) => {
-                out.push(Node::CData(c.as_ref().to_vec()));
+                push(&mut open, &mut out, Node::CData(c.as_ref().to_vec()));
             }
             Event::Comment(c) => {
-                out.push(Node::Comment(c.as_ref().to_vec()));
+                push(&mut open, &mut out, Node::Comment(c.as_ref().to_vec()));
             }
             Event::Decl(d) => {
-                out.push(Node::Decl(d.as_ref().to_vec()));
+                push(&mut open, &mut out, Node::Decl(d.as_ref().to_vec()));
             }
             Event::PI(p) => {
-                out.push(Node::PI(p.as_ref().to_vec()));
+                push(&mut open, &mut out, Node::PI(p.as_ref().to_vec()));
             }
             Event::DocType(d) => {
-                out.push(Node::DocType(d.as_ref().to_vec()));
+                push(&mut open, &mut out, Node::DocType(d.as_ref().to_vec()));
             }
             Event::GeneralRef(r) => {
-                out.push(Node::GeneralRef(r.as_ref().to_vec()));
+                push(&mut open, &mut out, Node::GeneralRef(r.as_ref().to_vec()));
             }
         }
     }
-    out
+    open.is_empty().then_some(out)
 }
 
-fn transform(nodes: Vec<Node>, cfg: &Resolved) -> Vec<Node> {
+/// Whitespace in these elements is part of the text.
+const TEXT_ELEMENTS: &[&str] = &["text", "title", "desc", "foreignObject"];
+
+/// Trims the text between elements. An entity is a node of its own, so the
+/// space next to one is inside the text.
+fn trim_between_elements(nodes: &mut Vec<Node>) {
+    let is_ref: Vec<bool> = nodes
+        .iter()
+        .map(|n| matches!(n, Node::GeneralRef(_)))
+        .collect();
+    for (i, node) in nodes.iter_mut().enumerate() {
+        if let Node::Text(s) = node {
+            if i == 0 || !is_ref[i - 1] {
+                *s = s.trim_start().to_string();
+            }
+            if !is_ref.get(i + 1).is_some_and(|r| *r) {
+                *s = s.trim_end().to_string();
+            }
+        }
+    }
+    nodes.retain(|n| !matches!(n, Node::Text(s) if s.is_empty()));
+}
+
+fn transform(mut nodes: Vec<Node>, cfg: &Resolved, in_text: bool) -> Vec<Node> {
+    if cfg.collapse_whitespace && !in_text {
+        trim_between_elements(&mut nodes);
+    }
     let mut out: Vec<Node> = Vec::with_capacity(nodes.len());
     for n in nodes {
         match n {
             Node::Comment(_) if cfg.remove_comments => {}
             Node::DocType(_) if cfg.remove_doctype => {}
+            Node::Decl(_) if cfg.remove_xml_proc_inst => {}
             Node::PI(p)
                 if cfg.remove_xml_proc_inst
                     && std::str::from_utf8(&p).is_ok_and(|s| s.starts_with("xml")) => {}
-            Node::Text(s) if cfg.remove_empty_text && s.trim().is_empty() => {}
+            Node::Text(s) if cfg.remove_empty_text && !in_text && s.trim().is_empty() => {}
             Node::Element {
                 name,
                 attrs,
@@ -489,11 +626,12 @@ fn transform(nodes: Vec<Node>, cfg: &Resolved) -> Vec<Node> {
                 if cfg.remove_desc && name_str == "desc" {
                     continue;
                 }
-                if cfg.remove_hidden_elems && is_hidden(&attrs) {
+                if cfg.remove_hidden_elems && is_hidden(&attrs, &children) {
                     continue;
                 }
                 let new_attrs = transform_attrs(attrs, cfg);
-                let new_children = transform(children, cfg);
+                let new_children =
+                    transform(children, cfg, in_text || TEXT_ELEMENTS.contains(&name_str));
 
                 if cfg.remove_useless_defs && name_str == "defs" && new_children.is_empty() {
                     continue;
@@ -557,9 +695,9 @@ fn serialize_node(w: &mut Writer<Cursor<Vec<u8>>>, n: &Node) {
             empty: _,
         } => {
             if children.is_empty() {
-                write_empty(w, name, attrs);
+                w.write_event(Event::Empty(start_tag(name, attrs))).ok();
             } else {
-                write_start(w, name, attrs);
+                w.write_event(Event::Start(start_tag(name, attrs))).ok();
                 for c in children {
                     serialize_node(w, c);
                 }
@@ -577,12 +715,13 @@ fn serialize_node(w: &mut Writer<Cursor<Vec<u8>>>, n: &Node) {
         }
         Node::Comment(bs) => {
             let s = std::str::from_utf8(bs).unwrap_or("");
-            w.write_event(Event::Comment(BytesText::new(s))).ok();
+            w.write_event(Event::Comment(BytesText::from_escaped(s)))
+                .ok();
         }
         Node::Decl(bs) => {
             let s = std::str::from_utf8(bs).unwrap_or("");
-            let text = BytesText::new(s);
-            w.write_event(Event::Text(text)).ok();
+            w.write_event(Event::PI(quick_xml::events::BytesPI::new(s)))
+                .ok();
         }
         Node::PI(bs) => {
             let s = std::str::from_utf8(bs).unwrap_or("");
@@ -591,7 +730,8 @@ fn serialize_node(w: &mut Writer<Cursor<Vec<u8>>>, n: &Node) {
         }
         Node::DocType(bs) => {
             let s = std::str::from_utf8(bs).unwrap_or("");
-            w.write_event(Event::DocType(BytesText::new(s))).ok();
+            w.write_event(Event::DocType(BytesText::from_escaped(s)))
+                .ok();
         }
         Node::GeneralRef(bs) => {
             let s = std::str::from_utf8(bs).unwrap_or("");
@@ -601,20 +741,22 @@ fn serialize_node(w: &mut Writer<Cursor<Vec<u8>>>, n: &Node) {
     }
 }
 
-fn optimize_pass(svg: &str, cfg: &Resolved) -> String {
-    let nodes = parse(svg, cfg);
-    let transformed = transform(nodes, cfg);
-    serialize(&transformed)
+fn optimize_pass(svg: &str, cfg: &Resolved) -> Option<String> {
+    let nodes = parse(svg)?;
+    Some(serialize(&transform(nodes, cfg, false)))
 }
 
+/// Input that is not well-formed or nested too deep comes back unchanged.
 pub fn optimize(svg: &str, config: &SvgoConfig) -> SvgoResult {
     let resolved: Resolved = config.into();
     let input_bytes = svg.len() as u32;
 
-    let mut data = optimize_pass(svg, &resolved);
+    let mut data = optimize_pass(svg, &resolved).unwrap_or_else(|| svg.to_string());
     if config.multipass.unwrap_or(false) {
         for _ in 0..4 {
-            let next = optimize_pass(&data, &resolved);
+            let Some(next) = optimize_pass(&data, &resolved) else {
+                break;
+            };
             if next.len() >= data.len() {
                 break;
             }
