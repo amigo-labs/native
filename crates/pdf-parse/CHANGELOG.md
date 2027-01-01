@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.1](https://github.com/amigo-labs/native/compare/pdf-parse@0.3.0...pdf-parse@0.3.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **jwt:** reject tokens without the expected aud, iss or sub; xlsx column order; dependencies ([bf246db](https://github.com/amigo-labs/native/commit/bf246db131bf86ee50d4180b970f53b60388baef))
+* **pdf-parse:** a PDF the library gives up on no longer ends the process ([f5e44d0](https://github.com/amigo-labs/native/commit/f5e44d0016c2f5e1221b303f618128bd35e2aba5))
+* unsafe URLs, process aborts and Node/browser differences in thirteen packages ([35decbb](https://github.com/amigo-labs/native/commit/35decbb7e651316bc5994f9b15fe12c7c1111888))
+
 ## [0.3.0](https://github.com/amigo-labs/amigo-native/compare/pdf-parse@0.2.0...pdf-parse@0.3.0) (2026-07-21)
 
 
