@@ -1,9 +1,9 @@
 {
   "crate": "csv",
-  "generatedAt": "2026-12-25T22:58:07.204Z",
-  "commit": "9495462",
+  "generatedAt": "2027-01-01T10:49:49.375Z",
+  "commit": "35decbb",
   "runner": "linux-x64",
-  "nodeVersion": "v26.15.1",
+  "nodeVersion": "v24.24.0",
   "suites": [
     {
       "file": "crates/csv/__bench__/index.bench.ts",
@@ -11,39 +11,27 @@
       "entries": [
         {
           "name": "@amigo-labs/csv (napi)",
-          "hz": 17039.98,
-          "rme": 0.66,
-          "samples": 17040
-        },
-        {
-          "name": "@amigo-labs/csv (wasm)",
-          "hz": 11885.32,
-          "rme": 0.63,
-          "samples": 11886
+          "hz": 11975.29,
+          "rme": 0.23,
+          "samples": 11976
         },
         {
           "name": "@amigo-labs/csv (napi) (parseToJson)",
-          "hz": 17528.5,
-          "rme": 0.39,
-          "samples": 17529
-        },
-        {
-          "name": "@amigo-labs/csv (wasm) (parseToJson)",
-          "hz": 12528.06,
-          "rme": 0.46,
-          "samples": 12529
+          "hz": 12084.71,
+          "rme": 0.19,
+          "samples": 12085
         },
         {
           "name": "csv-parse (sync)",
-          "hz": 4336.44,
-          "rme": 0.55,
-          "samples": 4337
+          "hz": 3537.47,
+          "rme": 0.43,
+          "samples": 3538
         },
         {
           "name": "papaparse",
-          "hz": 9518.82,
-          "rme": 8.82,
-          "samples": 9519
+          "hz": 8333.76,
+          "rme": 8.35,
+          "samples": 8334
         }
       ]
     },
@@ -53,39 +41,27 @@
       "entries": [
         {
           "name": "@amigo-labs/csv (napi)",
-          "hz": 263.19,
-          "rme": 1.28,
-          "samples": 264
-        },
-        {
-          "name": "@amigo-labs/csv (wasm)",
-          "hz": 132.97,
-          "rme": 1.73,
-          "samples": 134
+          "hz": 172.98,
+          "rme": 1.72,
+          "samples": 173
         },
         {
           "name": "@amigo-labs/csv (napi) (parseToJson)",
-          "hz": 261.98,
-          "rme": 1.34,
-          "samples": 262
-        },
-        {
-          "name": "@amigo-labs/csv (wasm) (parseToJson)",
-          "hz": 188.65,
-          "rme": 1.21,
-          "samples": 189
+          "hz": 172.59,
+          "rme": 1.93,
+          "samples": 173
         },
         {
           "name": "csv-parse (sync)",
-          "hz": 40.29,
-          "rme": 0.71,
+          "hz": 34.99,
+          "rme": 0.31,
           "samples": 64
         },
         {
           "name": "papaparse",
-          "hz": 95.93,
-          "rme": 11.14,
-          "samples": 98
+          "hz": 98.26,
+          "rme": 8.48,
+          "samples": 99
         }
       ]
     },
@@ -95,27 +71,27 @@
       "entries": [
         {
           "name": "@amigo-labs/csv (napi)",
-          "hz": 10.54,
-          "rme": 2.76,
-          "samples": 106
+          "hz": 9.58,
+          "rme": 2.26,
+          "samples": 96
         },
         {
           "name": "@amigo-labs/csv (napi) (parseToJson)",
-          "hz": 10.47,
-          "rme": 2.84,
-          "samples": 105
+          "hz": 9.54,
+          "rme": 2.38,
+          "samples": 96
         },
         {
           "name": "csv-parse (sync)",
-          "hz": 1.83,
-          "rme": 5.24,
-          "samples": 19
+          "hz": 1.55,
+          "rme": 1.39,
+          "samples": 16
         },
         {
           "name": "papaparse",
-          "hz": 5.68,
-          "rme": 2.33,
-          "samples": 57
+          "hz": 5.25,
+          "rme": 1.91,
+          "samples": 53
         }
       ]
     }

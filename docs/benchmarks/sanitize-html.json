@@ -1,9 +1,9 @@
 {
   "crate": "sanitize-html",
-  "generatedAt": "2026-12-25T22:58:07.204Z",
-  "commit": "9495462",
+  "generatedAt": "2027-01-01T10:49:49.375Z",
+  "commit": "35decbb",
   "runner": "linux-x64",
-  "nodeVersion": "v26.15.1",
+  "nodeVersion": "v24.24.0",
   "suites": [
     {
       "file": "crates/sanitize-html/__bench__/index.bench.ts",
@@ -11,27 +11,21 @@
       "entries": [
         {
           "name": "@amigo-labs/sanitize-html (napi)",
-          "hz": 50830.18,
-          "rme": 0.45,
-          "samples": 50831
-        },
-        {
-          "name": "@amigo-labs/sanitize-html (wasm)",
-          "hz": 49752.95,
-          "rme": 0.23,
-          "samples": 49753
+          "hz": 50963.77,
+          "rme": 0.09,
+          "samples": 50964
         },
         {
           "name": "sanitize-html (npm)",
-          "hz": 29952.91,
-          "rme": 6.63,
-          "samples": 29953
+          "hz": 22404.2,
+          "rme": 8.61,
+          "samples": 22405
         },
         {
           "name": "isomorphic-dompurify",
-          "hz": 5315.88,
-          "rme": 5.98,
-          "samples": 5316
+          "hz": 3558.68,
+          "rme": 6.54,
+          "samples": 3559
         }
       ]
     },
@@ -41,27 +35,21 @@
       "entries": [
         {
           "name": "@amigo-labs/sanitize-html (napi)",
-          "hz": 12032.69,
-          "rme": 0.54,
-          "samples": 12033
-        },
-        {
-          "name": "@amigo-labs/sanitize-html (wasm)",
-          "hz": 8484.26,
-          "rme": 0.2,
-          "samples": 8485
+          "hz": 8423.76,
+          "rme": 0.1,
+          "samples": 8424
         },
         {
           "name": "sanitize-html (npm)",
-          "hz": 4014.89,
-          "rme": 4.51,
-          "samples": 4015
+          "hz": 2905.77,
+          "rme": 5.07,
+          "samples": 2910
         },
         {
           "name": "isomorphic-dompurify",
-          "hz": 461.73,
-          "rme": 4.2,
-          "samples": 462
+          "hz": 361.84,
+          "rme": 5.35,
+          "samples": 362
         }
       ]
     },
@@ -71,26 +59,20 @@
       "entries": [
         {
           "name": "@amigo-labs/sanitize-html (napi)",
-          "hz": 446.29,
-          "rme": 2.56,
-          "samples": 447
-        },
-        {
-          "name": "@amigo-labs/sanitize-html (wasm)",
-          "hz": 328.95,
-          "rme": 1.58,
-          "samples": 329
+          "hz": 307.35,
+          "rme": 2.8,
+          "samples": 308
         },
         {
           "name": "sanitize-html (npm)",
-          "hz": 93.97,
-          "rme": 9.33,
-          "samples": 95
+          "hz": 71.36,
+          "rme": 12.98,
+          "samples": 72
         },
         {
           "name": "isomorphic-dompurify",
-          "hz": 13.09,
-          "rme": 2.82,
+          "hz": 11.16,
+          "rme": 3.12,
           "samples": 64
         }
       ]
@@ -101,27 +83,27 @@
       "entries": [
         {
           "name": "sanitize-html (npm)",
-          "hz": 37584.18,
-          "rme": 7.75,
-          "samples": 37731
+          "hz": 28549.53,
+          "rme": 8.11,
+          "samples": 28550
         },
         {
           "name": "regex-wrapper + amigo",
-          "hz": 29495.25,
-          "rme": 0.23,
-          "samples": 29496
+          "hz": 29046.19,
+          "rme": 0.12,
+          "samples": 29047
         },
         {
           "name": "tokenizer-wrapper + amigo",
-          "hz": 27505.34,
-          "rme": 0.32,
-          "samples": 27506
+          "hz": 27856.46,
+          "rme": 0.13,
+          "samples": 27857
         },
         {
           "name": "amigo (baseline, no transform)",
-          "hz": 30633.14,
-          "rme": 0.52,
-          "samples": 30634
+          "hz": 30740.3,
+          "rme": 0.09,
+          "samples": 30741
         }
       ]
     },
@@ -131,27 +113,27 @@
       "entries": [
         {
           "name": "sanitize-html (npm)",
-          "hz": 1863.22,
-          "rme": 5.14,
-          "samples": 1864
+          "hz": 1315.5,
+          "rme": 5.98,
+          "samples": 1316
         },
         {
           "name": "regex-wrapper + amigo",
-          "hz": 5151.42,
-          "rme": 0.53,
-          "samples": 5152
+          "hz": 4160.96,
+          "rme": 0.33,
+          "samples": 4161
         },
         {
           "name": "tokenizer-wrapper + amigo",
-          "hz": 3418.66,
-          "rme": 0.65,
-          "samples": 3419
+          "hz": 2841.69,
+          "rme": 0.91,
+          "samples": 2842
         },
         {
           "name": "amigo (baseline, no transform)",
-          "hz": 7073.25,
-          "rme": 0.22,
-          "samples": 7074
+          "hz": 5065.64,
+          "rme": 0.09,
+          "samples": 5066
         }
       ]
     },
@@ -161,27 +143,27 @@
       "entries": [
         {
           "name": "sanitize-html (npm)",
-          "hz": 285.19,
-          "rme": 5.8,
-          "samples": 286
+          "hz": 198.17,
+          "rme": 6.09,
+          "samples": 199
         },
         {
           "name": "regex-wrapper + amigo",
-          "hz": 678.8,
-          "rme": 0.76,
-          "samples": 679
+          "hz": 508.21,
+          "rme": 0.65,
+          "samples": 509
         },
         {
           "name": "tokenizer-wrapper + amigo",
-          "hz": 246.53,
-          "rme": 0.76,
-          "samples": 247
+          "hz": 308.71,
+          "rme": 0.74,
+          "samples": 309
         },
         {
           "name": "amigo (baseline, no transform)",
-          "hz": 966.16,
-          "rme": 0.26,
-          "samples": 967
+          "hz": 650.76,
+          "rme": 0.51,
+          "samples": 651
         }
       ]
     },
@@ -191,15 +173,15 @@
       "entries": [
         {
           "name": "sanitize-html (npm)",
-          "hz": 185.24,
-          "rme": 7.79,
-          "samples": 186
+          "hz": 145.48,
+          "rme": 9.11,
+          "samples": 146
         },
         {
           "name": "tokenizer-wrapper + amigo",
-          "hz": 244.35,
-          "rme": 0.95,
-          "samples": 245
+          "hz": 315.76,
+          "rme": 0.7,
+          "samples": 316
         }
       ]
     }

@@ -1,9 +1,9 @@
 {
   "crate": "turndown",
-  "generatedAt": "2026-12-25T22:58:07.204Z",
-  "commit": "9495462",
+  "generatedAt": "2027-01-01T10:49:49.375Z",
+  "commit": "35decbb",
   "runner": "linux-x64",
-  "nodeVersion": "v26.15.1",
+  "nodeVersion": "v24.24.0",
   "suites": [
     {
       "file": "crates/turndown/__bench__/index.bench.ts",
@@ -11,21 +11,15 @@
       "entries": [
         {
           "name": "@amigo-labs/turndown (napi)",
-          "hz": 226509.28,
-          "rme": 0.18,
-          "samples": 226510
-        },
-        {
-          "name": "@amigo-labs/turndown (wasm)",
-          "hz": 157125.25,
-          "rme": 0.15,
-          "samples": 157126
+          "hz": 185701.36,
+          "rme": 0.11,
+          "samples": 185702
         },
         {
           "name": "turndown",
-          "hz": 17154.28,
-          "rme": 7.46,
-          "samples": 17227
+          "hz": 11869.35,
+          "rme": 8.93,
+          "samples": 11870
         }
       ]
     },
@@ -35,21 +29,15 @@
       "entries": [
         {
           "name": "@amigo-labs/turndown (napi)",
-          "hz": 8762.72,
-          "rme": 0.22,
-          "samples": 8764
-        },
-        {
-          "name": "@amigo-labs/turndown (wasm)",
-          "hz": 7822.37,
+          "hz": 7595.53,
           "rme": 0.63,
-          "samples": 7823
+          "samples": 7596
         },
         {
           "name": "turndown",
-          "hz": 916.58,
-          "rme": 4.11,
-          "samples": 917
+          "hz": 788.87,
+          "rme": 0.39,
+          "samples": 789
         }
       ]
     }

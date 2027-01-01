@@ -1,9 +1,9 @@
 {
   "crate": "svgo",
-  "generatedAt": "2026-12-25T22:58:07.204Z",
-  "commit": "9495462",
+  "generatedAt": "2027-01-01T10:49:49.375Z",
+  "commit": "35decbb",
   "runner": "linux-x64",
-  "nodeVersion": "v26.15.1",
+  "nodeVersion": "v24.24.0",
   "suites": [
     {
       "file": "crates/svgo/__bench__/index.bench.ts",
@@ -11,21 +11,15 @@
       "entries": [
         {
           "name": "@amigo-labs/svgo (napi)",
-          "hz": 204906.17,
-          "rme": 0.22,
-          "samples": 204907
-        },
-        {
-          "name": "@amigo-labs/svgo (wasm)",
-          "hz": 139853,
-          "rme": 0.23,
-          "samples": 139854
+          "hz": 149885.99,
+          "rme": 0.15,
+          "samples": 149886
         },
         {
           "name": "svgo",
-          "hz": 11820.77,
-          "rme": 2.46,
-          "samples": 11821
+          "hz": 6433.44,
+          "rme": 1.53,
+          "samples": 6434
         }
       ]
     },
@@ -35,21 +29,15 @@
       "entries": [
         {
           "name": "@amigo-labs/svgo (napi)",
-          "hz": 7727.6,
-          "rme": 0.21,
-          "samples": 7728
-        },
-        {
-          "name": "@amigo-labs/svgo (wasm)",
-          "hz": 5607.8,
-          "rme": 0.15,
-          "samples": 5608
+          "hz": 6102.1,
+          "rme": 0.44,
+          "samples": 6103
         },
         {
           "name": "svgo",
-          "hz": 486.94,
-          "rme": 1.45,
-          "samples": 487
+          "hz": 494.83,
+          "rme": 1.5,
+          "samples": 495
         }
       ]
     }

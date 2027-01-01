@@ -4,18 +4,18 @@ Every scenario of every package, in operations per second (higher is better). Th
 
 ## bm25
 
-**Median:** Native 2.45 ×, WASM 2.01 × · [npm](https://www.npmjs.com/package/@amigo-labs/bm25) · [README](https://github.com/amigo-labs/native/blob/main/crates/bm25/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/bm25.md)
+**Median:** Native 1.93 × · [npm](https://www.npmjs.com/package/@amigo-labs/bm25) · [README](https://github.com/amigo-labs/native/blob/main/crates/bm25/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/bm25.md)
 
 <div style="overflow-x: auto; contain: inline-size">
 
 | Scenario | Native | WASM | Fastest alternative |
 |:---|---:|---:|:---|
-| index build (1000 docs) | 320 (3.3 ×) | 256 (2.63 ×) | wink-bm25-text-search: 97.1 |
-| query (1000 docs indexed) | 21,300 (1.61 ×) | 18,300 (1.39 ×) | wink-bm25-text-search: 13,200 |
+| index build (1000 docs) | 312 (2.49 ×) | – | wink-bm25-text-search: 126 |
+| query (1000 docs indexed) | 11,500 (1.38 ×) | – | wink-bm25-text-search: 8,310 |
 
 </div>
 
-Measured with Node.js 26.15.1 on 25 Dec 2026.
+Measured with Node.js 24.24.0 on 1 Jan 2027.
 
 ## commonmark
 
@@ -36,35 +36,35 @@ Measured with Node.js 26.15.1 on 25 Dec 2026.
 
 ## csv
 
-**Median:** Native 1.85 ×, WASM 1.35 × · [npm](https://www.npmjs.com/package/@amigo-labs/csv) · [README](https://github.com/amigo-labs/native/blob/main/crates/csv/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/csv.md)
+**Median:** Native 1.76 × · [npm](https://www.npmjs.com/package/@amigo-labs/csv) · [README](https://github.com/amigo-labs/native/blob/main/crates/csv/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/csv.md)
 
 <div style="overflow-x: auto; contain: inline-size">
 
 | Scenario | Native | WASM | Fastest alternative |
 |:---|---:|---:|:---|
-| csv parse - 100 rows, 5 cols | 17,500 (1.84 ×) | 12,500 (1.32 ×) | papaparse: 9,520 |
-| csv parse - 10,000 rows, 5 cols | 263 (2.74 ×) | 189 (1.97 ×) | papaparse: 95.9 |
-| csv parse - 100,000 rows, 10 cols | 10.5 (1.86 ×) | – | papaparse: 5.68 |
+| csv parse - 100 rows, 5 cols | 12,100 (1.45 ×) | – | papaparse: 8,330 |
+| csv parse - 10,000 rows, 5 cols | 173 (1.76 ×) | – | papaparse: 98.3 |
+| csv parse - 100,000 rows, 10 cols | 9.58 (1.82 ×) | – | papaparse: 5.25 |
 
 </div>
 
-Measured with Node.js 26.15.1 on 25 Dec 2026.
+Measured with Node.js 24.24.0 on 1 Jan 2027.
 
 ## deepmerge
 
-**Median:** Native 4.18 ×, WASM 0.48 × · [npm](https://www.npmjs.com/package/@amigo-labs/deepmerge) · [README](https://github.com/amigo-labs/native/blob/main/crates/deepmerge/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/deepmerge.md)
+**Median:** Native 5.08 × · [npm](https://www.npmjs.com/package/@amigo-labs/deepmerge) · [README](https://github.com/amigo-labs/native/blob/main/crates/deepmerge/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/deepmerge.md)
 
 <div style="overflow-x: auto; contain: inline-size">
 
 | Scenario | Native | WASM | Fastest alternative |
 |:---|---:|---:|:---|
-| deepmerge — flat 4-key objects | 3,990,000 (3 ×) | 267,000 (0.201 ×) | deepmerge: 1,330,000 |
-| deepmerge — deep (10 levels) | 229,000 (5.28 ×) | 59,700 (1.38 ×) | deepmerge: 43,300 |
-| deepmerge — 1000 items arrays | 3,680 (4.18 ×) | 420 (0.477 ×) | deepmerge: 880 |
+| deepmerge — flat 4-key objects | 3,170,000 (3.15 ×) | – | deepmerge: 1,010,000 |
+| deepmerge — deep (10 levels) | 216,000 (5.87 ×) | – | deepmerge: 36,700 |
+| deepmerge — 1000 items arrays | 3,430 (5.08 ×) | – | deepmerge: 675 |
 
 </div>
 
-Measured with Node.js 26.15.1 on 25 Dec 2026.
+Measured with Node.js 24.24.0 on 1 Jan 2027.
 
 ## diff
 
@@ -135,34 +135,34 @@ Measured with Node.js 26.15.1 on 25 Dec 2026.
 
 ## graph-layout
 
-**Median:** Native 66.7 ×, WASM 92.6 × · [npm](https://www.npmjs.com/package/@amigo-labs/graph-layout) · [README](https://github.com/amigo-labs/native/blob/main/crates/graph-layout/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/graph-layout.md)
+**Median:** Native 56.3 × · [npm](https://www.npmjs.com/package/@amigo-labs/graph-layout) · [README](https://github.com/amigo-labs/native/blob/main/crates/graph-layout/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/graph-layout.md)
 
 <div style="overflow-x: auto; contain: inline-size">
 
 | Scenario | Native | WASM | Fastest alternative |
 |:---|---:|---:|:---|
-| small (20 nodes, 25 edges) | 12,600 (52.9 ×) | 16,800 (70 ×) | @dagrejs/dagre: 239 |
-| medium (100 nodes, 140 edges) | 2,300 (80.5 ×) | 3,300 (115 ×) | @dagrejs/dagre: 28.6 |
+| small (20 nodes, 25 edges) | 10,400 (46 ×) | – | @dagrejs/dagre: 227 |
+| medium (100 nodes, 140 edges) | 1,950 (66.5 ×) | – | @dagrejs/dagre: 29.3 |
 
 </div>
 
-Measured with Node.js 26.15.1 on 25 Dec 2026.
+Measured with Node.js 24.24.0 on 1 Jan 2027.
 
 ## jimp
 
-**Median:** Native 9.2 ×, WASM 5.29 × · [npm](https://www.npmjs.com/package/@amigo-labs/jimp) · [README](https://github.com/amigo-labs/native/blob/main/crates/jimp/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/jimp.md)
+**Median:** Native 7.76 × · [npm](https://www.npmjs.com/package/@amigo-labs/jimp) · [README](https://github.com/amigo-labs/native/blob/main/crates/jimp/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/jimp.md)
 
 <div style="overflow-x: auto; contain: inline-size">
 
 | Scenario | Native | WASM | Fastest alternative |
 |:---|---:|---:|:---|
-| JPEG thumbnail (1024×768 → 256×192, PNG out) | 57.5 (9.2 ×) | 33.1 (5.29 ×) | jimp: 6.25 |
-| PNG thumbnail (1024×768 → 256×192, PNG out) | 68.3 (5.42 ×) | 48.2 (3.82 ×) | jimp: 12.6 |
-| filters on a decoded 1024×768 image (greyscale + invert) | 425 (28.6 ×) | 252 (17 ×) | jimp: 14.9 |
+| JPEG thumbnail (1024×768 → 256×192, PNG out) | 64.8 (7.76 ×) | – | jimp: 8.34 |
+| PNG thumbnail (1024×768 → 256×192, PNG out) | 90 (4.81 ×) | – | jimp: 18.7 |
+| filters on a decoded 1024×768 image (greyscale + invert) | 402 (34.5 ×) | – | jimp: 11.7 |
 
 </div>
 
-Measured with Node.js 26.15.1 on 25 Dec 2026.
+Measured with Node.js 24.24.0 on 1 Jan 2027.
 
 ## jose
 
@@ -215,19 +215,19 @@ Measured with Node.js 26.15.1 on 25 Dec 2026.
 
 ## minisearch
 
-**Median:** Native 4.29 ×, WASM 3.79 × · [npm](https://www.npmjs.com/package/@amigo-labs/minisearch) · [README](https://github.com/amigo-labs/native/blob/main/crates/minisearch/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/minisearch.md)
+**Median:** Native 2.37 × · [npm](https://www.npmjs.com/package/@amigo-labs/minisearch) · [README](https://github.com/amigo-labs/native/blob/main/crates/minisearch/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/minisearch.md)
 
 <div style="overflow-x: auto; contain: inline-size">
 
 | Scenario | Native | WASM | Fastest alternative |
 |:---|---:|---:|:---|
-| index build (1000 docs) | 393 (1.42 ×) | 344 (1.25 ×) | minisearch: 276 |
-| query (1000 docs indexed) | 21,300 (4.29 ×) | 18,800 (3.79 ×) | minisearch search: 4,970 |
-| autosuggest | 192,000 (72.3 ×) | 154,000 (58.3 ×) | minisearch autoSuggest: 2,650 |
+| index build (1000 docs) | 349 (1.27 ×) | – | minisearch: 275 |
+| query (1000 docs indexed) | 11,400 (2.37 ×) | – | minisearch search: 4,800 |
+| autosuggest | 122,000 (46.4 ×) | – | minisearch autoSuggest: 2,640 |
 
 </div>
 
-Measured with Node.js 26.15.1 on 25 Dec 2026.
+Measured with Node.js 24.24.0 on 1 Jan 2027.
 
 ## pdf
 
@@ -247,66 +247,66 @@ Measured with Node.js 26.15.1 on 25 Dec 2026.
 
 ## pdf-parse
 
-**Median:** Native 1.96 ×, WASM 4.3 × · [npm](https://www.npmjs.com/package/@amigo-labs/pdf-parse) · [README](https://github.com/amigo-labs/native/blob/main/crates/pdf-parse/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/pdf-parse.md)
+**Median:** Native 3.35 × · [npm](https://www.npmjs.com/package/@amigo-labs/pdf-parse) · [README](https://github.com/amigo-labs/native/blob/main/crates/pdf-parse/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/pdf-parse.md)
 
 <div style="overflow-x: auto; contain: inline-size">
 
 | Scenario | Native | WASM | Fastest alternative |
 |:---|---:|---:|:---|
-| example.pdf (~580 bytes) | 3,060 (1.42 ×) | 14,700 (6.82 ×) | pdf-parse: 2,160 |
-| 20-page text report | 103 (2.5 ×) | 73 (1.77 ×) | pdf-parse: 41.1 |
+| example.pdf (~580 bytes) | 7,410 (3.72 ×) | – | pdf-parse: 1,990 |
+| 20-page text report | 97.2 (2.98 ×) | – | pdf-parse: 32.6 |
 
 </div>
 
-Measured with Node.js 26.15.1 on 25 Dec 2026.
+Measured with Node.js 24.24.0 on 1 Jan 2027.
 
 ## pngjs
 
-**Median:** Native 2.25 ×, WASM 1.51 × · [npm](https://www.npmjs.com/package/@amigo-labs/pngjs) · [README](https://github.com/amigo-labs/native/blob/main/crates/pngjs/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/pngjs.md)
+**Median:** Native 2.26 × · [npm](https://www.npmjs.com/package/@amigo-labs/pngjs) · [README](https://github.com/amigo-labs/native/blob/main/crates/pngjs/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/pngjs.md)
 
 <div style="overflow-x: auto; contain: inline-size">
 
 | Scenario | Native | WASM | Fastest alternative |
 |:---|---:|---:|:---|
-| decode 128×128 | 5,720 (5.79 ×) | 3,970 (4.02 ×) | pngjs: 988 |
-| encode 128×128 | 195 (0.417 ×) | 146 (0.313 ×) | pngjs: 467 |
-| decode 1024×768 | 125 (4.07 ×) | 83.1 (2.71 ×) | pngjs: 30.7 |
-| encode 1024×768 | 4.09 (0.352 ×) | 3.05 (0.263 ×) | pngjs: 11.6 |
+| decode 128×128 | 5,530 (5.25 ×) | – | pngjs: 1,050 |
+| encode 128×128 | 179 (0.368 ×) | – | pngjs: 485 |
+| decode 1024×768 | 126 (4.16 ×) | – | pngjs: 30.3 |
+| encode 1024×768 | 3.87 (0.337 ×) | – | pngjs: 11.5 |
 
 </div>
 
-Measured with Node.js 26.15.1 on 25 Dec 2026.
+Measured with Node.js 24.24.0 on 1 Jan 2027.
 
 ## sanitize-html
 
-**Median:** Native 3 ×, WASM 2.11 × · [npm](https://www.npmjs.com/package/@amigo-labs/sanitize-html) · [README](https://github.com/amigo-labs/native/blob/main/crates/sanitize-html/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/sanitize-html.md)
+**Median:** Native 2.9 × · [npm](https://www.npmjs.com/package/@amigo-labs/sanitize-html) · [README](https://github.com/amigo-labs/native/blob/main/crates/sanitize-html/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/sanitize-html.md)
 
 <div style="overflow-x: auto; contain: inline-size">
 
 | Scenario | Native | WASM | Fastest alternative |
 |:---|---:|---:|:---|
-| sanitize - small safe HTML (~200 chars) | 50,800 (1.7 ×) | 49,800 (1.66 ×) | sanitize-html (npm): 30,000 |
-| sanitize - medium with XSS (~2 KB) | 12,000 (3 ×) | 8,480 (2.11 ×) | sanitize-html (npm): 4,010 |
-| sanitize - large document (~100 KB) | 446 (4.75 ×) | 329 (3.5 ×) | sanitize-html (npm): 94 |
+| sanitize - small safe HTML (~200 chars) | 51,000 (2.27 ×) | – | sanitize-html (npm): 22,400 |
+| sanitize - medium with XSS (~2 KB) | 8,420 (2.9 ×) | – | sanitize-html (npm): 2,910 |
+| sanitize - large document (~100 KB) | 307 (4.31 ×) | – | sanitize-html (npm): 71.4 |
 
 </div>
 
-Measured with Node.js 26.15.1 on 25 Dec 2026.
+Measured with Node.js 24.24.0 on 1 Jan 2027.
 
 ## sentences
 
-**Median:** Native 1.9 ×, WASM 1.32 × · [npm](https://www.npmjs.com/package/@amigo-labs/sentences) · [README](https://github.com/amigo-labs/native/blob/main/crates/sentences/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/sentences.md)
+**Median:** Native 2.04 × · [npm](https://www.npmjs.com/package/@amigo-labs/sentences) · [README](https://github.com/amigo-labs/native/blob/main/crates/sentences/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/sentences.md)
 
 <div style="overflow-x: auto; contain: inline-size">
 
 | Scenario | Native | WASM | Fastest alternative |
 |:---|---:|---:|:---|
-| short (~50 chars, 4 sentences) | 152,000 (0.362 ×) | 234,000 (0.556 ×) | sbd: 421,000 |
-| medium (~5 KB, 50 sentences) | 49,900 (4.6 ×) | 32,400 (2.99 ×) | sbd: 10,800 |
+| short (~50 chars, 4 sentences) | 122,000 (0.336 ×) | – | sbd: 362,000 |
+| medium (~5 KB, 50 sentences) | 43,300 (4.61 ×) | – | sbd: 9,380 |
 
 </div>
 
-Measured with Node.js 26.15.1 on 25 Dec 2026.
+Measured with Node.js 24.24.0 on 1 Jan 2027.
 
 ## slugify
 
@@ -343,50 +343,50 @@ Measured with Node.js 26.15.1 on 25 Dec 2026.
 
 ## svgo
 
-**Median:** Native 16.6 ×, WASM 11.7 × · [npm](https://www.npmjs.com/package/@amigo-labs/svgo) · [README](https://github.com/amigo-labs/native/blob/main/crates/svgo/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/svgo.md)
+**Median:** Native 17.8 × · [npm](https://www.npmjs.com/package/@amigo-labs/svgo) · [README](https://github.com/amigo-labs/native/blob/main/crates/svgo/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/svgo.md)
 
 <div style="overflow-x: auto; contain: inline-size">
 
 | Scenario | Native | WASM | Fastest alternative |
 |:---|---:|---:|:---|
-| icon (~200 bytes) | 205,000 (17.3 ×) | 140,000 (11.8 ×) | svgo: 11,800 |
-| medium (~5 KB, 50 paths) | 7,730 (15.9 ×) | 5,610 (11.5 ×) | svgo: 487 |
+| icon (~200 bytes) | 150,000 (23.3 ×) | – | svgo: 6,430 |
+| medium (~5 KB, 50 paths) | 6,100 (12.3 ×) | – | svgo: 495 |
 
 </div>
 
-Measured with Node.js 26.15.1 on 25 Dec 2026.
+Measured with Node.js 24.24.0 on 1 Jan 2027.
 
 ## turndown
 
-**Median:** Native 11.4 ×, WASM 8.85 × · [npm](https://www.npmjs.com/package/@amigo-labs/turndown) · [README](https://github.com/amigo-labs/native/blob/main/crates/turndown/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/turndown.md)
+**Median:** Native 12.6 × · [npm](https://www.npmjs.com/package/@amigo-labs/turndown) · [README](https://github.com/amigo-labs/native/blob/main/crates/turndown/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/turndown.md)
 
 <div style="overflow-x: auto; contain: inline-size">
 
 | Scenario | Native | WASM | Fastest alternative |
 |:---|---:|---:|:---|
-| small (~100 bytes) | 227,000 (13.2 ×) | 157,000 (9.16 ×) | turndown: 17,200 |
-| medium (~5 KB) | 8,760 (9.56 ×) | 7,820 (8.53 ×) | turndown: 917 |
+| small (~100 bytes) | 186,000 (15.6 ×) | – | turndown: 11,900 |
+| medium (~5 KB) | 7,600 (9.63 ×) | – | turndown: 789 |
 
 </div>
 
-Measured with Node.js 26.15.1 on 25 Dec 2026.
+Measured with Node.js 24.24.0 on 1 Jan 2027.
 
 ## xlsx
 
-**Median:** Native 2.2 ×, WASM 2.28 × · [npm](https://www.npmjs.com/package/@amigo-labs/xlsx) · [README](https://github.com/amigo-labs/native/blob/main/crates/xlsx/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/xlsx.md)
+**Median:** Native 2.1 × · [npm](https://www.npmjs.com/package/@amigo-labs/xlsx) · [README](https://github.com/amigo-labs/native/blob/main/crates/xlsx/README.md) · [Perf review](https://github.com/amigo-labs/native/blob/main/docs/perf-review/xlsx.md)
 
 <div style="overflow-x: auto; contain: inline-size">
 
 | Scenario | Native | WASM | Fastest alternative |
 |:---|---:|---:|:---|
-| read 100-row workbook | 2,360 (4.43 ×) | 2,210 (4.14 ×) | xlsx (SheetJS): 533 |
-| read 5000-row workbook | 59.3 (3.07 ×) | 58.9 (3.05 ×) | xlsx (SheetJS): 19.3 |
-| write 100-row workbook | 888 (1.34 ×) | 1,010 (1.52 ×) | xlsx (SheetJS): 664 |
-| write 5000-row workbook | 33.7 (1.29 ×) | 30.9 (1.18 ×) | xlsx (SheetJS): 26.2 |
+| read 100-row workbook | 1,970 (3.45 ×) | – | xlsx (SheetJS): 570 |
+| read 5000-row workbook | 46.6 (2.75 ×) | – | xlsx (SheetJS): 16.9 |
+| write 100-row workbook | 1,120 (1.45 ×) | – | xlsx (SheetJS): 770 |
+| write 5000-row workbook | 30.2 (1.04 ×) | – | xlsx (SheetJS): 29.1 |
 
 </div>
 
-Measured with Node.js 26.15.1 on 25 Dec 2026.
+Measured with Node.js 24.24.0 on 1 Jan 2027.
 
 ## zip
 

@@ -60,7 +60,7 @@
       "title": "BM25",
       "category": "search",
       "description": "BM25 full-text search. Stateful NAPI class — build index once, query many times.",
-      "speedup": "1.61–3.3× faster",
+      "speedup": "1.38–2.5× faster",
       "targets": [
         "node",
         "browser"
@@ -71,14 +71,9 @@
       "perfReviewUrl": "https://github.com/amigo-labs/native/blob/main/docs/perf-review/bm25.md",
       "speedupDetails": {
         "napi": {
-          "label": "1.61–3.3× faster",
-          "hz": 2610,
-          "vsJs": 2.45
-        },
-        "wasm": {
-          "label": "1.39–2.6× faster",
-          "hz": 2162,
-          "vsJs": 2.01
+          "label": "1.38–2.5× faster",
+          "hz": 1891,
+          "vsJs": 1.93
         }
       }
     },
@@ -114,7 +109,7 @@
       "title": "CSV",
       "category": "document",
       "description": "CSV parsing and serialization via BurntSushi's csv crate.",
-      "speedup": "1.79–2.7× faster",
+      "speedup": "1.44–1.82× faster",
       "targets": [
         "node",
         "browser"
@@ -125,14 +120,9 @@
       "perfReviewUrl": "https://github.com/amigo-labs/native/blob/main/docs/perf-review/csv.md",
       "speedupDetails": {
         "napi": {
-          "label": "1.79–2.7× faster",
-          "hz": 363,
-          "vsJs": 1.85
-        },
-        "wasm": {
-          "label": "1.25–1.97× faster",
-          "hz": 1390,
-          "vsJs": 1.35
+          "label": "1.44–1.82× faster",
+          "hz": 271,
+          "vsJs": 1.76
         }
       }
     },
@@ -141,7 +131,7 @@
       "title": "Deepmerge",
       "category": "util",
       "description": "Recursive object merge for JSON-safe values.",
-      "speedup": "3–5.3× faster",
+      "speedup": "3.2–5.9× faster",
       "targets": [
         "node",
         "browser"
@@ -152,14 +142,9 @@
       "perfReviewUrl": "https://github.com/amigo-labs/native/blob/main/docs/perf-review/deepmerge.md",
       "speedupDetails": {
         "napi": {
-          "label": "3–5.3× faster",
-          "hz": 149832,
-          "vsJs": 4.18
-        },
-        "wasm": {
-          "label": "up to 1.38× faster / 5× slower",
-          "hz": 18848,
-          "vsJs": 0.48
+          "label": "3.2–5.9× faster",
+          "hz": 132847,
+          "vsJs": 5.08
         }
       }
     },
@@ -276,7 +261,7 @@
       "title": "Graph Layout",
       "category": "graph",
       "description": "Hierarchical (Sugiyama-style) DAG layout. Single-call spec → positions + edge routing.",
-      "speedup": "53–81× faster",
+      "speedup": "46–67× faster",
       "targets": [
         "node",
         "browser"
@@ -287,14 +272,9 @@
       "perfReviewUrl": "https://github.com/amigo-labs/native/blob/main/docs/perf-review/graph-layout.md",
       "speedupDetails": {
         "napi": {
-          "label": "53–81× faster",
-          "hz": 5399,
-          "vsJs": 66.7
-        },
-        "wasm": {
-          "label": "70–115× faster",
-          "hz": 7431,
-          "vsJs": 92.6
+          "label": "46–67× faster",
+          "hz": 4508,
+          "vsJs": 56.27
         }
       }
     },
@@ -303,7 +283,7 @@
       "title": "jimp",
       "category": "document",
       "description": "Scoped jimp port: PNG/JPEG decode/encode + resize + crop + flip + rotate (90° multiples) + greyscale + brightness + contrast + composite, via image-rs.",
-      "speedup": "5.4–29× faster",
+      "speedup": "4.8–35× faster",
       "targets": [
         "node",
         "browser"
@@ -314,14 +294,9 @@
       "perfReviewUrl": "https://github.com/amigo-labs/native/blob/main/docs/perf-review/jimp.md",
       "speedupDetails": {
         "napi": {
-          "label": "5.4–29× faster",
-          "hz": 119,
-          "vsJs": 9.2
-        },
-        "wasm": {
-          "label": "3.8–17× faster",
-          "hz": 74,
-          "vsJs": 5.29
+          "label": "4.8–35× faster",
+          "hz": 133,
+          "vsJs": 7.76
         }
       }
     },
@@ -405,7 +380,7 @@
       "title": "Minisearch",
       "category": "search",
       "description": "Tiny in-memory full-text search with prefix autocomplete. Shares Rust search-core with @amigo-labs/bm25.",
-      "speedup": "1.42–72× faster",
+      "speedup": "1.27–46× faster",
       "targets": [
         "node",
         "browser"
@@ -416,14 +391,9 @@
       "perfReviewUrl": "https://github.com/amigo-labs/native/blob/main/docs/perf-review/minisearch.md",
       "speedupDetails": {
         "napi": {
-          "label": "1.42–72× faster",
-          "hz": 11701,
-          "vsJs": 4.29
-        },
-        "wasm": {
-          "label": "1.25–58× faster",
-          "hz": 10001,
-          "vsJs": 3.79
+          "label": "1.27–46× faster",
+          "hz": 7863,
+          "vsJs": 2.37
         }
       }
     },
@@ -459,7 +429,7 @@
       "title": "PDF Parse",
       "category": "document",
       "description": "PDF text + metadata extraction via pdf-extract/lopdf. No pdf.js, no browser pipeline.",
-      "speedup": "1.42–2.5× faster",
+      "speedup": "3–3.7× faster",
       "targets": [
         "node",
         "browser"
@@ -470,14 +440,9 @@
       "perfReviewUrl": "https://github.com/amigo-labs/native/blob/main/docs/perf-review/pdf-parse.md",
       "speedupDetails": {
         "napi": {
-          "label": "1.42–2.5× faster",
-          "hz": 562,
-          "vsJs": 1.96
-        },
-        "wasm": {
-          "label": "1.77–6.8× faster",
-          "hz": 1037,
-          "vsJs": 4.3
+          "label": "3–3.7× faster",
+          "hz": 849,
+          "vsJs": 3.35
         }
       }
     },
@@ -486,7 +451,7 @@
       "title": "pngjs",
       "category": "document",
       "description": "PNG decode/encode to RGBA pixel buffers. Pure-Rust DEFLATE via flate2 + zlib-rs.",
-      "speedup": "up to 5.8× faster / 2.8× slower",
+      "speedup": "up to 5.3× faster / 3× slower",
       "targets": [
         "node",
         "browser"
@@ -497,14 +462,9 @@
       "perfReviewUrl": "https://github.com/amigo-labs/native/blob/main/docs/perf-review/pngjs.md",
       "speedupDetails": {
         "napi": {
-          "label": "up to 5.8× faster / 2.8× slower",
-          "hz": 154,
-          "vsJs": 2.25
-        },
-        "wasm": {
-          "label": "up to 4× faster / 3.8× slower",
-          "hz": 110,
-          "vsJs": 1.51
+          "label": "up to 5.3× faster / 3× slower",
+          "hz": 148,
+          "vsJs": 2.26
         }
       }
     },
@@ -513,7 +473,7 @@
       "title": "Sanitize HTML",
       "category": "text",
       "description": "HTML sanitization via Mozilla's ammonia engine.",
-      "speedup": "1.7–4.7× faster",
+      "speedup": "2.3–4.3× faster",
       "targets": [
         "node",
         "browser"
@@ -524,14 +484,9 @@
       "perfReviewUrl": "https://github.com/amigo-labs/native/blob/main/docs/perf-review/sanitize-html.md",
       "speedupDetails": {
         "napi": {
-          "label": "1.7–4.7× faster",
-          "hz": 6487,
-          "vsJs": 3
-        },
-        "wasm": {
-          "label": "1.66–3.5× faster",
-          "hz": 5178,
-          "vsJs": 2.11
+          "label": "2.3–4.3× faster",
+          "hz": 5091,
+          "vsJs": 2.9
         }
       }
     },
@@ -540,7 +495,7 @@
       "title": "Sentences",
       "category": "text",
       "description": "Multi-language sentence boundary detection. String or offset-packed output for hot paths.",
-      "speedup": "up to 4.6× faster / 6.7× slower",
+      "speedup": "up to 4.6× faster / 4.8× slower",
       "targets": [
         "node",
         "browser"
@@ -551,14 +506,9 @@
       "perfReviewUrl": "https://github.com/amigo-labs/native/blob/main/docs/perf-review/sentences.md",
       "speedupDetails": {
         "napi": {
-          "label": "up to 4.6× faster / 6.7× slower",
-          "hz": 64852,
-          "vsJs": 1.9
-        },
-        "wasm": {
-          "label": "up to 3× faster / 2.2× slower",
-          "hz": 75923,
-          "vsJs": 1.32
+          "label": "up to 4.6× faster / 4.8× slower",
+          "hz": 60976,
+          "vsJs": 2.04
         }
       }
     },
@@ -616,7 +566,7 @@
       "title": "Svgo",
       "category": "document",
       "description": "SVG optimizer via quick-xml. Ships the 8 highest-impact `preset-default` plugins.",
-      "speedup": "16–17× faster",
+      "speedup": "12–23× faster",
       "targets": [
         "node",
         "browser"
@@ -627,14 +577,9 @@
       "perfReviewUrl": "https://github.com/amigo-labs/native/blob/main/docs/perf-review/svgo.md",
       "speedupDetails": {
         "napi": {
-          "label": "16–17× faster",
-          "hz": 39792,
-          "vsJs": 16.6
-        },
-        "wasm": {
-          "label": "12× faster",
-          "hz": 28005,
-          "vsJs": 11.67
+          "label": "12–23× faster",
+          "hz": 30243,
+          "vsJs": 17.81
         }
       }
     },
@@ -643,7 +588,7 @@
       "title": "Turndown",
       "category": "text",
       "description": "HTML → Markdown via html5ever. Ships CommonMark + GFM tables/strikethrough.",
-      "speedup": "9.6–13× faster",
+      "speedup": "9.6–16× faster",
       "targets": [
         "node",
         "browser"
@@ -654,14 +599,9 @@
       "perfReviewUrl": "https://github.com/amigo-labs/native/blob/main/docs/perf-review/turndown.md",
       "speedupDetails": {
         "napi": {
-          "label": "9.6–13× faster",
-          "hz": 44552,
-          "vsJs": 11.38
-        },
-        "wasm": {
-          "label": "8.5–9.2× faster",
-          "hz": 35058,
-          "vsJs": 8.85
+          "label": "9.6–16× faster",
+          "hz": 37557,
+          "vsJs": 12.64
         }
       }
     },
@@ -670,7 +610,7 @@
       "title": "XLSX",
       "category": "document",
       "description": "XLSX read + write. Buffer in → rows out, rows in → Buffer out. Single-FFI-crossing.",
-      "speedup": "1.29–4.4× faster",
+      "speedup": "up to 3.4× faster",
       "targets": [
         "node",
         "browser"
@@ -681,14 +621,9 @@
       "perfReviewUrl": "https://github.com/amigo-labs/native/blob/main/docs/perf-review/xlsx.md",
       "speedupDetails": {
         "napi": {
-          "label": "1.29–4.4× faster",
-          "hz": 254,
-          "vsJs": 2.2
-        },
-        "wasm": {
-          "label": "1.18–4.1× faster",
-          "hz": 252,
-          "vsJs": 2.28
+          "label": "up to 3.4× faster",
+          "hz": 236,
+          "vsJs": 2.1
         }
       }
     },

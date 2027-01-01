@@ -1,9 +1,9 @@
 {
   "crate": "minisearch",
-  "generatedAt": "2026-12-25T22:58:07.204Z",
-  "commit": "9495462",
+  "generatedAt": "2027-01-01T10:49:49.375Z",
+  "commit": "35decbb",
   "runner": "linux-x64",
-  "nodeVersion": "v26.15.1",
+  "nodeVersion": "v24.24.0",
   "suites": [
     {
       "file": "crates/minisearch/__bench__/index.bench.ts",
@@ -11,21 +11,15 @@
       "entries": [
         {
           "name": "@amigo-labs/minisearch (napi)",
-          "hz": 392.53,
-          "rme": 0.5,
-          "samples": 393
-        },
-        {
-          "name": "@amigo-labs/minisearch (wasm)",
-          "hz": 344.06,
-          "rme": 0.31,
-          "samples": 345
+          "hz": 348.69,
+          "rme": 0.3,
+          "samples": 349
         },
         {
           "name": "minisearch",
-          "hz": 276.24,
-          "rme": 1.76,
-          "samples": 277
+          "hz": 274.83,
+          "rme": 1.37,
+          "samples": 275
         }
       ]
     },
@@ -35,21 +29,15 @@
       "entries": [
         {
           "name": "@amigo-labs/minisearch (napi) search",
-          "hz": 21293.36,
-          "rme": 0.17,
-          "samples": 21294
-        },
-        {
-          "name": "@amigo-labs/minisearch (wasm) search",
-          "hz": 18818.45,
-          "rme": 0.25,
-          "samples": 18819
+          "hz": 11387.71,
+          "rme": 0.13,
+          "samples": 11388
         },
         {
           "name": "minisearch search",
-          "hz": 4967.89,
-          "rme": 1.02,
-          "samples": 4968
+          "hz": 4803.6,
+          "rme": 1.09,
+          "samples": 4804
         }
       ]
     },
@@ -59,21 +47,15 @@
       "entries": [
         {
           "name": "@amigo-labs/minisearch (napi) autoSuggest",
-          "hz": 191681.35,
-          "rme": 0.29,
-          "samples": 191682
-        },
-        {
-          "name": "@amigo-labs/minisearch (wasm) autoSuggest",
-          "hz": 154473.82,
-          "rme": 1.14,
-          "samples": 154474
+          "hz": 122412.97,
+          "rme": 0.15,
+          "samples": 122413
         },
         {
           "name": "minisearch autoSuggest",
-          "hz": 2649.92,
-          "rme": 1.51,
-          "samples": 2650
+          "hz": 2640.49,
+          "rme": 0.36,
+          "samples": 2641
         }
       ]
     }

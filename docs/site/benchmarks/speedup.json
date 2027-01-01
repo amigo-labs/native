@@ -20,7 +20,7 @@
       "results": [
         {
           "name": "graph-layout",
-          "value": 66.7,
+          "value": 56.27,
           "own": true
         },
         {
@@ -40,17 +40,12 @@
         },
         {
           "name": "svgo",
-          "value": 16.6,
+          "value": 17.81,
           "own": true
         },
         {
           "name": "turndown",
-          "value": 11.38,
-          "own": true
-        },
-        {
-          "name": "jimp",
-          "value": 9.2,
+          "value": 12.64,
           "own": true
         },
         {
@@ -66,6 +61,11 @@
         {
           "name": "fuse",
           "value": 7.82,
+          "own": true
+        },
+        {
+          "name": "jimp",
+          "value": 7.76,
           "own": true
         },
         {
@@ -89,23 +89,23 @@
           "own": true
         },
         {
+          "name": "deepmerge",
+          "value": 5.08,
+          "own": true
+        },
+        {
           "name": "zip",
           "value": 4.77,
           "own": true
         },
         {
-          "name": "minisearch",
-          "value": 4.29,
-          "own": true
-        },
-        {
-          "name": "deepmerge",
-          "value": 4.18,
+          "name": "pdf-parse",
+          "value": 3.35,
           "own": true
         },
         {
           "name": "sanitize-html",
-          "value": 3,
+          "value": 2.9,
           "own": true
         },
         {
@@ -114,33 +114,33 @@
           "own": true
         },
         {
-          "name": "bm25",
-          "value": 2.45,
+          "name": "minisearch",
+          "value": 2.37,
           "own": true
         },
         {
           "name": "pngjs",
-          "value": 2.25,
+          "value": 2.26,
           "own": true
         },
         {
           "name": "xlsx",
-          "value": 2.2,
-          "own": true
-        },
-        {
-          "name": "pdf-parse",
-          "value": 1.96,
+          "value": 2.1,
           "own": true
         },
         {
           "name": "sentences",
-          "value": 1.9,
+          "value": 2.04,
+          "own": true
+        },
+        {
+          "name": "bm25",
+          "value": 1.93,
           "own": true
         },
         {
           "name": "csv",
-          "value": 1.85,
+          "value": 1.76,
           "own": true
         }
       ]
@@ -152,23 +152,8 @@
       },
       "results": [
         {
-          "name": "graph-layout",
-          "value": 92.6,
-          "own": true
-        },
-        {
           "name": "diff",
           "value": 16.4,
-          "own": true
-        },
-        {
-          "name": "svgo",
-          "value": 11.67,
-          "own": true
-        },
-        {
-          "name": "turndown",
-          "value": 8.85,
           "own": true
         },
         {
@@ -184,11 +169,6 @@
         {
           "name": "jpeg-js",
           "value": 5.49,
-          "own": true
-        },
-        {
-          "name": "jimp",
-          "value": 5.29,
           "own": true
         },
         {
@@ -217,53 +197,8 @@
           "own": true
         },
         {
-          "name": "pdf-parse",
-          "value": 4.3,
-          "own": true
-        },
-        {
-          "name": "minisearch",
-          "value": 3.79,
-          "own": true
-        },
-        {
           "name": "zip",
           "value": 3.22,
-          "own": true
-        },
-        {
-          "name": "xlsx",
-          "value": 2.28,
-          "own": true
-        },
-        {
-          "name": "sanitize-html",
-          "value": 2.11,
-          "own": true
-        },
-        {
-          "name": "bm25",
-          "value": 2.01,
-          "own": true
-        },
-        {
-          "name": "pngjs",
-          "value": 1.51,
-          "own": true
-        },
-        {
-          "name": "csv",
-          "value": 1.35,
-          "own": true
-        },
-        {
-          "name": "sentences",
-          "value": 1.32,
-          "own": true
-        },
-        {
-          "name": "deepmerge",
-          "value": 0.48,
           "own": true
         }
       ]

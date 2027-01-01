@@ -1,9 +1,9 @@
 {
   "crate": "graph-layout",
-  "generatedAt": "2026-12-25T22:58:07.204Z",
-  "commit": "9495462",
+  "generatedAt": "2027-01-01T10:49:49.375Z",
+  "commit": "35decbb",
   "runner": "linux-x64",
-  "nodeVersion": "v26.15.1",
+  "nodeVersion": "v24.24.0",
   "suites": [
     {
       "file": "crates/graph-layout/__bench__/index.bench.ts",
@@ -11,21 +11,15 @@
       "entries": [
         {
           "name": "@amigo-labs/graph-layout (napi)",
-          "hz": 12645.49,
-          "rme": 0.51,
-          "samples": 12646
-        },
-        {
-          "name": "@amigo-labs/graph-layout (wasm)",
-          "hz": 16752.65,
-          "rme": 0.59,
-          "samples": 16753
+          "hz": 10447.74,
+          "rme": 0.23,
+          "samples": 10448
         },
         {
           "name": "@dagrejs/dagre",
-          "hz": 239.22,
-          "rme": 1.65,
-          "samples": 240
+          "hz": 227.01,
+          "rme": 2.4,
+          "samples": 228
         }
       ]
     },
@@ -35,20 +29,14 @@
       "entries": [
         {
           "name": "@amigo-labs/graph-layout (napi)",
-          "hz": 2304.97,
-          "rme": 0.44,
-          "samples": 2305
-        },
-        {
-          "name": "@amigo-labs/graph-layout (wasm)",
-          "hz": 3295.95,
-          "rme": 0.53,
-          "samples": 3296
+          "hz": 1945.49,
+          "rme": 0.19,
+          "samples": 1946
         },
         {
           "name": "@dagrejs/dagre",
-          "hz": 28.62,
-          "rme": 1.12,
+          "hz": 29.25,
+          "rme": 1.77,
           "samples": 64
         }
       ]

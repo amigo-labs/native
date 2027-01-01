@@ -1,9 +1,9 @@
 {
   "crate": "jimp",
-  "generatedAt": "2026-12-25T22:58:07.204Z",
-  "commit": "9495462",
+  "generatedAt": "2027-01-01T10:49:49.375Z",
+  "commit": "35decbb",
   "runner": "linux-x64",
-  "nodeVersion": "v26.15.1",
+  "nodeVersion": "v24.24.0",
   "suites": [
     {
       "file": "crates/jimp/__bench__/index.bench.ts",
@@ -11,20 +11,14 @@
       "entries": [
         {
           "name": "@amigo-labs/jimp (napi)",
-          "hz": 57.52,
-          "rme": 1.13,
-          "samples": 64
-        },
-        {
-          "name": "@amigo-labs/jimp (wasm)",
-          "hz": 33.09,
-          "rme": 0.52,
-          "samples": 64
+          "hz": 64.75,
+          "rme": 1.01,
+          "samples": 65
         },
         {
           "name": "jimp",
-          "hz": 6.25,
-          "rme": 6.17,
+          "hz": 8.34,
+          "rme": 4.75,
           "samples": 64
         }
       ]
@@ -35,20 +29,14 @@
       "entries": [
         {
           "name": "@amigo-labs/jimp (napi)",
-          "hz": 68.33,
-          "rme": 0.68,
-          "samples": 69
-        },
-        {
-          "name": "@amigo-labs/jimp (wasm)",
-          "hz": 48.2,
-          "rme": 0.54,
-          "samples": 64
+          "hz": 90.04,
+          "rme": 0.67,
+          "samples": 91
         },
         {
           "name": "jimp",
-          "hz": 12.61,
-          "rme": 3.2,
+          "hz": 18.73,
+          "rme": 1.95,
           "samples": 64
         }
       ]
@@ -59,20 +47,14 @@
       "entries": [
         {
           "name": "@amigo-labs/jimp (napi)",
-          "hz": 425.08,
-          "rme": 0.69,
-          "samples": 426
-        },
-        {
-          "name": "@amigo-labs/jimp (wasm)",
-          "hz": 252.42,
-          "rme": 1.22,
-          "samples": 253
+          "hz": 401.93,
+          "rme": 0.56,
+          "samples": 402
         },
         {
           "name": "jimp",
-          "hz": 14.88,
-          "rme": 0.72,
+          "hz": 11.65,
+          "rme": 3.17,
           "samples": 64
         }
       ]
