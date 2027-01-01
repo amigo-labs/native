@@ -12,7 +12,7 @@
   "crates/jose": "0.3.1",
   "crates/jpeg-js": "0.4.0",
   "crates/language-detect": "0.4.0",
-  "crates/minisearch": "0.4.0",
+  "crates/minisearch": "0.4.1",
   "crates/pdf": "0.4.0",
   "crates/pdf-parse": "0.3.0",
   "crates/pngjs": "0.4.0",
