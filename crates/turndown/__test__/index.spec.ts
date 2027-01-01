@@ -102,3 +102,10 @@ describe('turndownBatch', () => {
     expect(out).toEqual(['# A', 'B'])
   })
 })
+
+describe('deep nesting', () => {
+  it('keeps the text instead of ending the process', () => {
+    expect(turndown('<div>'.repeat(20000) + 'x')).toContain('x')
+    expect(turndown('<pre>' + '<span>'.repeat(20000) + 'x')).toContain('x')
+  }, 60_000)
+})

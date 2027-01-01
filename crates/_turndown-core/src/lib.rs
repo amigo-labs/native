@@ -75,9 +75,14 @@ impl Resolved {
     }
 }
 
+/// Elements nested deeper than this keep their text and lose their formatting.
+/// The walk is recursive, and an overflow of the call stack ends the process.
+const MAX_DEPTH: usize = 256;
+
 struct Writer<'a> {
     out: String,
     list_stack: Vec<ListCtx>,
+    depth: usize,
     cfg: &'a Resolved,
 }
 
@@ -88,10 +93,11 @@ struct ListCtx {
 }
 
 impl<'a> Writer<'a> {
-    fn new(cfg: &'a Resolved) -> Self {
+    fn new(cfg: &'a Resolved, depth: usize) -> Self {
         Self {
             out: String::new(),
             list_stack: Vec::new(),
+            depth,
             cfg,
         }
     }
@@ -157,14 +163,21 @@ fn gather_children(node: &Handle) -> Vec<Handle> {
 }
 
 fn walk(w: &mut Writer, node: &Handle) {
+    if w.depth >= MAX_DEPTH {
+        let text = text_content(node);
+        w.push(&escape_md_text(&text));
+        return;
+    }
+    w.depth += 1;
     let children = gather_children(node);
     for child in &children {
         emit_node(w, child);
     }
+    w.depth -= 1;
 }
 
-fn inline_text(node: &Handle, cfg: &Resolved) -> String {
-    let mut temp = Writer::new(cfg);
+fn inline_text(node: &Handle, w: &Writer) -> String {
+    let mut temp = Writer::new(w.cfg, w.depth);
     walk(&mut temp, node);
     temp.out
 }
@@ -212,7 +225,7 @@ fn emit_element(w: &mut Writer, node: &Handle) {
         }
         "h1" | "h2" | "h3" | "h4" | "h5" | "h6" => {
             let level: usize = name_l[1..].parse().unwrap_or(1);
-            let content = inline_text(node, w.cfg).trim().to_string();
+            let content = inline_text(node, w).trim().to_string();
             if w.cfg.heading_style == "setext" && (level == 1 || level == 2) {
                 w.ensure_blank_line();
                 w.push(&content);
@@ -297,7 +310,7 @@ fn emit_element(w: &mut Writer, node: &Handle) {
         }
         "blockquote" => {
             w.ensure_blank_line();
-            let inner = inline_text(node, w.cfg);
+            let inner = inline_text(node, w);
             for line in inner.trim().lines() {
                 w.push("> ");
                 w.push(line);
@@ -336,7 +349,7 @@ fn emit_element(w: &mut Writer, node: &Handle) {
             };
             let indent_depth = w.list_stack.len().saturating_sub(1);
             let indent = "  ".repeat(indent_depth);
-            let inner = inline_text(node, w.cfg);
+            let inner = inline_text(node, w);
             let trimmed = inner.trim_end();
             let lines: Vec<&str> = trimmed.lines().collect();
             for (i, line) in lines.iter().enumerate() {
@@ -356,7 +369,7 @@ fn emit_element(w: &mut Writer, node: &Handle) {
         "a" => {
             let href = get_attr(node, "href").unwrap_or_default();
             let title = get_attr(node, "title").unwrap_or_default();
-            let text = inline_text(node, w.cfg);
+            let text = inline_text(node, w);
             if href.is_empty() {
                 w.push(&text);
             } else if title.is_empty() {
@@ -394,7 +407,7 @@ fn emit_element(w: &mut Writer, node: &Handle) {
             w.push("\n");
         }
         "th" | "td" if !w.cfg.gfm => {
-            let inner = inline_text(node, w.cfg);
+            let inner = inline_text(node, w);
             w.push(inner.trim());
             w.push(" ");
         }
@@ -436,20 +449,15 @@ fn emit_raw_open(w: &mut Writer, node: &Handle, name: &str) {
 
 fn text_content(node: &Handle) -> String {
     let mut buf = String::new();
-    collect_text(node, &mut buf);
-    buf
-}
-
-fn collect_text(node: &Handle, buf: &mut String) {
-    match &node.data {
-        NodeData::Text { contents } => buf.push_str(&contents.borrow()),
-        NodeData::Element { .. } => {
-            for c in node.children.borrow().iter() {
-                collect_text(c, buf);
-            }
+    let mut open = vec![node.clone()];
+    while let Some(n) = open.pop() {
+        match &n.data {
+            NodeData::Text { contents } => buf.push_str(&contents.borrow()),
+            NodeData::Element { .. } => open.extend(n.children.borrow().iter().rev().cloned()),
+            _ => {}
         }
-        _ => {}
     }
+    buf
 }
 
 fn find_code_block(pre: &Handle) -> (String, String) {
@@ -472,7 +480,7 @@ fn emit_gfm_table(w: &mut Writer, table: &Handle) {
     w.ensure_blank_line();
     let mut rows: Vec<Vec<String>> = Vec::new();
     for c in table.children.borrow().iter() {
-        collect_table_rows(c, w.cfg, &mut rows);
+        collect_table_rows(c, w, &mut rows);
     }
     if rows.is_empty() {
         return;
@@ -512,20 +520,18 @@ fn emit_gfm_table(w: &mut Writer, table: &Handle) {
     w.push("\n");
 }
 
-fn collect_table_rows(node: &Handle, cfg: &Resolved, rows: &mut Vec<Vec<String>>) {
+fn collect_table_rows(node: &Handle, w: &Writer, rows: &mut Vec<Vec<String>>) {
     match element_name(node).as_deref() {
         Some("thead" | "tbody" | "tfoot") => {
             for c in node.children.borrow().iter() {
-                collect_table_rows(c, cfg, rows);
+                collect_table_rows(c, w, rows);
             }
         }
         Some("tr") => {
             let mut row = Vec::new();
             for c in node.children.borrow().iter() {
                 if matches!(element_name(c).as_deref(), Some("th" | "td")) {
-                    let mut inner = Writer::new(cfg);
-                    walk(&mut inner, c);
-                    row.push(inner.out.trim().replace('\n', " "));
+                    row.push(inline_text(c, w).trim().replace('\n', " "));
                 }
             }
             rows.push(row);
@@ -587,7 +593,7 @@ fn postprocess(s: String) -> String {
 pub fn turndown(html: &str, options: &TurndownOptions) -> String {
     let cfg = Resolved::from(options);
     let dom = parse_html(html);
-    let mut w = Writer::new(&cfg);
+    let mut w = Writer::new(&cfg, 0);
     walk(&mut w, &dom.document);
     postprocess(w.out)
 }
