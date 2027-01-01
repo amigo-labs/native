@@ -1,8 +1,10 @@
 use html5ever::tendril::StrTendril;
+use html5ever::tokenizer::states::RawKind;
 use html5ever::tokenizer::{
     BufferQueue, TagKind, Token, TokenSink, TokenSinkResult, Tokenizer, TokenizerOpts,
 };
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
+use std::collections::HashMap;
 
 use crate::SanitizeOptions;
 use crate::rules::{Rules, escape_attr, escape_text, is_void};
@@ -22,8 +24,9 @@ const DEFAULT_MAX_INPUT_BYTES: usize = 5 * 1024 * 1024;
 //   * URL-bearing attrs validated against the scheme allowlist.
 //   * `a[href]` gets `rel=<link_rel>` injected (default `noopener noreferrer`).
 //
-// Does NOT transition to SCRIPT_DATA / foreign content / RAWTEXT states —
-// callers needing those route through `strict::sanitize_impl` instead.
+// Switches to SCRIPT_DATA / RAWTEXT only to drop a script or style element.
+// Does NOT transition to foreign content or keep raw text — callers needing
+// those route through `strict::sanitize_impl` instead.
 // ---------------------------------------------------------------------------
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -46,15 +49,47 @@ struct SanitizingSink<'a> {
     rules: &'a Rules,
     out: RefCell<String>,
     stack: RefCell<Vec<Frame>>,
+    /// Open frames per tag name. A stray end tag is recognised without a walk
+    /// over the stack, which made `<x><x>…</y></y>…` quadratic.
+    open: RefCell<HashMap<String, usize>>,
+    /// Open `DropContent` frames.
+    dropping: Cell<usize>,
     max_depth: usize,
 }
 
 impl<'a> SanitizingSink<'a> {
     fn is_dropping_content(&self) -> bool {
-        self.stack
-            .borrow()
+        self.dropping.get() > 0
+    }
+
+    fn open_frame(&self, name: String, kind: FrameKind) {
+        if kind == FrameKind::DropContent {
+            self.dropping.set(self.dropping.get() + 1);
+        }
+        *self.open.borrow_mut().entry(name.clone()).or_insert(0) += 1;
+        self.stack.borrow_mut().push(Frame { name, kind });
+    }
+
+    /// Takes the innermost open `name` and everything opened after it off the
+    /// stack, outermost first. Empty when no such tag is open.
+    fn close_frames(&self, name: &str) -> Vec<Frame> {
+        let mut open = self.open.borrow_mut();
+        if open.get(name).is_none_or(|n| *n == 0) {
+            return Vec::new();
+        }
+        let mut stack = self.stack.borrow_mut();
+        let idx = stack
             .iter()
-            .any(|f| f.kind == FrameKind::DropContent)
+            .rposition(|f| f.name == name)
+            .expect("an open tag is on the stack");
+        let closed: Vec<Frame> = stack.drain(idx..).collect();
+        for frame in &closed {
+            *open.get_mut(&frame.name).expect("every frame is counted") -= 1;
+            if frame.kind == FrameKind::DropContent {
+                self.dropping.set(self.dropping.get() - 1);
+            }
+        }
+        closed
     }
 }
 
@@ -78,30 +113,30 @@ impl<'a> TokenSink for SanitizingSink<'a> {
                     // the tag is non-void.
                     if self.is_dropping_content() {
                         if !is_void(&name) && !tag.self_closing {
-                            self.stack.borrow_mut().push(Frame {
-                                name,
-                                kind: FrameKind::DropContent,
-                            });
+                            self.open_frame(name, FrameKind::DropContent);
                         }
                         return TokenSinkResult::Continue;
                     }
 
                     if self.rules.is_drop_content_tag(&name) {
-                        if !is_void(&name) && !tag.self_closing {
-                            self.stack.borrow_mut().push(Frame {
-                                name,
-                                kind: FrameKind::DropContent,
-                            });
+                        if is_void(&name) || tag.self_closing {
+                            return TokenSinkResult::Continue;
                         }
-                        return TokenSinkResult::Continue;
+                        // The content is not markup: `i<n` in a script would
+                        // open a tag that swallows `</script>` and all text
+                        // after it.
+                        let raw = match name.as_str() {
+                            "script" => Some(RawKind::ScriptData),
+                            "style" => Some(RawKind::Rawtext),
+                            _ => None,
+                        };
+                        self.open_frame(name, FrameKind::DropContent);
+                        return raw.map_or(TokenSinkResult::Continue, TokenSinkResult::RawData);
                     }
 
                     if !self.rules.is_allowed_tag(&name) {
                         if !is_void(&name) && !tag.self_closing {
-                            self.stack.borrow_mut().push(Frame {
-                                name,
-                                kind: FrameKind::Unwrap,
-                            });
+                            self.open_frame(name, FrameKind::Unwrap);
                         }
                         return TokenSinkResult::Continue;
                     }
@@ -114,10 +149,7 @@ impl<'a> TokenSink for SanitizingSink<'a> {
                     // gets its content stripped.
                     if self.max_depth > 0 && self.stack.borrow().len() >= self.max_depth {
                         if !is_void(&name) && !tag.self_closing {
-                            self.stack.borrow_mut().push(Frame {
-                                name,
-                                kind: FrameKind::Unwrap,
-                            });
+                            self.open_frame(name, FrameKind::Unwrap);
                         }
                         return TokenSinkResult::Continue;
                     }
@@ -188,33 +220,14 @@ impl<'a> TokenSink for SanitizingSink<'a> {
                     drop(out);
 
                     if !is_void(&name) && !tag.self_closing {
-                        self.stack.borrow_mut().push(Frame {
-                            name,
-                            kind: FrameKind::Emitted,
-                        });
+                        self.open_frame(name, FrameKind::Emitted);
                     }
                 } else {
-                    // End tag — pop matching frame and emit only if the
-                    // opener was Emitted.
-                    let mut stack = self.stack.borrow_mut();
-                    let pos = stack.iter().rposition(|f| f.name == name);
-                    if let Some(idx) = pos {
-                        // Drain everything above the matching frame as
-                        // "extras" — these were opened after `idx` and never
-                        // closed, so we must implicitly close any that were
-                        // emitted. After the drain, the matched frame is the
-                        // last element, so a `pop()` retrieves it.
-                        let extras: Vec<Frame> = stack.drain(idx + 1..).collect();
-                        let frame = stack.pop().expect("frame at idx must exist");
-                        drop(stack);
-                        let mut out = self.out.borrow_mut();
-                        for extra in extras.into_iter().rev() {
-                            if extra.kind == FrameKind::Emitted {
-                                out.push_str("</");
-                                out.push_str(&extra.name);
-                                out.push('>');
-                            }
-                        }
+                    // End tag — close the matching frame and everything opened
+                    // after it that was never closed; only what was emitted
+                    // gets a close tag.
+                    let mut out = self.out.borrow_mut();
+                    for frame in self.close_frames(&name).into_iter().rev() {
                         if frame.kind == FrameKind::Emitted {
                             out.push_str("</");
                             out.push_str(&frame.name);
@@ -270,6 +283,8 @@ pub(crate) fn sanitize_impl(html: &str, options: &SanitizeOptions) -> String {
         rules: &rules,
         out: RefCell::new(String::with_capacity(html.len())),
         stack: RefCell::new(Vec::new()),
+        open: RefCell::new(HashMap::new()),
+        dropping: Cell::new(0),
         max_depth,
     };
     let tokenizer = Tokenizer::new(sink, TokenizerOpts::default());

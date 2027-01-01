@@ -46,75 +46,88 @@ fn element_name(qn: &QualName) -> &str {
     qn.local.as_ref()
 }
 
-fn walk_node(node: &Handle, rules: &Rules, out: &mut String, dropping: bool, raw_text: bool) {
-    match &node.data {
-        NodeData::Document | NodeData::ProcessingInstruction { .. } | NodeData::Doctype { .. } => {
-            for child in node.children.borrow().iter() {
-                walk_node(child, rules, out, dropping, raw_text);
+enum Step {
+    Node {
+        node: Handle,
+        dropping: bool,
+        raw_text: bool,
+    },
+    Close(String),
+}
+
+fn push_children(steps: &mut Vec<Step>, node: &Handle, dropping: bool, raw_text: bool) {
+    for child in node.children.borrow().iter().rev() {
+        steps.push(Step::Node {
+            node: child.clone(),
+            dropping,
+            raw_text,
+        });
+    }
+}
+
+/// Emits the tree below `root`. The open work is a list on the heap, not the
+/// call stack: the depth comes from the input, and an overflow of the call
+/// stack ends the whole process.
+fn walk(root: &Handle, rules: &Rules, out: &mut String) {
+    let mut steps = Vec::new();
+    push_children(&mut steps, root, false, false);
+    while let Some(step) = steps.pop() {
+        let (node, dropping, raw_text) = match step {
+            Step::Close(tag) => {
+                out.push_str("</");
+                out.push_str(&tag);
+                out.push('>');
+                continue;
             }
-        }
-        NodeData::Text { contents } => {
-            if dropping {
-                return;
-            }
-            if raw_text {
-                out.push_str(&contents.borrow());
-            } else {
-                escape_text(&contents.borrow(), out);
-            }
-        }
-        NodeData::Comment { contents } => {
-            if dropping {
-                return;
-            }
-            if !rules.strip_comments {
-                out.push_str("<!--");
-                out.push_str(contents);
-                out.push_str("-->");
-            }
-        }
-        NodeData::Element { name, attrs, .. } => {
-            if dropping {
-                for child in node.children.borrow().iter() {
-                    walk_node(child, rules, out, true, raw_text);
+            Step::Node {
+                node,
+                dropping,
+                raw_text,
+            } => (node, dropping, raw_text),
+        };
+        match &node.data {
+            NodeData::Document
+            | NodeData::ProcessingInstruction { .. }
+            | NodeData::Doctype { .. } => push_children(&mut steps, &node, dropping, raw_text),
+            NodeData::Text { contents } => {
+                if dropping {
+                    continue;
                 }
-                return;
-            }
-            let tag = element_name(name);
-            if rules.is_drop_content_tag(tag) {
-                for child in node.children.borrow().iter() {
-                    walk_node(child, rules, out, true, raw_text);
+                if raw_text {
+                    out.push_str(&contents.borrow());
+                } else {
+                    escape_text(&contents.borrow(), out);
                 }
-                return;
             }
-            // html5ever inserts an implicit <tbody> around <tr> children of
-            // <table>. Upstream sanitize-html (htmlparser2) does not. Unwrap
-            // the auto-tbody when it was not in the user's allowlist so the
-            // output shape matches upstream byte-for-byte.
-            if tag == "tbody" && !rules.is_allowed_tag("tbody") {
-                for child in node.children.borrow().iter() {
-                    walk_node(child, rules, out, false, raw_text);
+            NodeData::Comment { contents } => {
+                if !dropping && !rules.strip_comments {
+                    out.push_str("<!--");
+                    out.push_str(contents);
+                    out.push_str("-->");
                 }
-                return;
             }
-            if !rules.is_allowed_tag(tag) {
-                for child in node.children.borrow().iter() {
-                    walk_node(child, rules, out, false, raw_text);
+            NodeData::Element { name, attrs, .. } => {
+                let tag = element_name(name);
+                if dropping || rules.is_drop_content_tag(tag) {
+                    push_children(&mut steps, &node, true, raw_text);
+                } else if !rules.is_allowed_tag(tag) {
+                    // Includes the <tbody> html5ever inserts around the <tr>
+                    // children of a <table>: upstream's htmlparser2 does not,
+                    // so unless it is allowed the output matches upstream.
+                    push_children(&mut steps, &node, false, raw_text);
+                } else {
+                    emit_open_tag(name, &attrs.borrow(), rules, out);
+                    if !is_void(tag) {
+                        steps.push(Step::Close(tag.to_string()));
+                        push_children(&mut steps, &node, false, is_raw_text_element(tag));
+                    }
                 }
-                return;
             }
-            emit_element(node, name, &attrs.borrow(), rules, out);
         }
     }
 }
 
-fn emit_element(
-    node: &Handle,
-    name: &QualName,
-    attrs: &[Attribute],
-    rules: &Rules,
-    out: &mut String,
-) {
+fn emit_open_tag(name: &QualName, attrs: &[Attribute], rules: &Rules, out: &mut String) {
     let tag = element_name(name);
 
     out.push('<');
@@ -172,16 +185,6 @@ fn emit_element(
         out.push('"');
     }
     out.push('>');
-
-    if !is_void(tag) {
-        let raw = is_raw_text_element(tag);
-        for child in node.children.borrow().iter() {
-            walk_node(child, rules, out, false, raw);
-        }
-        out.push_str("</");
-        out.push_str(tag);
-        out.push('>');
-    }
 }
 
 /// Same DoS guard as the fast path. See `v2::DEFAULT_MAX_INPUT_BYTES`.
@@ -218,10 +221,7 @@ pub(crate) fn sanitize_impl(html: &str, options: &SanitizeOptions) -> String {
     let mut out = String::with_capacity(64);
     let doc_children = dom.document.children.borrow();
     for wrapper in doc_children.iter() {
-        let wrapper_children = wrapper.children.borrow();
-        for node in wrapper_children.iter() {
-            walk_node(node, &rules, &mut out, false, false);
-        }
+        walk(wrapper, &rules, &mut out);
     }
     out
 }
