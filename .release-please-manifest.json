@@ -1,7 +1,7 @@
 {
   "crates/bm25": "0.4.0",
   "crates/commonmark": "0.4.0",
-  "crates/csv": "0.4.1",
+  "crates/csv": "0.4.2",
   "crates/deepmerge": "0.3.0",
   "crates/diff": "0.4.0",
   "crates/file-type": "0.3.0",
