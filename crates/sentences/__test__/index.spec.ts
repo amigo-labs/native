@@ -110,3 +110,10 @@ describe('batch', () => {
     }
   })
 })
+
+describe('Windows line endings', () => {
+  it('split like \\n', () => {
+    expect(split('One.\r\nTwo.\r\nThree.')).toHaveLength(3)
+    expect(split('One\r\n\r\nTwo', { newlineBoundaries: true })).toHaveLength(2)
+  })
+})
