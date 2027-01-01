@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.1](https://github.com/amigo-labs/native/compare/graph-layout@0.4.0...graph-layout@0.4.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **graph-layout:** huge or negative rank and minlen no longer abort ([b6d8bd3](https://github.com/amigo-labs/native/commit/b6d8bd394c8740738a33ea3afa48f567ced4d9ce))
+* **jwt:** reject tokens without the expected aud, iss or sub; xlsx column order; dependencies ([bf246db](https://github.com/amigo-labs/native/commit/bf246db131bf86ee50d4180b970f53b60388baef))
+* unsafe URLs, process aborts and Node/browser differences in thirteen packages ([35decbb](https://github.com/amigo-labs/native/commit/35decbb7e651316bc5994f9b15fe12c7c1111888))
+
 ## [0.4.0](https://github.com/amigo-labs/amigo-native/compare/graph-layout@0.3.0...graph-layout@0.4.0) (2026-10-02)
 
 
