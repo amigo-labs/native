@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.4.1](https://github.com/amigo-labs/native/compare/pngjs@0.4.0...pngjs@0.4.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **jwt:** reject tokens without the expected aud, iss or sub; xlsx column order; dependencies ([bf246db](https://github.com/amigo-labs/native/commit/bf246db131bf86ee50d4180b970f53b60388baef))
+* **pngjs:** a tiny PNG with a huge declared size is an error, not an abort ([2b76b57](https://github.com/amigo-labs/native/commit/2b76b57c082b071fc7c1fa08bd5157b06f06cc86))
+* **pngjs:** decode palette, 16-bit and tRNS images, honour deflateLevel ([4a93b5b](https://github.com/amigo-labs/native/commit/4a93b5bda35f076f6cfed5f340ef626b1a325e0d))
+* unsafe URLs, process aborts and Node/browser differences in thirteen packages ([35decbb](https://github.com/amigo-labs/native/commit/35decbb7e651316bc5994f9b15fe12c7c1111888))
+
 ## [0.4.0](https://github.com/amigo-labs/amigo-native/compare/pngjs@0.3.0...pngjs@0.4.0) (2026-10-02)
 
 
