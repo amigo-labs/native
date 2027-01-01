@@ -1,3 +1,4 @@
+import { crc32 } from 'node:zlib'
 import { describe, it, expect } from 'vitest'
 import { encodeRgba, decodeRgba } from '../index.js'
 
@@ -23,5 +24,13 @@ describe('pngjs — smoke', () => {
 
   it('encodeRgba rejects mis-sized pixel buffer', () => {
     expect(() => encodeRgba(Buffer.alloc(15), 2, 2)).toThrow()
+  })
+
+  it('rejects a tiny file whose header claims a huge image', () => {
+    const png = encodeRgba(Buffer.alloc(4), 1, 1)
+    png.writeUInt32BE(100_000, 16)
+    png.writeUInt32BE(100_000, 20)
+    png.writeUInt32BE(crc32(png.subarray(12, 29)), 29)
+    expect(() => decodeRgba(png)).toThrow(/too large/)
   })
 })
