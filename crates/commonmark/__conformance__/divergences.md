@@ -6,6 +6,7 @@
 
 - **Tight-vs-loose list detection**: `marked` uses different heuristics for when a list item gets wrapped in `<p>`. CommonMark spec (and this package) wraps only when blank lines separate items or when an item contains multiple block elements.
 - **Raw HTML in Markdown**: `marked` passes most raw HTML through by default. This package drops raw HTML unless `unsafeHtml: true` is set. This is a **deliberate safe default**.
+- **Link targets**: `marked` keeps `javascript:` and `data:` links. This package empties them (`href=""`) unless `unsafeHtml: true` is set.
 - **Code-block language class**: both emit `<pre><code class="language-X">`, matching.
 - **Heading IDs**: `marked` does not auto-generate IDs by default (requires `marked-gfm-heading-id` plugin). This package does, via ASCII slugification.
 
@@ -14,6 +15,7 @@
 - **Plugin ecosystem**: `markdown-it` has hundreds of plugins for footnotes, anchor-links, container blocks, etc. This package ships a fixed feature set.
 - **Typographer**: `markdown-it`'s `typographer: true` is similar to our `smartPunctuation: true`, but the set of replacements differs in edge-cases (quote nesting, apostrophes inside words).
 - **HTML passthrough**: `markdown-it` default is `html: false` (escape raw HTML as text). This package drops raw HTML blocks entirely under `unsafeHtml: false`.
+- **Rejected link targets**: `markdown-it` refuses to parse a `javascript:` link and shows the Markdown source. This package keeps the link text and empties the target, as cmark does. The list of refused schemes is the same.
 
 ## vs. GitHub's renderer
 

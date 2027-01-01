@@ -76,8 +76,41 @@ fn slugify(text: &str) -> String {
     out
 }
 
-fn is_raw_html(e: &Event<'_>) -> bool {
-    matches!(e, Event::Html(_) | Event::InlineHtml(_))
+/// Whether following `url` can run script or read local files: `javascript:`,
+/// `vbscript:`, `file:` and `data:` except for bitmap images. The same list as
+/// cmark's safe mode, so custom schemes (`myapp:`) keep working.
+fn is_dangerous_url(url: &str) -> bool {
+    // Browsers drop tabs and newlines anywhere in a URL and skip leading
+    // control characters and spaces, so `java\nscript:` is `javascript:`.
+    let normalized: String = url
+        .chars()
+        .filter(|c| !matches!(c, '\t' | '\n' | '\r'))
+        .skip_while(|c| *c <= ' ')
+        .take("data:image/jpeg".len())
+        .collect::<String>()
+        .to_ascii_lowercase();
+    if let Some(media_type) = normalized.strip_prefix("data:") {
+        return !["image/png", "image/gif", "image/jpeg", "image/webp"]
+            .iter()
+            .any(|allowed| media_type.starts_with(allowed));
+    }
+    ["javascript:", "vbscript:", "file:"]
+        .iter()
+        .any(|scheme| normalized.starts_with(scheme))
+}
+
+/// Safe mode: drops raw HTML and empties the target of a dangerous link or image.
+fn make_safe(mut event: Event<'_>) -> Option<Event<'_>> {
+    match &mut event {
+        Event::Html(_) | Event::InlineHtml(_) => return None,
+        Event::Start(Tag::Link { dest_url, .. } | Tag::Image { dest_url, .. })
+            if is_dangerous_url(dest_url) =>
+        {
+            *dest_url = CowStr::Borrowed("");
+        }
+        _ => {}
+    }
+    Some(event)
 }
 
 fn assign_heading_ids(events: &mut [Event<'_>]) {
@@ -124,7 +157,7 @@ pub fn render_str(markdown: &str, r: Resolved) -> String {
     }
 
     if !r.heading_ids && !r.unsafe_html {
-        html::push_html(&mut out, parser.filter(|e| !is_raw_html(e)));
+        html::push_html(&mut out, parser.filter_map(make_safe));
         return out;
     }
 
@@ -134,7 +167,7 @@ pub fn render_str(markdown: &str, r: Resolved) -> String {
     if r.unsafe_html {
         html::push_html(&mut out, events.into_iter());
     } else {
-        html::push_html(&mut out, events.into_iter().filter(|e| !is_raw_html(e)));
+        html::push_html(&mut out, events.into_iter().filter_map(make_safe));
     }
     out
 }
@@ -153,6 +186,66 @@ mod tests {
     fn fast_path_no_heading_ids() {
         let out = render_str("# Title", FAST_RESOLVED);
         assert!(!out.contains(r#"id="title""#));
+    }
+
+    fn without_heading_ids() -> Resolved {
+        Resolved {
+            heading_ids: false,
+            ..resolve(None)
+        }
+    }
+
+    #[test]
+    fn dangerous_link_targets_are_emptied_by_default() {
+        for md in [
+            "[x](javascript:alert(1))",
+            "[x](JaVaScRiPt:alert(1))",
+            "[x](&#x6A;avascript:alert(1))",
+            "[x](java&#10;script:alert(1))",
+            "[x](&#1;javascript:alert(1))",
+            "[x](vbscript:msgbox(1))",
+            "[x](file:///etc/passwd)",
+            "[x](data:text/html,<script>alert(1)</script>)",
+            "[x](data:image/svg+xml,<svg/>)",
+            "[x][r]\n\n[r]: javascript:alert(1)",
+            "<javascript:alert(1)>",
+        ] {
+            for r in [resolve(None), without_heading_ids()] {
+                let out = render_str(md, r);
+                assert!(out.contains(r#"<a href="">"#), "{md} -> {out}");
+            }
+        }
+        let image = render_str("![x](javascript:alert(1))", resolve(None));
+        assert!(image.contains(r#"<img src="" alt="x""#), "{image}");
+    }
+
+    #[test]
+    fn other_link_targets_are_kept() {
+        for url in [
+            "https://example.com/?q=javascript:1",
+            "mailto:a@b.c",
+            "myapp:open",
+            "/javascript:x",
+            "#top",
+            "data:image/png;base64,AAAA",
+            "data:image/jpeg;base64,AAAA",
+            "data:image/webp;base64,AAAA",
+        ] {
+            let out = render_str(&format!("[x]({url})"), resolve(None));
+            assert!(out.contains(&format!(r#"href="{url}""#)), "{url} -> {out}");
+        }
+        assert!(render_str("<a@b.c>", resolve(None)).contains(r#"href="mailto:a@b.c""#));
+    }
+
+    #[test]
+    fn unsafe_html_keeps_every_link_target() {
+        let r = Resolved {
+            unsafe_html: true,
+            ..resolve(None)
+        };
+        let md = "[x](javascript:alert(1))";
+        assert!(render_str(md, r).contains("javascript:alert(1)"));
+        assert!(render_str(md, FAST_RESOLVED).contains("javascript:alert(1)"));
     }
 
     #[test]

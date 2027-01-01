@@ -42,6 +42,21 @@ describe('fuzz — totality and safety', () => {
     )
   })
 
+  it('never emits a javascript: link target under default', () => {
+    const target = fc.string({
+      unit: fc.constantFrom('java', 'script', 'JAVASCRIPT', ':', '&#10;', '&Tab;', '&#1;', '&#x6A;', '%0A', ' ', '<', '>', '/'),
+      minLength: 1,
+      maxLength: 12,
+    })
+    fc.assert(
+      fc.property(target, (input) => {
+        const href = /href="([^"]*)"/.exec(render(`[x](<${input}>)`))?.[1] ?? ''
+        expect(new URL(href || '#', 'https://example.com/').protocol).not.toBe('javascript:')
+      }),
+      { numRuns: runs },
+    )
+  })
+
   it('output is always valid UTF-8 (Buffer round-trip)', () => {
     fc.assert(
       fc.property(fc.string({ unit: 'binary' }), (input) => {
