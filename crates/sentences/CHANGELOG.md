@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.1](https://github.com/amigo-labs/native/compare/sentences@0.3.0...sentences@0.3.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **jwt:** reject tokens without the expected aud, iss or sub; xlsx column order; dependencies ([bf246db](https://github.com/amigo-labs/native/commit/bf246db131bf86ee50d4180b970f53b60388baef))
+* **sentences:** treat CRLF like LF ([d03819c](https://github.com/amigo-labs/native/commit/d03819c9a2dcbc97c02c3390a631c9a9b16d2752))
+* unsafe URLs, process aborts and Node/browser differences in thirteen packages ([35decbb](https://github.com/amigo-labs/native/commit/35decbb7e651316bc5994f9b15fe12c7c1111888))
+
 ## [0.3.0](https://github.com/amigo-labs/amigo-native/compare/sentences@0.2.0...sentences@0.3.0) (2026-07-21)
 
 
