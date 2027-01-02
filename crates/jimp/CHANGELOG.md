@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.3.0](https://github.com/amigo-labs/native/compare/jimp@0.2.0...jimp@0.3.0) (2027-01-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* **jimp:** rotate() turns counter-clockwise, brightness() multiplies, contrast() rejects values outside of -1 to 1, and the browser build's bitmap() returns an object.
+
+### Bug Fixes
+
+* **jimp:** an image that is too large is an error, not an abort ([b049716](https://github.com/amigo-labs/native/commit/b04971645e653049079999f135b13bd42b2715f2))
+* **jimp:** encode JPEG and match jimp's rotate, greyscale, brightness and contrast ([3318372](https://github.com/amigo-labs/native/commit/33183728bbf0e748542f5203fda7eb666203537b))
+* **jwt:** reject tokens without the expected aud, iss or sub; xlsx column order; dependencies ([bf246db](https://github.com/amigo-labs/native/commit/bf246db131bf86ee50d4180b970f53b60388baef))
+* unsafe URLs, process aborts and Node/browser differences in thirteen packages ([35decbb](https://github.com/amigo-labs/native/commit/35decbb7e651316bc5994f9b15fe12c7c1111888))
+
+
+### Documentation
+
+* migration notes for fuse and jimp ([9495462](https://github.com/amigo-labs/native/commit/949546242997140a86a5a29b14d9aafc76a8eedf))
+
 ## [0.2.0](https://github.com/amigo-labs/amigo-native/compare/jimp@0.1.0...jimp@0.2.0) (2026-07-02)
 
 
