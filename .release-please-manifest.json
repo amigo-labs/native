@@ -4,7 +4,7 @@
   "crates/csv": "0.4.1",
   "crates/deepmerge": "0.3.0",
   "crates/diff": "0.4.0",
-  "crates/file-type": "0.3.0",
+  "crates/file-type": "0.3.1",
   "crates/force-layout": "0.4.0",
   "crates/graph-layout": "0.4.0",
   "crates/fuse": "0.4.0",
