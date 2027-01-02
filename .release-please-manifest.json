@@ -23,5 +23,5 @@
   "crates/svgo": "0.4.0",
   "crates/turndown": "0.3.0",
   "crates/xlsx": "0.3.0",
-  "crates/zip": "0.4.0"
+  "crates/zip": "0.4.1"
 }
