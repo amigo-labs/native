@@ -1,6 +1,6 @@
 {
   "name": "@amigo-labs/fuse",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Fuzzy search index with the matching and scoring of fuse.js. Stateful build-once / query-many class API.",
   "main": "index.js",
   "types": "index.d.ts",
