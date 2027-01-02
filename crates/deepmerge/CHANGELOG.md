@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.1](https://github.com/amigo-labs/native/compare/deepmerge@0.3.0...deepmerge@0.3.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deepmerge:** mergeJson ignores __proto__ at every depth ([77ecee1](https://github.com/amigo-labs/native/commit/77ecee1498b00a802607088a66366d1f6e26b8fc))
+* **jwt:** reject tokens without the expected aud, iss or sub; xlsx column order; dependencies ([bf246db](https://github.com/amigo-labs/native/commit/bf246db131bf86ee50d4180b970f53b60388baef))
+* unsafe URLs, process aborts and Node/browser differences in thirteen packages ([35decbb](https://github.com/amigo-labs/native/commit/35decbb7e651316bc5994f9b15fe12c7c1111888))
+
 ## [0.3.0](https://github.com/amigo-labs/amigo-native/compare/deepmerge@0.2.0...deepmerge@0.3.0) (2026-07-21)
 
 
