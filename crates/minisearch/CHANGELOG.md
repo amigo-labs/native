@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.1](https://github.com/amigo-labs/native/compare/minisearch@0.4.0...minisearch@0.4.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **jwt:** reject tokens without the expected aud, iss or sub; xlsx column order; dependencies ([bf246db](https://github.com/amigo-labs/native/commit/bf246db131bf86ee50d4180b970f53b60388baef))
+* **minisearch:** stable order of ties, prefix search with AND ([a1c3fe8](https://github.com/amigo-labs/native/commit/a1c3fe87b258b47f9bc63c3f9108679ebaf8ab37))
+* unsafe URLs, process aborts and Node/browser differences in thirteen packages ([35decbb](https://github.com/amigo-labs/native/commit/35decbb7e651316bc5994f9b15fe12c7c1111888))
+
 ## [0.4.0](https://github.com/amigo-labs/amigo-native/compare/minisearch@0.3.0...minisearch@0.4.0) (2026-10-02)
 
 
